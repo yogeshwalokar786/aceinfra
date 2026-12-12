@@ -261,7 +261,7 @@
                   <a href="{{ route('project.details', $project->slug) }}" class="slick-btn gold flex-grow-1 justify-content-center">
                     View Details <i class="fa-solid fa-arrow-right"></i>
                   </a>
-                  <a href="tel:+918446915896" class="slick-btn flex-grow-1 justify-content-center">
+                  <a href="tel:+918446915896" class="slick-btn white flex-grow-1 justify-content-center">
                     Call Now <i class="fa-solid fa-phone"></i>
                   </a>
                 </div>

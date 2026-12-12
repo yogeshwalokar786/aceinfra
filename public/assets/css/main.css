@@ -1240,6 +1240,18 @@ button {
   transform: translateY(-3px);
 }
 
+.layout-card .slick-btn:not(.gold) {
+  color: var(--c-white);
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.layout-card .slick-btn:not(.gold):hover {
+  background: var(--c-white);
+  border-color: var(--c-white);
+  color: var(--c-ink);
+}
+
 .layout-card-img {
   height: 300px;
   border-radius: 12px;
