@@ -1,0 +1,16 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Block direct access to sensitive root files and folders
+    RewriteRule ^(\.env|\.git|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|artisan|AGENTS\.md|CLAUDE\.md|README\.md|_static_backup) - [F,L,NC]
+
+    # Avoid double-rewriting if already inside /public
+    RewriteCond %{REQUEST_URI} !^/public/
+
+    # Forward all requests to the public directory
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
