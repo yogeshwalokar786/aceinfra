@@ -249,18 +249,17 @@
               <div class="layout-card">
                 <div class="layout-card-img">
                   <img src="{{ asset($project->image) }}" alt="{{ $project->name }}" />
-                  <span class="layout-badge">{{ $project->status }}</span>
                 </div>
-                <div class="layout-meta">
-                  <div>
-                    <h3><a href="{{ route('project.details', $project->slug) }}">{{ $project->name }}</a></h3>
-                    <div class="loc">{{ $project->location }} &bull; {{ $project->sizes }}</div>
-                  </div>
-                  <div class="price">{{ $project->price }}</div>
+                <div class="layout-meta mb-3">
+                  <h3 class="mb-0"><a href="{{ route('project.details', $project->slug) }}">{{ $project->name }}</a></h3>
                 </div>
-                <div class="layout-card-foot">
-                  <span><i class="fa-solid fa-circle-check"></i> {{ $project->approval }}</span>
-                  <a href="{{ route('project.details', $project->slug) }}">Details <i class="fa-solid fa-arrow-right"></i></a>
+                <div class="d-flex gap-2 flex-wrap">
+                  <a href="{{ route('project.details', $project->slug) }}" class="slick-btn gold flex-grow-1 justify-content-center">
+                    View Details <i class="fa-solid fa-arrow-right"></i>
+                  </a>
+                  <a href="tel:+918446915896" class="slick-btn flex-grow-1 justify-content-center">
+                    Call Now <i class="fa-solid fa-phone"></i>
+                  </a>
                 </div>
               </div>
             </div>
