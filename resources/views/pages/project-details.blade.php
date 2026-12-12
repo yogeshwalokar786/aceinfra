@@ -10,10 +10,15 @@
         <a href="{{ route('home') }}">Home</a> <span>/</span> <a href="{{ route('projects') }}">Projects</a> <span>/</span> <span class="current" id="pdBreadcrumb">{{ $project->name }}</span>
       </div>
       <div class="d-flex align-items-end justify-content-between flex-wrap gap-4">
-        <div>
-          <span class="pd-status-pill mb-3" id="pdStatus">{{ $project->status }}</span>
-          <h1 class="page-hero-title mb-2" id="pdTitle">{{ $project->name }}</h1>
-          <p class="page-hero-sub" id="pdLocation"><i class="fa-solid fa-location-dot me-1 text-warning"></i> {{ $project->location }}</p>
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+          @if ($project->slug === 'amrutsiddhi')
+            <img src="{{ asset('assets/img/amrutsiddhi-logo.png') }}" alt="Amrutsiddhi Logo" style="width: 84px; height: 84px; object-fit: contain; border-radius: 50%; background: #fff; padding: 3px; border: 2px solid rgba(212,168,67,0.6);" />
+          @endif
+          <div>
+            <span class="pd-status-pill mb-3" id="pdStatus">{{ $project->status }}</span>
+            <h1 class="page-hero-title mb-2" id="pdTitle">{{ $project->name }}</h1>
+            <p class="page-hero-sub" id="pdLocation"><i class="fa-solid fa-location-dot me-1 text-warning"></i> {{ $project->location }}</p>
+          </div>
         </div>
         <div class="pd-hero-price">
           <span>Starting From</span>
@@ -91,15 +96,42 @@
           <div class="mt-5">
             <div class="eyebrow">Civil &amp; Amenity Standards</div>
             <h3 class="fs-4 mb-3">Ready-to-Build Infrastructure</h3>
-            <div class="row g-3">
-              <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-road"></i> 40ft &amp; 60ft RCC Internal Roads</div></div>
-              <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-bolt"></i> Underground Power &amp; Optical Fiber</div></div>
-              <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-droplet"></i> Individual Water &amp; Rainwater Pits</div></div>
-              <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-shield-halved"></i> 24/7 Gated Security &amp; CCTV</div></div>
-              <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-tree"></i> Landscaped Civic Parks &amp; Tracks</div></div>
-              <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-file-shield"></i> 30-Year Vetted Clear Titles</div></div>
-            </div>
+            @if ($project->slug === 'amrutsiddhi')
+              <div class="row g-3">
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-expand"></i> Covering 47 Acres · 463 Premium Plots</div></div>
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-road"></i> 12.00 M &amp; 15.00 M Well Laid Tar Roads</div></div>
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-droplet"></i> Electricity &amp; Common Water Well Supply</div></div>
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-tree"></i> Landscaped, Well-Fenced &amp; 20% Open Space</div></div>
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-border-all"></i> Precisely Demarcated Plots &amp; Inbuilt Roads</div></div>
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-file-shield"></i> Well Equipped with Town Planning Sanction</div></div>
+              </div>
+            @else
+              <div class="row g-3">
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-road"></i> 40ft &amp; 60ft RCC Internal Roads</div></div>
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-bolt"></i> Underground Power &amp; Optical Fiber</div></div>
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-droplet"></i> Individual Water &amp; Rainwater Pits</div></div>
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-shield-halved"></i> 24/7 Gated Security &amp; CCTV</div></div>
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-tree"></i> Landscaped Civic Parks &amp; Tracks</div></div>
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-file-shield"></i> 30-Year Vetted Clear Titles</div></div>
+              </div>
+            @endif
           </div>
+
+          @if ($project->slug === 'amrutsiddhi')
+            <!-- Key Industrial & Infrastructure Growth Drivers -->
+            <div class="mt-5">
+              <div class="eyebrow">Growth Corridor</div>
+              <h3 class="fs-4 mb-3">Key Industrial &amp; Infrastructure Drivers</h3>
+              <div class="row g-3">
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-city"></i> New Nagpur IBFC (1,710 Acres · ₹6,500 Cr NMRDA)</div></div>
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-industry"></i> Butibori MIDC-II (3,846 Acres Automobile Zone)</div></div>
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-battery-full"></i> Vardhaan Lithium (₹42,535 Cr Refinery &amp; Battery)</div></div>
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-solar-panel"></i> Avaada (₹13,650 Cr), Jupiter (₹10,900 Cr) &amp; JSW Solar</div></div>
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-train-subway"></i> Proposed Nagpur Metro Extension to Butibori</div></div>
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-road"></i> Golden Arch Highway (New 3rd Ring Road)</div></div>
+              </div>
+            </div>
+          @endif
         </div>
 
         <!-- Right Sticky Fact Sheet -->
@@ -150,34 +182,65 @@
         <h2 class="sec-title mb-0">Strategic <span>corridor access</span></h2>
       </div>
       <div class="row gy-4">
-        <div class="col-lg-3 col-sm-6">
-          <div class="cap-item">
-            <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-laptop-code"></i></span><span class="cap-num">12 MIN</span></div>
-            <h3>IT &amp; Tech Hubs</h3>
-            <p>Direct arterial access to major SEZs, tech parks, and business districts.</p>
+        @if ($project->slug === 'amrutsiddhi')
+          <div class="col-lg-3 col-sm-6">
+            <div class="cap-item">
+              <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-train-subway"></i></span><span class="cap-num">05 MIN</span></div>
+              <h3>Butibori Metro Station</h3>
+              <p>Quick access to Butibori Metro Station and upcoming metro extension corridor.</p>
+            </div>
           </div>
-        </div>
-        <div class="col-lg-3 col-sm-6">
-          <div class="cap-item">
-            <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-graduation-cap"></i></span><span class="cap-num">08 MIN</span></div>
-            <h3>Schools &amp; Campuses</h3>
-            <p>Surrounded by leading CBSE, IB, and international residential schools.</p>
+          <div class="col-lg-3 col-sm-6">
+            <div class="cap-item">
+              <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-road"></i></span><span class="cap-num">15 MIN</span></div>
+              <h3>Samruddhi Circle</h3>
+              <p>Direct connectivity to the Samruddhi Expressway and 200ft Express Way.</p>
+            </div>
           </div>
-        </div>
-        <div class="col-lg-3 col-sm-6">
-          <div class="cap-item">
-            <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-hospital"></i></span><span class="cap-num">10 MIN</span></div>
-            <h3>Multi-Specialty Care</h3>
-            <p>Quick connectivity to 24/7 tertiary hospitals and wellness centers.</p>
+          <div class="col-lg-3 col-sm-6">
+            <div class="cap-item">
+              <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-plane-departure"></i></span><span class="cap-num">25 MIN</span></div>
+              <h3>International Airport</h3>
+              <p>Seamless highway access to MIHAN Cargo Terminal and Nagpur International Airport.</p>
+            </div>
           </div>
-        </div>
-        <div class="col-lg-3 col-sm-6">
-          <div class="cap-item">
-            <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-train-subway"></i></span><span class="cap-num">15 MIN</span></div>
-            <h3>Expressway &amp; Transit</h3>
-            <p>Seamless highway and upcoming metro corridor connectivity.</p>
+          <div class="col-lg-3 col-sm-6">
+            <div class="cap-item">
+              <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-industry"></i></span><span class="cap-num">10 MIN</span></div>
+              <h3>Butibori MIDC &amp; MIHAN</h3>
+              <p>Close to 3,846-acre Butibori MIDC-II, AIIMS, Infosys, and New Nagpur IBFC.</p>
+            </div>
           </div>
-        </div>
+        @else
+          <div class="col-lg-3 col-sm-6">
+            <div class="cap-item">
+              <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-laptop-code"></i></span><span class="cap-num">12 MIN</span></div>
+              <h3>IT &amp; Tech Hubs</h3>
+              <p>Direct arterial access to major SEZs, tech parks, and business districts.</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-6">
+            <div class="cap-item">
+              <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-graduation-cap"></i></span><span class="cap-num">08 MIN</span></div>
+              <h3>Schools &amp; Campuses</h3>
+              <p>Surrounded by leading CBSE, IB, and international residential schools.</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-6">
+            <div class="cap-item">
+              <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-hospital"></i></span><span class="cap-num">10 MIN</span></div>
+              <h3>Multi-Specialty Care</h3>
+              <p>Quick connectivity to 24/7 tertiary hospitals and wellness centers.</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-sm-6">
+            <div class="cap-item">
+              <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-train-subway"></i></span><span class="cap-num">15 MIN</span></div>
+              <h3>Expressway &amp; Transit</h3>
+              <p>Seamless highway and upcoming metro corridor connectivity.</p>
+            </div>
+          </div>
+        @endif
       </div>
     </div>
   </section>

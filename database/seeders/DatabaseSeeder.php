@@ -16,6 +16,21 @@ class DatabaseSeeder extends Seeder
     {
         $projects = [
             [
+                'slug' => 'amrutsiddhi',
+                'name' => 'Amrutsiddhi',
+                'category' => 'ready',
+                'status' => 'Flagship Township',
+                'location' => 'Mouza Deoli (Nistane), Kh. No. 21/1,4,5 · Butibori / MIHAN, Nagpur',
+                'price' => 'On Request',
+                'acres' => '47 Acres · 463 Premium Plots',
+                'sizes' => '1,440 – 6,000+ Sq.Ft',
+                'approval' => 'Town Planning Sanctioned · CREDAI Nagpur Metro',
+                'rera' => 'Mouza Deoli (Nistane) Kh. No. 21/1, 21/4, 21/5',
+                'image' => 'assets/img/hero-layout-1.jpg',
+                'overview' => 'Welcome to Amrutsiddhi, a sprawling 47-acre gated community of 463 premium plots at Mouza Deoli (Nistane), Kh. No. 21/1,4,5. Positioned 5 mins from Butibori Metro Station and 15 mins from Samruddhi Circle near the 1,710-acre New Nagpur IBFC and 3,846-acre Butibori MIDC-II, Amrutsiddhi offers 12m & 15m wide tar roads, electricity, common water well supply, 20% open space & public utility land, and Town Planning sanction.',
+                'sort_order' => 1,
+            ],
+            [
                 'slug' => 'emerald-enclave',
                 'name' => 'Ace Emerald Enclave',
                 'category' => 'ready',
@@ -28,7 +43,7 @@ class DatabaseSeeder extends Seeder
                 'rera' => 'P50500048210',
                 'image' => 'assets/img/hero-layout-1.jpg',
                 'overview' => 'Spread across 28 lush acres off Wardha Road, Ace Emerald Enclave offers 340 MahaRERA-approved villa plots with 40ft & 60ft RCC roads, underground power & fiber, and immediate registration readiness.',
-                'sort_order' => 1,
+                'sort_order' => 2,
             ],
             [
                 'slug' => 'meridian-greens',
@@ -43,7 +58,7 @@ class DatabaseSeeder extends Seeder
                 'rera' => 'P50500049104',
                 'image' => 'assets/img/hero-layout-2.jpg',
                 'overview' => 'Strategically located in the high-appreciation MIHAN Airport Corridor, Ace Meridian Greens spans 42 acres with grand entrance boulevards, landscaped parks, and pre-approved loans from SBI, HDFC, and ICICI.',
-                'sort_order' => 2,
+                'sort_order' => 3,
             ],
             [
                 'slug' => 'crest-boulevard',
@@ -58,7 +73,7 @@ class DatabaseSeeder extends Seeder
                 'rera' => 'P50500051218',
                 'image' => 'assets/img/feature-plot.jpg',
                 'overview' => 'Nestled in the Besa-Beltarodi residential belt, Ace Crest Boulevard features Phase II villa plots with a completed community clubhouse, jogging tracks, and 100% underground utilities.',
-                'sort_order' => 3,
+                'sort_order' => 4,
             ],
             [
                 'slug' => 'horizon-estates',
@@ -73,7 +88,7 @@ class DatabaseSeeder extends Seeder
                 'rera' => 'P50500054622',
                 'image' => 'assets/img/hero-layout-1.jpg',
                 'overview' => 'Positioned at the Samruddhi Expressway Junction growth node, Ace Horizon Estates brings 35 acres of master-planned corner and park-facing plots engineered for strong capital appreciation.',
-                'sort_order' => 4,
+                'sort_order' => 5,
             ],
         ];
         foreach ($projects as $item) {

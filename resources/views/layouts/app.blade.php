@@ -76,13 +76,13 @@
 
     <div class="drawer-section-label mt-4">Active Layouts</div>
     <div class="drawer-layouts-grid">
+      <a href="{{ route('project.details', 'amrutsiddhi') }}" class="drawer-layout-chip drawer-link">
+        <strong>Amrutsiddhi</strong>
+        <span>47 Acres · 463 Plots</span>
+      </a>
       <a href="{{ route('project.details', 'emerald-enclave') }}" class="drawer-layout-chip drawer-link">
         <strong>Emerald Enclave</strong>
         <span>Wardha Rd · ₹4,499/sq.ft</span>
-      </a>
-      <a href="{{ route('project.details', 'meridian-greens') }}" class="drawer-layout-chip drawer-link">
-        <strong>Meridian Greens</strong>
-        <span>MIHAN Corridor · ₹3,850/sq.ft</span>
       </a>
     </div>
 
@@ -137,10 +137,10 @@
         <div class="col-lg-3 col-md-6">
           <h4 class="footer-col-title">Developments</h4>
           <ul class="footer-links">
+            <li><a href="{{ route('project.details', 'amrutsiddhi') }}">Amrutsiddhi</a></li>
             <li><a href="{{ route('project.details', 'emerald-enclave') }}">Emerald Enclave</a></li>
             <li><a href="{{ route('project.details', 'meridian-greens') }}">Meridian Greens</a></li>
             <li><a href="{{ route('project.details', 'crest-boulevard') }}">Crest Boulevard</a></li>
-            <li><a href="{{ route('project.details', 'horizon-estates') }}">Horizon Estates</a></li>
           </ul>
         </div>
 
