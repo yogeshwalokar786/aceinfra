@@ -23,7 +23,7 @@
           <p class="mb-4">Every parcel undergoes a rigorous 30-year parent-deed verification, statutory NMRDA/RERA sanctioning, and complete civil execution — 40ft &amp; 60ft concrete roads, underground power, water lines, and parks — before handover.</p>
           <div class="d-flex flex-wrap gap-3">
             <a href="{{ route('projects') }}" class="slick-btn gold">Explore Our Layouts <i class="fa-solid fa-arrow-right"></i></a>
-            <a href="{{ route('contact') }}" class="slick-btn">Contact Advisory Desk</a>
+            <a href="tel:+918446915896" class="slick-btn">Contact Advisory Desk</a>
           </div>
         </div>
         <div class="col-lg-6">
@@ -154,7 +154,7 @@
           <div class="eyebrow">Buyer Clarity</div>
           <h2 class="sec-title">Frequently asked <span>questions</span></h2>
           <p class="mb-4">Everything you need to know about our legal approvals, bank loans, and plot registration process.</p>
-          <a href="{{ route('contact') }}" class="slick-btn gold">Ask Our Legal Desk <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="tel:+918446915896" class="slick-btn gold">Ask Our Legal Desk <i class="fa-solid fa-arrow-right"></i></a>
         </div>
         <div class="col-lg-7 offset-lg-1">
           <div class="accordion ace-faq" id="aboutFaqAccordion">

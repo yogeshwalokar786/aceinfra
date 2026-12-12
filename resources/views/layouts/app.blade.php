@@ -30,14 +30,14 @@
           <ul>
             <li class="{{ request()->routeIs('about') ? 'active' : '' }}"><a href="{{ route('about') }}">About</a></li>
             <li class="{{ request()->routeIs('projects', 'project.details') ? 'active' : '' }}"><a href="{{ route('projects') }}">Projects</a></li>
-            <li class="{{ request()->routeIs('media') ? 'active' : '' }}"><a href="{{ route('media') }}">Media</a></li>
-            <li class="{{ request()->routeIs('careers') ? 'active' : '' }}"><a href="{{ route('careers') }}">Careers</a></li>
-            <li class="{{ request()->routeIs('contact') ? 'active' : '' }}"><a href="{{ route('contact') }}">Contact</a></li>
+            <li class=""><a href="#" onclick="return false;">Media</a></li>
+            <li class=""><a href="#" onclick="return false;">Careers</a></li>
+            <li class=""><a href="#" onclick="return false;">Contact</a></li>
           </ul>
         </nav>
 
         <div class="header-right-wrap">
-          <a href="{{ route('contact') }}" class="slick-btn white d-none d-sm-inline-flex">
+          <a href="tel:+918446915896" class="slick-btn white d-none d-sm-inline-flex">
             Book Site Visit <i class="fa-solid fa-arrow-right"></i>
           </a>
           <button type="button" class="header-icon-btn mobile-menu-trigger" id="mobileMenuBtn" aria-label="Open menu">
@@ -69,9 +69,9 @@
     <ul class="drawer-nav">
       <li><a href="{{ route('about') }}" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">01</span>About</span><i class="fa-solid fa-arrow-right"></i></a></li>
       <li><a href="{{ route('projects') }}" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">02</span>Projects</span><i class="fa-solid fa-arrow-right"></i></a></li>
-      <li><a href="{{ route('media') }}" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">03</span>Media</span><i class="fa-solid fa-arrow-right"></i></a></li>
-      <li><a href="{{ route('careers') }}" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">04</span>Careers</span><i class="fa-solid fa-arrow-right"></i></a></li>
-      <li><a href="{{ route('contact') }}" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">05</span>Contact</span><i class="fa-solid fa-arrow-right"></i></a></li>
+      <li><a href="#" onclick="return false;" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">03</span>Media</span><i class="fa-solid fa-arrow-right"></i></a></li>
+      <li><a href="#" onclick="return false;" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">04</span>Careers</span><i class="fa-solid fa-arrow-right"></i></a></li>
+      <li><a href="#" onclick="return false;" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">05</span>Contact</span><i class="fa-solid fa-arrow-right"></i></a></li>
     </ul>
 
     <div class="drawer-section-label mt-4">Active Layouts</div>
@@ -87,7 +87,7 @@
     </div>
 
     <div class="drawer-actions">
-      <a href="{{ route('contact') }}" class="slick-btn gold w-100 justify-content-between">
+      <a href="tel:+918446915896" class="slick-btn gold w-100 justify-content-between">
         Book Site Visit <i class="fa-solid fa-arrow-right"></i>
       </a>
       <a href="tel:+918446915896" class="slick-btn white w-100 justify-content-between">
@@ -128,9 +128,9 @@
           <ul class="footer-links">
             <li><a href="{{ route('about') }}">About Us</a></li>
             <li><a href="{{ route('projects') }}">Projects</a></li>
-            <li><a href="{{ route('media') }}">Media</a></li>
-            <li><a href="{{ route('careers') }}">Careers</a></li>
-            <li><a href="{{ route('contact') }}">Contact</a></li>
+            <li><a href="#" onclick="return false;">Media</a></li>
+            <li><a href="#" onclick="return false;">Careers</a></li>
+            <li><a href="#" onclick="return false;">Contact</a></li>
           </ul>
         </div>
 
@@ -162,8 +162,8 @@
         <span>&copy; 2026 Ace Infra Private Limited. All Rights Reserved.</span>
         <div class="footer-legal">
           <a href="{{ route('about') }}">RERA Disclosures</a>
-          <a href="{{ route('contact') }}">Privacy Policy</a>
-          <a href="{{ route('careers') }}">Terms of Use</a>
+          <a href="#" onclick="return false;">Privacy Policy</a>
+          <a href="#" onclick="return false;">Terms of Use</a>
           <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="footer-top-link">Back to Top <i class="fa-solid fa-arrow-up"></i></a>
         </div>
       </div>

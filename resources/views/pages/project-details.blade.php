@@ -71,21 +71,21 @@
                     <td>1,200 Sq.Ft</td>
                     <td>East / North</td>
                     <td><span class="pd-avail">Available</span></td>
-                    <td class="text-end"><a href="{{ route('contact') }}" class="slick-btn">Enquire</a></td>
+                    <td class="text-end"><a href="tel:+918446915896" class="slick-btn">Enquire</a></td>
                   </tr>
                   <tr>
                     <td><strong>30 &times; 50 ft</strong></td>
                     <td>1,500 Sq.Ft</td>
                     <td>East / North / West</td>
                     <td><span class="pd-avail">Available</span></td>
-                    <td class="text-end"><a href="{{ route('contact') }}" class="slick-btn">Enquire</a></td>
+                    <td class="text-end"><a href="tel:+918446915896" class="slick-btn">Enquire</a></td>
                   </tr>
                   <tr>
                     <td><strong>40 &times; 60 ft</strong></td>
                     <td>2,400 Sq.Ft</td>
                     <td>Corner / Park-Facing</td>
                     <td><span class="pd-avail limited">Limited</span></td>
-                    <td class="text-end"><a href="{{ route('contact') }}" class="slick-btn">Enquire</a></td>
+                    <td class="text-end"><a href="tel:+918446915896" class="slick-btn">Enquire</a></td>
                   </tr>
                 </tbody>
               </table>
@@ -163,8 +163,8 @@
             </div>
 
             <div class="d-flex flex-column gap-2 mt-4">
-              <a href="{{ route('contact') }}" class="slick-btn gold w-100 justify-content-between">Book Guided Site Visit <i class="fa-solid fa-arrow-right"></i></a>
-              <a href="{{ route('contact') }}" class="slick-btn white w-100 justify-content-between">
+              <a href="tel:+918446915896" class="slick-btn gold w-100 justify-content-between">Book Guided Site Visit <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="tel:+918446915896" class="slick-btn white w-100 justify-content-between">
                 Request CAD Master Plan <i class="fa-solid fa-download"></i>
               </a>
             </div>
