@@ -2,9 +2,13 @@
 
 @section('title', 'Ace Infra Private Limited — Plotted Layouts & Land Development')
 
+@push('styles')
+  <link rel="preload" as="image" href="{{ asset('assets/img/hero-poster.jpg') }}" fetchpriority="high" />
+@endpush
+
 @section('preloader')
   <div class="preloader" id="preloader">
-    <img src="{{ asset('assets/img/Ace-logo.png') }}" alt="Ace Infra Private Limited" class="preloader-logo-img" />
+    <img src="{{ asset('assets/img/Ace-logo.png') }}" alt="Ace Infra Private Limited" class="preloader-logo-img" decoding="async" />
   </div>
 @endsection
 
@@ -18,7 +22,7 @@
       muted
       loop
       playsinline
-      preload="auto"
+      preload="metadata"
       poster="{{ asset('assets/img/hero-poster.jpg') }}"
     >
       <source src="{{ asset('assets/video/hero-layout-opt.mp4') }}" type="video/mp4" />
@@ -112,10 +116,10 @@
         <div class="col-lg-6">
           <div class="about-bento-wrap">
             <div class="about-img-clean">
-              <img id="aboutMainImg" src="{{ asset('assets/img/feature-plot.jpg') }}" alt="Ace Infra landscaped residential layout" />
+              <img id="aboutMainImg" src="{{ asset('assets/img/feature-plot.jpg') }}" alt="Ace Infra landscaped residential layout" loading="lazy" decoding="async" />
             </div>
             <div class="about-inset-card">
-              <img src="{{ asset('assets/img/hero-layout-2.jpg') }}" alt="Gated community entrance" />
+              <img src="{{ asset('assets/img/hero-layout-2.jpg') }}" alt="Gated community entrance" loading="lazy" decoding="async" />
               <div class="about-inset-meta"><span>Flagship Standard</span><strong>Gated Boulevards</strong></div>
             </div>
             <div class="about-bento-stats">
@@ -248,7 +252,7 @@
             <div class="swiper-slide">
               <div class="layout-card">
                 <div class="layout-card-img">
-                  <img src="{{ asset($project->image) }}" alt="{{ $project->name }}" />
+                  <img src="{{ asset($project->image) }}" alt="{{ $project->name }}" loading="lazy" decoding="async" />
                 </div>
                 <div class="layout-meta mb-3">
                   <h3 class="mb-0"><a href="{{ route('project.details', $project->slug) }}">{{ $project->name }}</a></h3>
@@ -334,7 +338,7 @@
         <div class="col-lg-5">
           <div class="director-card">
             <div class="director-photo">
-              <img src="{{ asset('assets/img/director-placeholder.svg') }}" alt="Director Portrait Placeholder" />
+              <img src="{{ asset('assets/img/director-placeholder.svg') }}" alt="Director Portrait Placeholder" loading="lazy" decoding="async" />
             </div>
             <div class="director-badge">
               <span>Managing Director</span>
@@ -381,10 +385,10 @@
     <div class="marquee-track-wrap">
       <div class="marquee-track">
         @foreach (['sbi' => 'State Bank of India', 'hdfc' => 'HDFC Bank', 'icici' => 'ICICI Bank', 'axis' => 'Axis Bank', 'ultratech' => 'UltraTech Cement', 'tata-steel' => 'Tata Steel', 'lt' => 'L&T Infra'] as $file => $alt)
-          <div class="marquee-item"><img src="{{ asset('assets/img/brands/' . $file . '.svg') }}" alt="{{ $alt }}" /></div>
+          <div class="marquee-item"><img src="{{ asset('assets/img/brands/' . $file . '.svg') }}" alt="{{ $alt }}" loading="lazy" decoding="async" /></div>
         @endforeach
         @foreach (['sbi', 'hdfc', 'icici', 'axis', 'ultratech', 'tata-steel', 'lt'] as $file)
-          <div class="marquee-item" aria-hidden="true"><img src="{{ asset('assets/img/brands/' . $file . '.svg') }}" alt="" /></div>
+          <div class="marquee-item" aria-hidden="true"><img src="{{ asset('assets/img/brands/' . $file . '.svg') }}" alt="" loading="lazy" decoding="async" /></div>
         @endforeach
       </div>
     </div>

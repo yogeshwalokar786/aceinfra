@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 1. Preloader
   const preloader = document.getElementById("preloader");
   if (preloader) {
-    window.setTimeout(() => preloader.classList.add("loaded"), 350);
+    window.setTimeout(() => preloader.classList.add("loaded"), 50);
   }
 
   // 2. Sticky Header
