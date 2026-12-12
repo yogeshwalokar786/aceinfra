@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440">
+  <rect width="600" height="440" fill="#f5f1e8"/>
+  <rect x="18" y="18" width="564" height="404" fill="none" stroke="#c8c0b0" stroke-width="1"/>
+  <text x="300" y="54" text-anchor="middle" fill="#b32025" font-family="Georgia, serif" font-size="24" font-weight="700" letter-spacing="2">LOKMAT</text>
+  <line x1="36" y1="68" x2="564" y2="68" stroke="#b32025" stroke-width="2"/>
+  <text x="36" y="92" fill="#555555" font-family="Arial, sans-serif" font-size="11" font-weight="700">REALTY CONCLAVE · 26 NOVEMBER 2024</text>
+  <text x="36" y="128" fill="#111111" font-family="Georgia, serif" font-size="22" font-weight="700">Ace Infra Honoured for Excellence in</text>
+  <text x="36" y="156" fill="#111111" font-family="Georgia, serif" font-size="22" font-weight="700">Sustainable Plotted Development</text>
+  <g fill="#333333" font-family="Georgia, serif" font-size="13">
+    <text x="36" y="198">At the annual Infrastructure &amp; Realty Summit, Ace Infra Private Limited was</text>
+    <text x="36" y="220">recognized for rainwater recharge engineering, tree-lined 60ft boulevards, and</text>
+    <text x="36" y="242">zero-litigation land acquisition standards across 18 years of operations.</text>
+  </g>
+</svg>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Media Gallery, Drone Tours, and Site Progress — Ace Infra Private Limited." />
+  <title>Media &amp; Gallery — Ace Infra Private Limited</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header is-sticky" id="mainHeader">
+    <div class="container">
+      <div class="primary-header-inner">
+        <a href="index.html" class="brand-logo"><img src="assets/img/Ace-logo.png" alt="Ace Infra" class="brand-logo-img" /></a>
+        <nav class="header-menu-wrap" aria-label="Primary Navigation">
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li class="active"><a href="media.html">Media</a></li>
+            <li><a href="career.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-right-wrap">
+          <a href="contact.html" class="slick-btn white d-none d-sm-inline-flex">Book Site Visit <i class="fa-solid fa-arrow-right"></i></a>
+          <button type="button" class="header-icon-btn mobile-menu-trigger" id="mobileMenuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div class="drawer-head">
+      <a href="index.html" class="brand-logo"><img src="assets/img/Ace-logo.png" alt="Ace Infra" class="brand-logo-img" /></a>
+      <button type="button" class="header-icon-btn" id="drawerCloseBtn" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-status"><span class="status-dot"></span><span>RERA &amp; BMRDA Approved Layouts</span></div>
+    <div class="drawer-section-label">Navigation</div>
+    <ul class="drawer-nav">
+      <li><a href="about.html" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">01</span>About</span><i class="fa-solid fa-arrow-right"></i></a></li>
+      <li><a href="projects.html" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">02</span>Projects</span><i class="fa-solid fa-arrow-right"></i></a></li>
+      <li><a href="media.html" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">03</span>Media</span><i class="fa-solid fa-arrow-right"></i></a></li>
+      <li><a href="career.html" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">04</span>Careers</span><i class="fa-solid fa-arrow-right"></i></a></li>
+      <li><a href="contact.html" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">05</span>Contact</span><i class="fa-solid fa-arrow-right"></i></a></li>
+    </ul>
+    <div class="drawer-actions">
+      <a href="contact.html" class="slick-btn gold w-100 justify-content-between">Book Site Visit <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </aside>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-breadcrumb"><a href="index.html">Home</a> <span>/</span> <span class="current">Media</span></div>
+      <h1 class="page-hero-title">Drone Tours &amp; <span>Site Gallery</span></h1>
+      <p class="page-hero-sub">Inspect real site progress, completed entrance boulevards, road infrastructure, and aerial walkthroughs across our active layouts.</p>
+    </div>
+  </section>
+
+  <!-- Featured Drone Video -->
+  <section class="sec-pad">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-7">
+          <div class="rounded-4 overflow-hidden border" style="border-color: rgba(11,17,30,0.12) !important;">
+            <video class="w-100 d-block" controls muted loop playsinline poster="assets/img/hero-poster.jpg" style="max-height: 400px; object-fit: cover;">
+              <source src="assets/video/hero-layout-opt.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+        <div class="col-lg-5 ps-lg-4">
+          <div class="eyebrow">Aerial Walkthrough</div>
+          <h2 class="sec-title">Bird's-eye view of <span>our plotted corridors</span></h2>
+          <p>Experience the scale of our 40ft &amp; 60ft wide internal roads, green avenue plantations, and demarcated villa plots captured on site.</p>
+          <a href="contact.html" class="slick-btn gold">Schedule Live Site Tour <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Print & Newspaper Cutouts Archive (Himalaya Style) -->
+  <section class="sec-pad media-archive-section" id="press">
+    <div class="container">
+      <div class="press-stats-strip">
+        <div class="press-stat-item"><strong>12+</strong><span>Archival Print Cutouts</span></div>
+        <div class="press-stat-item"><strong>5</strong><span>Leading Newspapers</span></div>
+        <div class="press-stat-item"><strong>2016–2026</strong><span>Coverage Archive</span></div>
+        <div class="press-stat-item"><strong>RERA &amp; Infra</strong><span>Urban Policy &amp; Launches</span></div>
+      </div>
+
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-4">
+        <div>
+          <div class="eyebrow">Print Archive</div>
+          <h2 class="sec-title mb-0">Newspaper <span>Clippings</span></h2>
+        </div>
+        <p class="mb-0" style="max-width: 440px;">Original print newspaper cutouts from Ace Infra&rsquo;s press archive. Click any cutout to read in full resolution.</p>
+      </div>
+
+      <div class="media-toolbar">
+        <div class="filter-bar mb-0" id="pressFilters">
+          <button type="button" class="filter-btn active" data-pub="all">All (6)</button>
+          <button type="button" class="filter-btn" data-pub="The Times of India">The Times of India (2)</button>
+          <button type="button" class="filter-btn" data-pub="The Economic Times">The Economic Times (1)</button>
+          <button type="button" class="filter-btn" data-pub="Dainik Bhaskar">Dainik Bhaskar (1)</button>
+          <button type="button" class="filter-btn" data-pub="Deccan Herald">Deccan Herald (1)</button>
+          <button type="button" class="filter-btn" data-pub="Lokmat">Lokmat (1)</button>
+        </div>
+        <span class="press-count-label" id="pressCountLabel">Showing 6 of 6 clippings</span>
+      </div>
+
+      <div class="media-clippings-grid" id="pressClippingsGrid">
+        <article class="media-clipping-card" data-pub="The Times of India">
+          <button type="button" class="clipping-thumb-btn media-card" data-img="assets/img/press/press-1.svg" data-title="The Times of India — 14 October 2025">
+            <img src="assets/img/press/press-1.svg" alt="The Times of India — 14 October 2025" loading="lazy" />
+            <span class="clipping-zoom-pill">View Clipping</span>
+          </button>
+          <div class="clipping-meta">
+            <span class="clipping-date">14 October 2025</span>
+            <h3>The Times of India</h3>
+            <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+          </div>
+        </article>
+
+        <article class="media-clipping-card" data-pub="The Economic Times">
+          <button type="button" class="clipping-thumb-btn media-card" data-img="assets/img/press/press-2.svg" data-title="The Economic Times — 02 August 2025">
+            <img src="assets/img/press/press-2.svg" alt="The Economic Times — 02 August 2025" loading="lazy" />
+            <span class="clipping-zoom-pill">View Clipping</span>
+          </button>
+          <div class="clipping-meta">
+            <span class="clipping-date">02 August 2025</span>
+            <h3>The Economic Times</h3>
+            <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+          </div>
+        </article>
+
+        <article class="media-clipping-card" data-pub="Dainik Bhaskar">
+          <button type="button" class="clipping-thumb-btn media-card" data-img="assets/img/press/press-3.svg" data-title="Dainik Bhaskar — 19 May 2025">
+            <img src="assets/img/press/press-3.svg" alt="Dainik Bhaskar — 19 May 2025" loading="lazy" />
+            <span class="clipping-zoom-pill">View Clipping</span>
+          </button>
+          <div class="clipping-meta">
+            <span class="clipping-date">19 May 2025</span>
+            <h3>Dainik Bhaskar</h3>
+            <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+          </div>
+        </article>
+
+        <article class="media-clipping-card" data-pub="Deccan Herald">
+          <button type="button" class="clipping-thumb-btn media-card" data-img="assets/img/press/press-4.svg" data-title="Deccan Herald — 11 February 2025">
+            <img src="assets/img/press/press-4.svg" alt="Deccan Herald — 11 February 2025" loading="lazy" />
+            <span class="clipping-zoom-pill">View Clipping</span>
+          </button>
+          <div class="clipping-meta">
+            <span class="clipping-date">11 February 2025</span>
+            <h3>Deccan Herald</h3>
+            <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+          </div>
+        </article>
+
+        <article class="media-clipping-card" data-pub="Lokmat">
+          <button type="button" class="clipping-thumb-btn media-card" data-img="assets/img/press/press-5.svg" data-title="Lokmat — 26 November 2024">
+            <img src="assets/img/press/press-5.svg" alt="Lokmat — 26 November 2024" loading="lazy" />
+            <span class="clipping-zoom-pill">View Clipping</span>
+          </button>
+          <div class="clipping-meta">
+            <span class="clipping-date">26 November 2024</span>
+            <h3>Lokmat</h3>
+            <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+          </div>
+        </article>
+
+        <article class="media-clipping-card" data-pub="The Times of India">
+          <button type="button" class="clipping-thumb-btn media-card" data-img="assets/img/press/press-6.svg" data-title="The Times of India — 08 August 2024">
+            <img src="assets/img/press/press-6.svg" alt="The Times of India — 08 August 2024" loading="lazy" />
+            <span class="clipping-zoom-pill">View Clipping</span>
+          </button>
+          <div class="clipping-meta">
+            <span class="clipping-date">08 August 2024</span>
+            <h3>The Times of India</h3>
+            <span class="clipping-source-link">Click cutout to read full article &rarr;</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-clean">
+    <div class="container">
+      <div class="row gx-lg-5 gy-4 align-items-start">
+        <div class="col-lg-4 col-md-6">
+          <a href="index.html" class="brand-logo mb-3"><img src="assets/img/Ace-logo.png" alt="Ace Infra" class="footer-logo-img" /></a>
+          <p class="footer-desc">Ace Infra Private Limited develops RERA-sanctioned residential and commercial plotted layouts engineered for clear titles and lasting value.</p>
+          <div class="footer-office-box"><i class="fa-solid fa-location-dot"></i><span>Plot No. 57A, Navjeevan Colony, Wardha Road, Nagpur - 440015</span></div>
+          <div class="footer-rera-note">MahaRERA &amp; NMRDA Compliant Developments</div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h4 class="footer-col-title">Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="media.html">Media</a></li>
+            <li><a href="career.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-col-title">Developments</h4>
+          <ul class="footer-links">
+            <li><a href="project-details.html?slug=emerald-enclave">Emerald Enclave</a></li>
+            <li><a href="project-details.html?slug=meridian-greens">Meridian Greens</a></li>
+            <li><a href="project-details.html?slug=crest-boulevard">Crest Boulevard</a></li>
+            <li><a href="project-details.html?slug=horizon-estates">Horizon Estates</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-col-title">Advisory Desk</h4>
+          <a class="footer-contact-line" href="tel:+918446915896">+91 84469 15896</a>
+          <a class="footer-contact-line" href="mailto:aceeinfrapvtltd@gmail.com">aceeinfrapvtltd@gmail.com</a>
+          <div class="footer-hours">Mon – Sun &middot; 9:30 AM – 7:00 PM</div>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Ace Infra Private Limited. All Rights Reserved.</span>
+        <div class="footer-legal">
+          <a href="about.html">RERA Disclosures</a>
+          <a href="contact.html">Privacy Policy</a>
+          <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="footer-top-link">Back to Top <i class="fa-solid fa-arrow-up"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="modal fade" id="mediaLightboxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 overflow-hidden" style="background: #0b111e;">
+        <div class="modal-header border-0 px-4 py-3">
+          <h5 class="modal-title text-white fs-6" id="lightboxTitle">Gallery Preview</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0">
+          <img id="lightboxImg" src="" alt="Preview" class="w-100" style="max-height: 72vh; object-fit: cover;" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <!-- Floating Call & WhatsApp Widget -->
+  <div class="floating-contact-widget" aria-label="Quick Contact">
+    <a href="tel:+918446915896" class="fcw-btn fcw-call" aria-label="Call +91 84469 15896">
+      <i class="fa-solid fa-phone"></i>
+      <span class="fcw-tooltip">Call +91 84469 15896</span>
+    </a>
+    <a
+      href="https://wa.me/918446915896?text=Hello%20Ace%20Infra%2C%20I%20would%20like%20details%20about%20your%20plotted%20layouts."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="fcw-btn fcw-whatsapp"
+      aria-label="Chat on WhatsApp"
+    >
+      <i class="fa-brands fa-whatsapp"></i>
+      <span class="fcw-tooltip">WhatsApp Us</span>
+    </a>
+  </div>
+
+</body>
+</html>

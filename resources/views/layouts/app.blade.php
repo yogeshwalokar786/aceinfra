@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="@yield('meta_description', 'Ace Infra Private Limited — MahaRERA-approved plotted developments and land infrastructure in Nagpur.')" />
+  <title>@yield('title', 'Ace Infra Private Limited — Plotted Layouts & Land Development')</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  @stack('styles')
+  <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}" />
+</head>
+<body>
+
+  @hasSection('preloader')
+    @yield('preloader')
+  @endif
+
+  <!-- Header -->
+  <header class="header {{ request()->routeIs('home') ? '' : 'is-sticky' }}" id="mainHeader">
+    <div class="container">
+      <div class="primary-header-inner">
+        <a href="{{ route('home') }}" class="brand-logo">
+          <img src="{{ asset('assets/img/Ace-logo.png') }}" alt="Ace Infra Private Limited" class="brand-logo-img" />
+        </a>
+
+        <nav class="header-menu-wrap" aria-label="Primary Navigation">
+          <ul>
+            <li class="{{ request()->routeIs('about') ? 'active' : '' }}"><a href="{{ route('about') }}">About</a></li>
+            <li class="{{ request()->routeIs('projects', 'project.details') ? 'active' : '' }}"><a href="{{ route('projects') }}">Projects</a></li>
+            <li class="{{ request()->routeIs('media') ? 'active' : '' }}"><a href="{{ route('media') }}">Media</a></li>
+            <li class="{{ request()->routeIs('careers') ? 'active' : '' }}"><a href="{{ route('careers') }}">Careers</a></li>
+            <li class="{{ request()->routeIs('contact') ? 'active' : '' }}"><a href="{{ route('contact') }}">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-right-wrap">
+          <a href="{{ route('contact') }}" class="slick-btn white d-none d-sm-inline-flex">
+            Book Site Visit <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <button type="button" class="header-icon-btn mobile-menu-trigger" id="mobileMenuBtn" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer (Left-to-Right) -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div class="drawer-head">
+      <a href="{{ route('home') }}" class="brand-logo">
+        <img src="{{ asset('assets/img/Ace-logo.png') }}" alt="Ace Infra Private Limited" class="brand-logo-img" />
+      </a>
+      <button type="button" class="header-icon-btn" id="drawerCloseBtn" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="drawer-status">
+      <span class="status-dot"></span>
+      <span>MahaRERA &amp; NMRDA Approved Layouts</span>
+    </div>
+
+    <div class="drawer-section-label">Navigation</div>
+    <ul class="drawer-nav">
+      <li><a href="{{ route('about') }}" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">01</span>About</span><i class="fa-solid fa-arrow-right"></i></a></li>
+      <li><a href="{{ route('projects') }}" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">02</span>Projects</span><i class="fa-solid fa-arrow-right"></i></a></li>
+      <li><a href="{{ route('media') }}" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">03</span>Media</span><i class="fa-solid fa-arrow-right"></i></a></li>
+      <li><a href="{{ route('careers') }}" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">04</span>Careers</span><i class="fa-solid fa-arrow-right"></i></a></li>
+      <li><a href="{{ route('contact') }}" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">05</span>Contact</span><i class="fa-solid fa-arrow-right"></i></a></li>
+    </ul>
+
+    <div class="drawer-section-label mt-4">Active Layouts</div>
+    <div class="drawer-layouts-grid">
+      <a href="{{ route('project.details', 'emerald-enclave') }}" class="drawer-layout-chip drawer-link">
+        <strong>Emerald Enclave</strong>
+        <span>Wardha Rd · ₹4,499/sq.ft</span>
+      </a>
+      <a href="{{ route('project.details', 'meridian-greens') }}" class="drawer-layout-chip drawer-link">
+        <strong>Meridian Greens</strong>
+        <span>MIHAN Corridor · ₹3,850/sq.ft</span>
+      </a>
+    </div>
+
+    <div class="drawer-actions">
+      <a href="{{ route('contact') }}" class="slick-btn gold w-100 justify-content-between">
+        Book Site Visit <i class="fa-solid fa-arrow-right"></i>
+      </a>
+      <a href="tel:+918446915896" class="slick-btn white w-100 justify-content-between">
+        Call +91 84469 15896 <i class="fa-solid fa-phone"></i>
+      </a>
+    </div>
+
+    <div class="drawer-foot">
+      <a href="mailto:aceeinfrapvtltd@gmail.com" class="drawer-mail">aceeinfrapvtltd@gmail.com</a>
+      <div class="drawer-socials">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+  </aside>
+
+  @yield('content')
+
+  <!-- Corporate Professional Footer -->
+  <footer class="footer-clean">
+    <div class="container">
+      <div class="row gx-lg-5 gy-4 align-items-start">
+        <div class="col-lg-4 col-md-6">
+          <a href="{{ route('home') }}" class="brand-logo mb-3">
+            <img src="{{ asset('assets/img/Ace-logo.png') }}" alt="Ace Infra Private Limited" class="footer-logo-img" />
+          </a>
+          <p class="footer-desc">Ace Infra Private Limited develops MahaRERA-sanctioned residential and commercial plotted layouts engineered for clear titles and lasting value.</p>
+          <div class="footer-office-box">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Plot No. 57A, Navjeevan Colony, Wardha Road, Nagpur - 440015</span>
+          </div>
+          <div class="footer-rera-note">MahaRERA &amp; NMRDA Compliant Developments</div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h4 class="footer-col-title">Company</h4>
+          <ul class="footer-links">
+            <li><a href="{{ route('about') }}">About Us</a></li>
+            <li><a href="{{ route('projects') }}">Projects</a></li>
+            <li><a href="{{ route('media') }}">Media</a></li>
+            <li><a href="{{ route('careers') }}">Careers</a></li>
+            <li><a href="{{ route('contact') }}">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-col-title">Developments</h4>
+          <ul class="footer-links">
+            <li><a href="{{ route('project.details', 'emerald-enclave') }}">Emerald Enclave</a></li>
+            <li><a href="{{ route('project.details', 'meridian-greens') }}">Meridian Greens</a></li>
+            <li><a href="{{ route('project.details', 'crest-boulevard') }}">Crest Boulevard</a></li>
+            <li><a href="{{ route('project.details', 'horizon-estates') }}">Horizon Estates</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6" id="contact">
+          <h4 class="footer-col-title">Advisory Desk</h4>
+          <a class="footer-contact-line" href="tel:+918446915896">+91 84469 15896</a>
+          <a class="footer-contact-line" href="mailto:aceeinfrapvtltd@gmail.com">aceeinfrapvtltd@gmail.com</a>
+          <div class="footer-hours">Mon – Sun &middot; 9:30 AM – 7:00 PM</div>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://wa.me/918446915896" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Ace Infra Private Limited. All Rights Reserved.</span>
+        <div class="footer-legal">
+          <a href="{{ route('about') }}">RERA Disclosures</a>
+          <a href="{{ route('contact') }}">Privacy Policy</a>
+          <a href="{{ route('careers') }}">Terms of Use</a>
+          <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="footer-top-link">Back to Top <i class="fa-solid fa-arrow-up"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Floating Call & WhatsApp Widget -->
+  <div class="floating-contact-widget" aria-label="Quick Contact">
+    <a href="tel:+918446915896" class="fcw-btn fcw-call" aria-label="Call +91 84469 15896">
+      <i class="fa-solid fa-phone"></i>
+      <span class="fcw-tooltip">Call +91 84469 15896</span>
+    </a>
+    <a
+      href="https://wa.me/918446915896?text=Hello%20Ace%20Infra%2C%20I%20would%20like%20details%20about%20your%20plotted%20layouts."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="fcw-btn fcw-whatsapp"
+      aria-label="Chat on WhatsApp"
+    >
+      <i class="fa-brands fa-whatsapp"></i>
+      <span class="fcw-tooltip">WhatsApp Us</span>
+    </a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  @stack('scripts')
+  <script src="{{ asset('assets/js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+@extends('layouts.app')
+
+@section('title', $project->name . ' — Ace Infra Private Limited')
+
+@section('content')
+  <!-- Project Single Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-breadcrumb">
+        <a href="{{ route('home') }}">Home</a> <span>/</span> <a href="{{ route('projects') }}">Projects</a> <span>/</span> <span class="current" id="pdBreadcrumb">{{ $project->name }}</span>
+      </div>
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-4">
+        <div>
+          <span class="pd-status-pill mb-3" id="pdStatus">{{ $project->status }}</span>
+          <h1 class="page-hero-title mb-2" id="pdTitle">{{ $project->name }}</h1>
+          <p class="page-hero-sub" id="pdLocation"><i class="fa-solid fa-location-dot me-1 text-warning"></i> {{ $project->location }}</p>
+        </div>
+        <div class="pd-hero-price">
+          <span>Starting From</span>
+          <strong id="pdPrice">{{ $project->price }}</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview + Sidebar Fact Sheet -->
+  <section class="sec-pad">
+    <div class="container">
+      <div class="row gy-5">
+        <!-- Left Content -->
+        <div class="col-lg-8">
+          <div class="pd-gallery-main">
+            <img id="pdMainImg" src="{{ asset($project->image) }}" alt="{{ $project->name }}" />
+          </div>
+
+          <div class="pd-thumbs" id="pdThumbs">
+            <button type="button" class="pd-thumb active" data-img="{{ asset($project->image) }}"><img src="{{ asset($project->image) }}" alt="{{ $project->name }} view" /></button>
+            <button type="button" class="pd-thumb" data-img="{{ asset('assets/img/hero-layout-2.jpg') }}"><img src="{{ asset('assets/img/hero-layout-2.jpg') }}" alt="Entrance gate" /></button>
+            <button type="button" class="pd-thumb" data-img="{{ asset('assets/img/feature-plot.jpg') }}"><img src="{{ asset('assets/img/feature-plot.jpg') }}" alt="Plot infrastructure" /></button>
+          </div>
+
+          <div class="mt-5">
+            <div class="eyebrow">Project Overview</div>
+            <h2 class="sec-title" style="font-size: 30px;">Master-planned <span>gated villa plots</span></h2>
+            <p id="pdOverview">{{ $project->overview }}</p>
+          </div>
+
+          <!-- Plot Configurations Table -->
+          <div class="mt-5">
+            <div class="eyebrow">Plot Dimensions &amp; Pricing</div>
+            <h3 class="fs-4 mb-3">Available Plot Configurations</h3>
+            <div class="table-responsive">
+              <table class="table pd-table align-middle">
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th>Area (Sq.Ft)</th>
+                    <th>Facing</th>
+                    <th>Status</th>
+                    <th class="text-end">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>30 &times; 40 ft</strong></td>
+                    <td>1,200 Sq.Ft</td>
+                    <td>East / North</td>
+                    <td><span class="pd-avail">Available</span></td>
+                    <td class="text-end"><a href="{{ route('contact') }}" class="slick-btn">Enquire</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>30 &times; 50 ft</strong></td>
+                    <td>1,500 Sq.Ft</td>
+                    <td>East / North / West</td>
+                    <td><span class="pd-avail">Available</span></td>
+                    <td class="text-end"><a href="{{ route('contact') }}" class="slick-btn">Enquire</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong>40 &times; 60 ft</strong></td>
+                    <td>2,400 Sq.Ft</td>
+                    <td>Corner / Park-Facing</td>
+                    <td><span class="pd-avail limited">Limited</span></td>
+                    <td class="text-end"><a href="{{ route('contact') }}" class="slick-btn">Enquire</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Infrastructure Highlights -->
+          <div class="mt-5">
+            <div class="eyebrow">Civil &amp; Amenity Standards</div>
+            <h3 class="fs-4 mb-3">Ready-to-Build Infrastructure</h3>
+            <div class="row g-3">
+              <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-road"></i> 40ft &amp; 60ft RCC Internal Roads</div></div>
+              <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-bolt"></i> Underground Power &amp; Optical Fiber</div></div>
+              <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-droplet"></i> Individual Water &amp; Rainwater Pits</div></div>
+              <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-shield-halved"></i> 24/7 Gated Security &amp; CCTV</div></div>
+              <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-tree"></i> Landscaped Civic Parks &amp; Tracks</div></div>
+              <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-file-shield"></i> 30-Year Vetted Clear Titles</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sticky Fact Sheet -->
+        <div class="col-lg-4">
+          <div class="info-panel pd-sticky-card">
+            <div class="eyebrow">Project Dossier</div>
+            <h3 id="pdSidebarTitle">{{ $project->name }}</h3>
+            <p class="mb-3">Complete statutory compliance and pre-approved national bank financing.</p>
+
+            <div class="info-row">
+              <i class="fa-solid fa-expand"></i>
+              <div><strong>Total Acreage</strong><span id="pdAcres">{{ $project->acres }}</span></div>
+            </div>
+            <div class="info-row">
+              <i class="fa-solid fa-ruler-combined"></i>
+              <div><strong>Plot Sizes</strong><span id="pdSizes">{{ $project->sizes }}</span></div>
+            </div>
+            <div class="info-row">
+              <i class="fa-solid fa-certificate"></i>
+              <div><strong>Approvals</strong><span id="pdApproval">{{ $project->approval }}</span></div>
+            </div>
+            <div class="info-row">
+              <i class="fa-solid fa-hashtag"></i>
+              <div><strong>RERA Reg. No</strong><span id="pdRera">{{ $project->rera }}</span></div>
+            </div>
+            <div class="info-row">
+              <i class="fa-solid fa-landmark"></i>
+              <div><strong>Approved Banks</strong><span>SBI, HDFC, ICICI &amp; Axis Bank</span></div>
+            </div>
+
+            <div class="d-flex flex-column gap-2 mt-4">
+              <a href="{{ route('contact') }}" class="slick-btn gold w-100 justify-content-between">Book Guided Site Visit <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="{{ route('contact') }}" class="slick-btn white w-100 justify-content-between">
+                Request CAD Master Plan <i class="fa-solid fa-download"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location Connectivity -->
+  <section class="sec-pad" style="background-color: var(--c-surface); border-top: 1px solid var(--c-border);">
+    <div class="container">
+      <div class="mb-4">
+        <div class="eyebrow">Connectivity</div>
+        <h2 class="sec-title mb-0">Strategic <span>corridor access</span></h2>
+      </div>
+      <div class="row gy-4">
+        <div class="col-lg-3 col-sm-6">
+          <div class="cap-item">
+            <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-laptop-code"></i></span><span class="cap-num">12 MIN</span></div>
+            <h3>IT &amp; Tech Hubs</h3>
+            <p>Direct arterial access to major SEZs, tech parks, and business districts.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-sm-6">
+          <div class="cap-item">
+            <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-graduation-cap"></i></span><span class="cap-num">08 MIN</span></div>
+            <h3>Schools &amp; Campuses</h3>
+            <p>Surrounded by leading CBSE, IB, and international residential schools.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-sm-6">
+          <div class="cap-item">
+            <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-hospital"></i></span><span class="cap-num">10 MIN</span></div>
+            <h3>Multi-Specialty Care</h3>
+            <p>Quick connectivity to 24/7 tertiary hospitals and wellness centers.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-sm-6">
+          <div class="cap-item">
+            <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-train-subway"></i></span><span class="cap-num">15 MIN</span></div>
+            <h3>Expressway &amp; Transit</h3>
+            <p>Seamless highway and upcoming metro corridor connectivity.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+@endsection

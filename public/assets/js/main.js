@@ -1,0 +1,372 @@
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Preloader
+  const preloader = document.getElementById("preloader");
+  if (preloader) {
+    window.setTimeout(() => preloader.classList.add("loaded"), 350);
+  }
+
+  // 2. Sticky Header
+  const header = document.getElementById("mainHeader");
+  const onScroll = () => {
+    if (!header) return;
+    if (window.scrollY > 40) {
+      header.classList.add("is-sticky");
+    } else {
+      header.classList.remove("is-sticky");
+    }
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // 3. Mobile Drawer
+  const mobileBtn = document.getElementById("mobileMenuBtn");
+  const drawer = document.getElementById("mobileDrawer");
+  const overlay = document.getElementById("drawerOverlay");
+  const closeBtn = document.getElementById("drawerCloseBtn");
+  const drawerLinks = document.querySelectorAll(".drawer-link");
+
+  const toggleDrawer = (open) => {
+    drawer?.classList.toggle("open", open);
+    overlay?.classList.toggle("open", open);
+  };
+
+  mobileBtn?.addEventListener("click", () => toggleDrawer(true));
+  closeBtn?.addEventListener("click", () => toggleDrawer(false));
+  overlay?.addEventListener("click", () => toggleDrawer(false));
+  drawerLinks.forEach((link) => link.addEventListener("click", () => toggleDrawer(false)));
+
+  // 4. Carousels
+  if (typeof Swiper !== "undefined") {
+    new Swiper(".project-carousel", {
+      slidesPerView: 1,
+      spaceBetween: 28,
+      loop: true,
+      speed: 700,
+      navigation: {
+        nextEl: ".project-next",
+        prevEl: ".project-prev",
+      },
+      breakpoints: {
+        768: { slidesPerView: 2 },
+        1200: { slidesPerView: 3 },
+      },
+    });
+
+    new Swiper(".testi-carousel", {
+      slidesPerView: 1,
+      spaceBetween: 22,
+      loop: true,
+      speed: 700,
+      autoplay: {
+        delay: 5000,
+        disableOnInteraction: false,
+      },
+      navigation: {
+        nextEl: ".testi-next",
+        prevEl: ".testi-prev",
+      },
+      breakpoints: {
+        768: { slidesPerView: 2 },
+        1200: { slidesPerView: 3 },
+      },
+    });
+  }
+
+  // 5. About Interactive Pillar Tabs
+  const aboutData = {
+    vision: {
+      img: "assets/img/feature-plot.jpg",
+      desc: "We acquire high-appreciation growth corridors and engineer master-planned townships where families build custom villas and investors secure generational wealth.",
+    },
+    legal: {
+      img: "assets/img/hero-layout-2.jpg",
+      desc: "Every Ace Infra layout undergoes a 30-year parent-deed title audit, RERA registration, DTCP/BMRDA sanction, and pre-approval with SBI, HDFC, and ICICI.",
+    },
+    civil: {
+      img: "assets/img/hero-layout-1.jpg",
+      desc: "Before a single plot is handed over, we complete 40ft & 60ft RCC roads, concealed underground power & fiber, metered water lines, and landscaped parks.",
+    },
+  };
+
+  const aboutTabs = document.querySelectorAll("#aboutTabs .about-tab");
+  const aboutMainImg = document.getElementById("aboutMainImg");
+  const aboutTabDesc = document.getElementById("aboutTabDesc");
+
+  aboutTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const key = tab.getAttribute("data-tab");
+      const entry = aboutData[key];
+      if (!entry) return;
+      aboutTabs.forEach((t) => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      if (aboutMainImg) aboutMainImg.src = entry.img;
+      if (aboutTabDesc) aboutTabDesc.textContent = entry.desc;
+    });
+  });
+
+  // 6. Animated Counters on Scroll
+  const counters = document.querySelectorAll(".counter-num");
+  const animateCounter = (el) => {
+    const target = Number(el.getAttribute("data-target") || 0);
+    const duration = 1200;
+    const start = performance.now();
+    const step = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      el.textContent = Math.floor(progress * target).toLocaleString();
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target.toLocaleString();
+    };
+    requestAnimationFrame(step);
+  };
+
+  if ("IntersectionObserver" in window && counters.length) {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+    counters.forEach((c) => observer.observe(c));
+  }
+
+  // 7. Toast Helper
+  const toast = document.getElementById("toastBanner");
+  const showToast = (msg) => {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("show");
+    window.setTimeout(() => toast.classList.remove("show"), 4200);
+  };
+
+  // 8. Projects Page Filtering
+  const projectBar = document.getElementById("projectFilters");
+  if (projectBar) {
+    const btns = projectBar.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".project-card-col");
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter");
+        btns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        cards.forEach((card) => {
+          const cat = card.getAttribute("data-category");
+          card.style.display = filter === "all" || cat === filter ? "" : "none";
+        });
+      });
+    });
+  }
+
+  // 9. Press Newspaper Clippings Filter & Lightbox
+  const pressBar = document.getElementById("pressFilters");
+  const pressCountLabel = document.getElementById("pressCountLabel");
+  if (pressBar) {
+    const pressBtns = pressBar.querySelectorAll(".filter-btn");
+    const pressCards = document.querySelectorAll("#pressClippingsGrid .media-clipping-card");
+    pressBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pub = btn.getAttribute("data-pub");
+        pressBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        let shown = 0;
+        pressCards.forEach((card) => {
+          const match = pub === "all" || card.getAttribute("data-pub") === pub;
+          card.style.display = match ? "" : "none";
+          if (match) shown += 1;
+        });
+        if (pressCountLabel) {
+          pressCountLabel.textContent = `Showing ${shown} of ${pressCards.length} clippings`;
+        }
+      });
+    });
+  }
+
+  const lightboxModalEl = document.getElementById("mediaLightboxModal");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxTitle = document.getElementById("lightboxTitle");
+  document.querySelectorAll(".media-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      if (!lightboxModalEl || typeof bootstrap === "undefined") return;
+      if (lightboxImg) lightboxImg.src = card.getAttribute("data-img") || "";
+      if (lightboxTitle) lightboxTitle.textContent = card.getAttribute("data-title") || "Preview";
+      bootstrap.Modal.getOrCreateInstance(lightboxModalEl).show();
+    });
+  });
+
+  // 10. Career Page Department Filter + Search
+  const careerBar = document.getElementById("careerFilters");
+  const careerSearch = document.getElementById("careerSearchInput");
+  const careerCount = document.getElementById("careerCountLabel");
+  const careerCards = document.querySelectorAll("#careerJobsList .job-card");
+
+  const filterCareers = () => {
+    if (!careerCards.length) return;
+    const activeDept = careerBar?.querySelector(".filter-btn.active")?.getAttribute("data-dept") || "all";
+    const query = (careerSearch?.value || "").trim().toLowerCase();
+    let shown = 0;
+    careerCards.forEach((card) => {
+      const matchDept = activeDept === "all" || card.getAttribute("data-dept") === activeDept;
+      const matchText = !query || (card.getAttribute("data-search") || "").includes(query) || card.textContent.toLowerCase().includes(query);
+      const visible = matchDept && matchText;
+      card.style.display = visible ? "" : "none";
+      if (visible) shown += 1;
+    });
+    if (careerCount) {
+      careerCount.textContent = `Showing ${shown} of ${careerCards.length} roles`;
+    }
+  };
+
+  if (careerBar) {
+    careerBar.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        careerBar.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        filterCareers();
+      });
+    });
+  }
+  careerSearch?.addEventListener("input", filterCareers);
+
+  // 11. Project Single Page Dynamic Loader & Thumbnail Switcher
+  const projectCatalog = {
+    "emerald-enclave": {
+      name: "Ace Emerald Enclave",
+      status: "Ready to Register",
+      location: "Sarjapur Road Growth Corridor · Bengaluru",
+      price: "₹4,499 / sq.ft",
+      acres: "28 Acres · 340 Villa Plots",
+      sizes: "1,200 – 2,400 Sq.Ft",
+      approval: "RERA & BMRDA Sanctioned",
+      rera: "PRM/KA/RERA/1251/309/PR/240812",
+      img: "assets/img/hero-layout-1.jpg",
+      overview: "Spread across 28 lush acres off Sarjapur Road, Ace Emerald Enclave offers 340 RERA-approved villa plots with 40ft & 60ft RCC roads, underground power & fiber, and immediate registration readiness.",
+    },
+    "meridian-greens": {
+      name: "Ace Meridian Greens",
+      status: "Ready to Register",
+      location: "North Airport Corridor · Bengaluru",
+      price: "₹3,850 / sq.ft",
+      acres: "42 Acres · 490 Gated Plots",
+      sizes: "1,500 – 3,000 Sq.Ft",
+      approval: "RERA & DTCP Sanctioned",
+      rera: "PRM/KA/RERA/1251/309/PR/241104",
+      img: "assets/img/hero-layout-2.jpg",
+      overview: "Strategically located in the high-appreciation North Airport Corridor, Ace Meridian Greens spans 42 acres with grand entrance boulevards, landscaped parks, and pre-approved loans from SBI, HDFC, and ICICI.",
+    },
+    "crest-boulevard": {
+      name: "Ace Crest Boulevard",
+      status: "Ongoing Phase II",
+      location: "Kanakapura Green Belt · Bengaluru",
+      price: "₹4,150 / sq.ft",
+      acres: "19 Acres · 210 Villa Plots",
+      sizes: "1,200 – 4,000 Sq.Ft",
+      approval: "RERA Sanctioned",
+      rera: "PRM/KA/RERA/1251/309/PR/250118",
+      img: "assets/img/feature-plot.jpg",
+      overview: "Nestled in the serene Kanakapura Green Belt, Ace Crest Boulevard features Phase II villa plots with a completed community clubhouse, jogging tracks, and 100% underground utilities.",
+    },
+    "horizon-estates": {
+      name: "Ace Horizon Estates",
+      status: "New Launch",
+      location: "Expressway Junction · Bengaluru",
+      price: "₹3,499 / sq.ft",
+      acres: "35 Acres · 410 Corner & Park Plots",
+      sizes: "1,500 – 2,400 Sq.Ft",
+      approval: "RERA Approved",
+      rera: "PRM/KA/RERA/1251/309/PR/250622",
+      img: "assets/img/hero-layout-1.jpg",
+      overview: "Positioned at the Expressway Junction growth node, Ace Horizon Estates brings 35 acres of master-planned corner and park-facing plots engineered for strong capital appreciation.",
+    },
+  };
+
+  const pdTitle = document.getElementById("pdTitle");
+  const pdParams = new URLSearchParams(window.location.search);
+  if (pdTitle && pdParams.has("slug")) {
+    const slug = pdParams.get("slug");
+    const data = projectCatalog[slug] || projectCatalog["emerald-enclave"];
+
+    document.title = `${data.name} — Ace Infra Private Limited`;
+    pdTitle.textContent = data.name;
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+    setText("pdBreadcrumb", data.name);
+    setText("pdStatus", data.status);
+    setText("pdPrice", data.price);
+    setText("pdSidebarTitle", data.name);
+    setText("pdAcres", data.acres);
+    setText("pdSizes", data.sizes);
+    setText("pdApproval", data.approval);
+    setText("pdRera", data.rera);
+    setText("pdOverview", data.overview);
+
+    const locEl = document.getElementById("pdLocation");
+    if (locEl) locEl.innerHTML = `<i class="fa-solid fa-location-dot me-1 text-warning"></i> ${data.location}`;
+
+    const mainImg = document.getElementById("pdMainImg");
+    if (mainImg) mainImg.src = data.img;
+  }
+
+  document.querySelectorAll("#pdThumbs .pd-thumb").forEach((thumb) => {
+    thumb.addEventListener("click", () => {
+      document.querySelectorAll("#pdThumbs .pd-thumb").forEach((t) => t.classList.remove("active"));
+      thumb.classList.add("active");
+      const mainImg = document.getElementById("pdMainImg");
+      if (mainImg) mainImg.src = thumb.getAttribute("data-img") || "";
+    });
+  });
+
+  // 12. Contact Page Custom Branded Office Map (No GMB / No API Key)
+  const mapEl = document.getElementById("aceOfficeMap");
+  if (mapEl && typeof L !== "undefined") {
+    const coords = [21.114222, 79.073417];
+    const map = L.map("aceOfficeMap", {
+      center: coords,
+      zoom: 16,
+      scrollWheelZoom: false,
+    });
+
+    L.tileLayer("https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
+      attribution: "&copy; Google Maps",
+      maxZoom: 20,
+    }).addTo(map);
+
+    const aceIcon = L.divIcon({
+      className: "",
+      html: '<div class="ace-map-pin"></div>',
+      iconSize: [34, 34],
+      iconAnchor: [17, 34],
+      popupAnchor: [0, -34],
+    });
+
+    const marker = L.marker(coords, { icon: aceIcon }).addTo(map);
+    marker
+      .bindPopup(
+        '<div style="font-family: Plus Jakarta Sans, sans-serif; min-width: 210px;">' +
+          '<strong style="color:#0b111e; font-size:14px; display:block; margin-bottom:4px;">Ace Infra Private Limited</strong>' +
+          '<span style="color:#5c5e63; font-size:12px; display:block; line-height:1.45; margin-bottom:8px;">Plot No. 57A, Navjeevan Colony,<br>Wardha Road, Nagpur - 440015</span>' +
+          '<a href="https://maps.google.com/?q=21.114222,79.073417" target="_blank" rel="noopener" style="color:#b38945; font-weight:700; font-size:12px;">Open Directions &rarr;</a>' +
+        "</div>"
+      )
+      .openPopup();
+  }
+
+  // 13. Copy-to-Clipboard Helper on Contact Page
+  document.querySelectorAll(".copy-trigger").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const val = btn.getAttribute("data-copy");
+      if (val && navigator.clipboard) {
+        navigator.clipboard.writeText(val).then(() => showToast("Office address copied to clipboard."));
+      }
+    });
+  });
+});

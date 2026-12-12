@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440">
+  <rect width="600" height="440" fill="#f4f1ea"/>
+  <rect x="18" y="18" width="564" height="404" fill="none" stroke="#c5bfb2" stroke-width="1"/>
+  <text x="300" y="54" text-anchor="middle" fill="#0b3c6d" font-family="Georgia, serif" font-size="24" font-weight="700" letter-spacing="1.5">DAINIK BHASKAR</text>
+  <line x1="36" y1="68" x2="564" y2="68" stroke="#0b3c6d" stroke-width="2"/>
+  <text x="36" y="92" fill="#555555" font-family="Arial, sans-serif" font-size="11" font-weight="700">INFRASTRUCTURE SPECIAL · 19 MAY 2025</text>
+  <text x="36" y="128" fill="#111111" font-family="Georgia, serif" font-size="22" font-weight="700">Ace Infra Completes 24th Gated Layout</text>
+  <text x="36" y="156" fill="#111111" font-family="Georgia, serif" font-size="22" font-weight="700">With Underground Power &amp; Rainwater Grid</text>
+  <g fill="#333333" font-family="Georgia, serif" font-size="13">
+    <text x="36" y="198">Marking a major milestone of 4,200+ happy plot owners, Ace Infra Private Limited</text>
+    <text x="36" y="220">announced timely handover of its latest residential township ahead of schedule.</text>
+    <text x="36" y="252">All internal 40ft and 60ft roads, LED avenue lighting, optical fiber conduits, and</text>
+    <text x="36" y="274">15% landscaped civic parks have been certified by statutory authorities.</text>
+    <text x="36" y="306">Pre-approved plot loans from SBI, HDFC, and ICICI enable immediate registration.</text>
+  </g>
+</svg>

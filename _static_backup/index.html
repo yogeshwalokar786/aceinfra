@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Ace Infra — Minimal, RERA-approved plotted developments and layout properties." />
+  <title>Ace Infra — Plotted Layouts &amp; Land Development</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <img src="assets/img/Ace-logo.png" alt="Ace Infra Private Limited" class="preloader-logo-img" />
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="mainHeader">
+    <div class="container">
+      <div class="primary-header-inner">
+        <a href="#home" class="brand-logo">
+          <img src="assets/img/Ace-logo.png" alt="Ace Infra Private Limited" class="brand-logo-img" />
+        </a>
+
+        <nav class="header-menu-wrap" aria-label="Primary Navigation">
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="media.html">Media</a></li>
+            <li><a href="career.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-right-wrap">
+          <a href="contact.html" class="slick-btn white d-none d-sm-inline-flex">Book Site Visit <i class="fa-solid fa-arrow-right"></i></a>
+          <button type="button" class="header-icon-btn mobile-menu-trigger" id="mobileMenuBtn" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Advanced Mobile Drawer (Left-to-Right) -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div class="drawer-head">
+      <a href="#home" class="brand-logo">
+        <img src="assets/img/Ace-logo.png" alt="Ace Infra Private Limited" class="brand-logo-img" />
+      </a>
+      <button type="button" class="header-icon-btn" id="drawerCloseBtn" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="drawer-status">
+      <span class="status-dot"></span>
+      <span>RERA &amp; BMRDA Approved Layouts</span>
+    </div>
+
+    <div class="drawer-section-label">Navigation</div>
+    <ul class="drawer-nav">
+      <li>
+        <a href="about.html" class="drawer-link">
+          <span class="drawer-link-left"><span class="drawer-idx">01</span>About</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </li>
+      <li>
+        <a href="projects.html" class="drawer-link">
+          <span class="drawer-link-left"><span class="drawer-idx">02</span>Projects</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </li>
+      <li>
+        <a href="media.html" class="drawer-link">
+          <span class="drawer-link-left"><span class="drawer-idx">03</span>Media</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </li>
+      <li>
+        <a href="career.html" class="drawer-link">
+          <span class="drawer-link-left"><span class="drawer-idx">04</span>Careers</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </li>
+      <li>
+        <a href="contact.html" class="drawer-link">
+          <span class="drawer-link-left"><span class="drawer-idx">05</span>Contact</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </li>
+    </ul>
+
+    <div class="drawer-section-label mt-4">Active Layouts</div>
+    <div class="drawer-layouts-grid">
+      <a href="#layouts" class="drawer-layout-chip drawer-link">
+        <strong>Emerald Enclave</strong>
+        <span>Sarjapur Rd · ₹4,499/sq.ft</span>
+      </a>
+      <a href="#layouts" class="drawer-layout-chip drawer-link">
+        <strong>Meridian Greens</strong>
+        <span>North Corridor · ₹3,850/sq.ft</span>
+      </a>
+    </div>
+
+    <div class="drawer-actions">
+      <a href="contact.html" class="slick-btn gold w-100 justify-content-between">Book Site Visit <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="tel:+918446915896" class="slick-btn white w-100 justify-content-between">
+        Call +91 84469 15896 <i class="fa-solid fa-phone"></i>
+      </a>
+    </div>
+
+    <div class="drawer-foot">
+      <a href="mailto:aceeinfrapvtltd@gmail.com" class="drawer-mail">aceeinfrapvtltd@gmail.com</a>
+      <div class="drawer-socials">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 1. Hero Video Section -->
+  <section class="hero-section" id="home">
+    <video
+      id="heroBgVideo"
+      class="hero-video-bg"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="assets/img/hero-poster.jpg"
+    >
+      <source src="assets/video/hero-layout-opt.mp4" type="video/mp4" />
+    </video>
+
+    <div class="container hero-container">
+      <div class="hero-top">
+        <div class="eyebrow">RERA &amp; BMRDA Approved</div>
+        <h1 class="hero-title">Building Landmark <br> <span>Plotted Layouts</span></h1>
+        <p class="hero-sub">Clear-title villa plots and master-planned gated communities engineered with ready roads, underground utilities, and lasting value.</p>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="hero-cta-row">
+          <a href="#layouts" class="slick-btn gold">
+            Explore Layouts <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#about" class="slick-btn white">
+            18+ Years of Legacy
+          </a>
+        </div>
+
+        <div class="hero-meta-strip">
+          <div>
+            <strong>24+</strong>
+            <span>Delivered Layouts</span>
+          </div>
+          <div>
+            <strong>650+</strong>
+            <span>Acres Planned</span>
+          </div>
+          <div>
+            <strong>100%</strong>
+            <span>Clear Titles</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-wave" aria-hidden="true">
+      <svg class="wave-layer wave-back" viewBox="0 0 2880 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,65 C360,15 360,115 720,65 C1080,15 1080,115 1440,65 C1800,15 1800,115 2160,65 C2520,15 2520,115 2880,65 L2880,140 L0,140 Z" fill="rgba(212, 168, 67, 0.30)" />
+      </svg>
+      <svg class="wave-layer wave-mid" viewBox="0 0 2880 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,75 C360,125 360,25 720,75 C1080,125 1080,25 1440,75 C1800,125 1800,25 2160,75 C2520,125 2520,25 2880,75 L2880,140 L0,140 Z" fill="rgba(255, 255, 255, 0.48)" />
+      </svg>
+      <svg class="wave-layer wave-front" viewBox="0 0 2880 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,85 C360,40 360,130 720,85 C1080,40 1080,130 1440,85 C1800,40 1800,130 2160,85 C2520,40 2520,130 2880,85 L2880,140 L0,140 Z" fill="#ffffff" />
+        <path d="M0,85 C360,40 360,130 720,85 C1080,40 1080,130 1440,85 C1800,40 1800,130 2160,85 C2520,40 2520,130 2880,85" fill="none" stroke="rgba(212, 168, 67, 0.72)" stroke-width="2" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- 2. Capabilities (Balanced Architectural Cards + Wireframe BG) -->
+  <section class="sec-pad cap-section" id="services">
+    <div class="container">
+      <div class="row align-items-end mb-5">
+        <div class="col-lg-6">
+          <div class="eyebrow">Who We Are</div>
+          <h2 class="sec-title mb-lg-0">Engineering <span>future communities</span> from the ground up</h2>
+        </div>
+        <div class="col-lg-5 offset-lg-1">
+          <p class="mb-0">We acquire high-growth urban corridors and transform raw acreage into legally compliant, infrastructure-ready plotted developments.</p>
+        </div>
+      </div>
+
+      <div class="cap-grid">
+        <div class="cap-item">
+          <div class="cap-icon-row">
+            <span class="cap-icon"><i class="fa-solid fa-map-location-dot"></i></span>
+            <span class="cap-num">01</span>
+          </div>
+          <h3>Master-Planned Layouts</h3>
+          <p>Thoughtfully zoned townships with optimal plot orientations, wide turning radii, and civic parks.</p>
+          <div class="cap-footer">
+            <span>40ft &amp; 60ft Road Grid</span>
+            <a href="#layouts" aria-label="View Master-Planned Layouts"><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-icon-row">
+            <span class="cap-icon"><i class="fa-solid fa-file-shield"></i></span>
+            <span class="cap-num">02</span>
+          </div>
+          <h3>Clear Title &amp; Approvals</h3>
+          <p>30-year vetted parent deeds, RERA registration, DTCP/BMRDA sanction, and bank pre-approvals.</p>
+          <div class="cap-footer">
+            <span>100% RERA &amp; Bank Approved</span>
+            <a href="#about" aria-label="View Legal Approvals"><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-icon-row">
+            <span class="cap-icon"><i class="fa-solid fa-road"></i></span>
+            <span class="cap-num">03</span>
+          </div>
+          <h3>Turnkey Infrastructure</h3>
+          <p>Concrete roads, underground stormwater drains, concealed power lines, and metered water.</p>
+          <div class="cap-footer">
+            <span>Ready Before Handover</span>
+            <a href="#layouts" aria-label="View Infrastructure"><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="cap-item">
+          <div class="cap-icon-row">
+            <span class="cap-icon"><i class="fa-solid fa-building-columns"></i></span>
+            <span class="cap-num">04</span>
+          </div>
+          <h3>Plot Advisory</h3>
+          <p>Dedicated advisors helping families and investors select high-yield corner and park-facing plots.</p>
+          <div class="cap-footer">
+            <span>Guided Site Selection</span>
+            <a href="contact.html" aria-label="Book Plot Advisory"><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. About Section (Advanced Interactive Showcase) -->
+  <section class="sec-pad about-clean" id="about">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-6">
+          <div class="about-bento-wrap">
+            <div class="about-img-clean">
+              <img id="aboutMainImg" src="assets/img/feature-plot.jpg" alt="Ace Infra landscaped residential layout" />
+            </div>
+
+            <div class="about-inset-card">
+              <img src="assets/img/hero-layout-2.jpg" alt="Gated community entrance" />
+              <div class="about-inset-meta">
+                <span>Flagship Standard</span>
+                <strong>Gated Boulevards</strong>
+              </div>
+            </div>
+
+            <div class="about-bento-stats">
+              <div class="bento-stat">
+                <strong>18+</strong>
+                <span>Years Legacy</span>
+              </div>
+              <div class="bento-stat">
+                <strong>30-Yr</strong>
+                <span>Title Audit</span>
+              </div>
+              <div class="bento-stat">
+                <strong>100%</strong>
+                <span>RERA Compliant</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5 offset-lg-1">
+          <div class="eyebrow">Established 2008</div>
+          <h2 class="sec-title">Where land meets <span>vision, and value</span> grows</h2>
+
+          <!-- Interactive Pillar Tabs -->
+          <div class="about-tabs" id="aboutTabs" role="tablist">
+            <button type="button" class="about-tab active" data-tab="vision" role="tab" aria-selected="true">01. Vision</button>
+            <button type="button" class="about-tab" data-tab="legal" role="tab" aria-selected="false">02. Legal Rigor</button>
+            <button type="button" class="about-tab" data-tab="civil" role="tab" aria-selected="false">03. Civil Quality</button>
+          </div>
+
+          <div class="about-tab-panel" id="aboutTabContent">
+            <p id="aboutTabDesc">We acquire high-appreciation growth corridors and engineer master-planned townships where families build custom villas and investors secure generational wealth.</p>
+
+            <div class="about-pillars-grid" id="aboutTabGrid">
+              <div class="pillar-box">
+                <i class="fa-solid fa-landmark"></i>
+                <div>
+                  <strong>RERA &amp; BMRDA</strong>
+                  <span>100% Sanctioned Layouts</span>
+                </div>
+              </div>
+              <div class="pillar-box">
+                <i class="fa-solid fa-bolt"></i>
+                <div>
+                  <strong>Underground Grid</strong>
+                  <span>Power, Fiber &amp; Water</span>
+                </div>
+              </div>
+              <div class="pillar-box">
+                <i class="fa-solid fa-file-signature"></i>
+                <div>
+                  <strong>Clear 30-Yr Deed</strong>
+                  <span>Instant e-Khata Transfer</span>
+                </div>
+              </div>
+              <div class="pillar-box">
+                <i class="fa-solid fa-shield-halved"></i>
+                <div>
+                  <strong>24/7 Security</strong>
+                  <span>Perimeter &amp; CCTV Gate</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="contact.html" class="slick-btn gold">Request Master Plan <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="#layouts" class="slick-btn white">
+              View Active Layouts
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Advanced Counter / Track Record Section -->
+  <section class="metrics-strip">
+    <div class="container">
+      <div class="metrics-head">
+        <div>
+          <div class="eyebrow">Proven Track Record</div>
+          <h2 class="sec-title mb-0">Numbers built on <span>clear-title delivery</span></h2>
+        </div>
+        <div class="metrics-trust-pill">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>100% On-Time Handover Since 2008</span>
+        </div>
+      </div>
+
+      <div class="row gy-4">
+        <div class="col-lg-3 col-sm-6">
+          <div class="metric-card">
+            <span class="metric-watermark">01</span>
+            <div class="metric-top">
+              <span class="metric-icon"><i class="fa-solid fa-calendar-check"></i></span>
+              <span class="metric-tag">Since 2008</span>
+            </div>
+            <div class="metric-val"><span class="counter-num" data-target="18">0</span><span class="plus">+</span></div>
+            <h3 class="metric-title">Years of Land Development</h3>
+            <p class="metric-sub">Consistent growth across high-value urban corridors.</p>
+            <div class="metric-bar"><span style="width: 92%;"></span></div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-sm-6">
+          <div class="metric-card metric-card-featured">
+            <span class="metric-watermark">02</span>
+            <div class="metric-top">
+              <span class="metric-icon"><i class="fa-solid fa-layer-group"></i></span>
+              <span class="metric-tag">Delivered</span>
+            </div>
+            <div class="metric-val"><span class="counter-num" data-target="24">0</span><span class="plus">+</span></div>
+            <h3 class="metric-title">Gated Layouts Completed</h3>
+            <p class="metric-sub">RERA &amp; BMRDA sanctioned townships with ready roads.</p>
+            <div class="metric-bar"><span style="width: 86%;"></span></div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-sm-6">
+          <div class="metric-card">
+            <span class="metric-watermark">03</span>
+            <div class="metric-top">
+              <span class="metric-icon"><i class="fa-solid fa-compass"></i></span>
+              <span class="metric-tag">Master-Planned</span>
+            </div>
+            <div class="metric-val"><span class="counter-num" data-target="650">0</span><span class="plus">+</span></div>
+            <h3 class="metric-title">Acres Developed</h3>
+            <p class="metric-sub">Engineered with underground utilities &amp; civic parks.</p>
+            <div class="metric-bar"><span style="width: 88%;"></span></div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-sm-6">
+          <div class="metric-card">
+            <span class="metric-watermark">04</span>
+            <div class="metric-top">
+              <span class="metric-icon"><i class="fa-solid fa-users"></i></span>
+              <span class="metric-tag">Verified</span>
+            </div>
+            <div class="metric-val"><span class="counter-num" data-target="4200">0</span><span class="plus">+</span></div>
+            <h3 class="metric-title">Satisfied Plot Owners</h3>
+            <p class="metric-sub">Families &amp; investors holding clear-title assets.</p>
+            <div class="metric-bar"><span style="width: 96%;"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Buying Process (Clean 4-Step Timeline) -->
+  <section class="sec-pad process-clean" id="process">
+    <div class="container">
+      <div class="row align-items-end mb-5">
+        <div class="col-lg-6">
+          <div class="eyebrow">How We Work</div>
+          <h2 class="sec-title mb-lg-0">A transparent path from <span>site visit to registration</span></h2>
+        </div>
+        <div class="col-lg-5 offset-lg-1">
+          <p class="mb-0">Zero hidden charges. Our in-house legal and advisory desk guides every step through sub-registrar execution.</p>
+        </div>
+      </div>
+
+      <div class="row gy-4">
+        <div class="col-lg-3 col-md-6">
+          <div class="step-card">
+            <span class="step-idx">01</span>
+            <h3>Guided Site Visit</h3>
+            <p>Tour the layout in person, inspect road widths, parks, and surrounding growth corridors.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="step-card">
+            <span class="step-idx">02</span>
+            <h3>Plot Selection</h3>
+            <p>Pick your preferred dimension, Vaastu facing, or corner plot and lock pricing.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="step-card">
+            <span class="step-idx">03</span>
+            <h3>Legal &amp; Bank Check</h3>
+            <p>Review our 30-year legal dossier and avail fast-track loans from leading banks.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="step-card">
+            <span class="step-idx">04</span>
+            <h3>Deed &amp; Handover</h3>
+            <p>Seamless registration, e-Khata transfer, and physical demarcation of your plot.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Featured Plotted Layouts -->
+  <section class="sec-pad layouts-clean" id="layouts">
+    <div class="container">
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-5">
+        <div>
+          <div class="eyebrow">Active Townships</div>
+          <h2 class="sec-title mb-0">Signature <span>plotted layouts</span></h2>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="nav-circle project-prev" aria-label="Previous layout"><i class="fa-solid fa-arrow-left"></i></button>
+          <button type="button" class="nav-circle project-next" aria-label="Next layout"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <div class="swiper project-carousel">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="layout-card">
+              <div class="layout-card-img">
+                <img src="assets/img/hero-layout-1.jpg" alt="Ace Emerald Enclave" />
+                <span class="layout-badge">RERA • Ready</span>
+              </div>
+              <div class="layout-meta">
+                <div>
+                  <h3><a href="project-details.html?slug=emerald-enclave">Ace Emerald Enclave</a></h3>
+                  <div class="loc">Sarjapur Road • 1,200–2,400 sq.ft</div>
+                </div>
+                <div class="price">₹4,499 / sq.ft</div>
+              </div>
+              <div class="layout-card-foot">
+                <span><i class="fa-solid fa-circle-check"></i> Ready for Registration</span>
+                <a href="contact.html">Enquire <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="layout-card">
+              <div class="layout-card-img">
+                <img src="assets/img/hero-layout-2.jpg" alt="Ace Meridian Greens" />
+                <span class="layout-badge">BMRDA Approved</span>
+              </div>
+              <div class="layout-meta">
+                <div>
+                  <h3><a href="project-details.html?slug=meridian-greens">Ace Meridian Greens</a></h3>
+                  <div class="loc">North Corridor • 1,500–3,000 sq.ft</div>
+                </div>
+                <div class="price">₹3,850 / sq.ft</div>
+              </div>
+              <div class="layout-card-foot">
+                <span><i class="fa-solid fa-circle-check"></i> Gated Villa Plots</span>
+                <a href="contact.html">Enquire <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="layout-card">
+              <div class="layout-card-img">
+                <img src="assets/img/feature-plot.jpg" alt="Ace Crest Boulevard" />
+                <span class="layout-badge">Phase II Open</span>
+              </div>
+              <div class="layout-meta">
+                <div>
+                  <h3><a href="project-details.html?slug=crest-boulevard">Ace Crest Boulevard</a></h3>
+                  <div class="loc">Kanakapura Rd • 1,200–4,000 sq.ft</div>
+                </div>
+                <div class="price">₹4,150 / sq.ft</div>
+              </div>
+              <div class="layout-card-foot">
+                <span><i class="fa-solid fa-circle-check"></i> Clubhouse Ready</span>
+                <a href="contact.html">Enquire <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="layout-card">
+              <div class="layout-card-img">
+                <img src="assets/img/hero-layout-1.jpg" alt="Ace Horizon Estates" />
+                <span class="layout-badge">Corner Plots</span>
+              </div>
+              <div class="layout-meta">
+                <div>
+                  <h3><a href="project-details.html?slug=horizon-estates">Ace Horizon Estates</a></h3>
+                  <div class="loc">Expressway • 1,500–2,400 sq.ft</div>
+                </div>
+                <div class="price">₹3,499 / sq.ft</div>
+              </div>
+              <div class="layout-card-foot">
+                <span><i class="fa-solid fa-circle-check"></i> Immediate Handover</span>
+                <a href="contact.html">Enquire <i class="fa-solid fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Testimonials & Bank Approvals -->
+  <section class="sec-pad">
+    <div class="container">
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-5">
+        <div>
+          <div class="eyebrow">Client Stories</div>
+          <h2 class="sec-title mb-0">Trusted by <span>thousands of</span> plot owners</h2>
+        </div>
+
+        <div class="d-flex align-items-center flex-wrap gap-3">
+          <div class="rating-summary-pill">
+            <strong>4.90</strong>
+            <div>
+              <div class="rating-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <span>1,480+ Verified Buyers</span>
+            </div>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="nav-circle testi-prev" aria-label="Previous testimonial"><i class="fa-solid fa-arrow-left"></i></button>
+            <button type="button" class="nav-circle testi-next" aria-label="Next testimonial"><i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="swiper testi-carousel">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="testi-card">
+              <div class="testi-card-top">
+                <div class="quote-stars">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <span class="testi-project-tag">Emerald Enclave</span>
+              </div>
+              <p class="testi-quote">“Buying a corner plot was effortless. Their legal team shared every 30-year parent deed upfront, and our SBI loan cleared in 10 days.”</p>
+              <div class="testi-person">
+                <span class="testi-avatar">RK</span>
+                <div>
+                  <strong>Rajesh Kulkarni</strong>
+                  <span>Corner Plot Owner</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="testi-card">
+              <div class="testi-card-top">
+                <div class="quote-stars">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <span class="testi-project-tag">Meridian Greens</span>
+              </div>
+              <p class="testi-quote">“Unlike developers who promise amenities later, Ace Infra completed the 40ft concrete roads and clubhouse well before our registration date.”</p>
+              <div class="testi-person">
+                <span class="testi-avatar">AD</span>
+                <div>
+                  <strong>Ananya Deshmukh</strong>
+                  <span>Villa Investor</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="testi-card">
+              <div class="testi-card-top">
+                <div class="quote-stars">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <span class="testi-project-tag">Crest Boulevard</span>
+              </div>
+              <p class="testi-quote">“Transparent pricing with zero hidden charges. The underground power, demarcated boundary stones, and e-Khata handover were seamless.”</p>
+              <div class="testi-person">
+                <span class="testi-avatar">SK</span>
+                <div>
+                  <strong>Siddharth Kapoor</strong>
+                  <span>Plot Owner</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="testi-card">
+              <div class="testi-card-top">
+                <div class="quote-stars">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <span class="testi-project-tag">Horizon Estates</span>
+              </div>
+              <p class="testi-quote">“Great appreciation potential near the expressway. Their advisory team helped us pick a sunlit east-facing plot facing the landscaped park.”</p>
+              <div class="testi-person">
+                <span class="testi-avatar">MP</span>
+                <div>
+                  <strong>Meera Patwardhan</strong>
+                  <span>NRI Investor</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="approvals-bar">
+        <span class="approval-chip">RERA Registered</span>
+        <span class="approval-chip">BMRDA / DTCP Sanctioned</span>
+        <span class="approval-chip">SBI Pre-Approved</span>
+        <span class="approval-chip">HDFC Bank</span>
+        <span class="approval-chip">ICICI Bank</span>
+        <span class="approval-chip">Axis Bank</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Director's Desk Section -->
+  <section class="sec-pad director-section" id="director">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-5">
+          <div class="director-card">
+            <div class="director-photo">
+              <img src="assets/img/director-placeholder.svg" alt="Director Portrait Placeholder" />
+            </div>
+            <div class="director-badge">
+              <span>Managing Director</span>
+              <strong>Mr. Mahesh Balpande</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 offset-lg-1">
+          <div class="eyebrow">From The Director's Desk</div>
+          <h2 class="sec-title">Building land assets with <span>integrity &amp; clarity</span></h2>
+          <blockquote class="director-quote">
+            “At Ace Infra Private Limited, every plotted layout begins with one non-negotiable promise — 30-year vetted legal titles, infrastructure completed before handover, and growth corridors built for generational value.”
+          </blockquote>
+          <p class="director-note">Our engineering and legal teams personally audit every parcel before launch so families and investors can register with complete confidence.</p>
+
+          <div class="director-highlights">
+            <div class="dh-item">
+              <strong>18+ Years</strong>
+              <span>Land &amp; Infra Leadership</span>
+            </div>
+            <div class="dh-item">
+              <strong>24+ Layouts</strong>
+              <span>Zero-Dispute Handover</span>
+            </div>
+            <div class="dh-item">
+              <strong>650+ Acres</strong>
+              <span>Master-Planned</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Walkthrough Banner -->
+  <section class="walkthrough-banner" id="media">
+    <div class="bg-img" style="background-image: url('assets/img/hero-layout-2.jpg');"></div>
+    <div class="container">
+      <a href="contact.html" class="walkthrough-play"><i class="fa-solid fa-play"></i></a>
+      <div class="eyebrow" style="color: rgba(255,255,255,0.75);">On-Site &amp; Virtual Tour</div>
+      <h2>Walk through your future plot today</h2>
+      <p>Schedule a guided site visit or live drone walkthrough with our property advisors to inspect available corner and park-facing plots.</p>
+      <a href="contact.html" class="slick-btn white">Schedule Site Visit <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <!-- 11. Brands Marquee (Logo Rectangles Only) -->
+  <section class="brands-marquee-section" aria-label="Our Brands">
+    <div class="container mb-4">
+      <div class="marquee-label">Our Group &amp; Developments</div>
+    </div>
+    <div class="marquee-track-wrap">
+      <div class="marquee-track">
+        <!-- Set 1 -->
+        <div class="marquee-item">
+          <img src="assets/img/brands/sbi.svg" alt="State Bank of India" />
+        </div>
+        <div class="marquee-item">
+          <img src="assets/img/brands/hdfc.svg" alt="HDFC Bank" />
+        </div>
+        <div class="marquee-item">
+          <img src="assets/img/brands/icici.svg" alt="ICICI Bank" />
+        </div>
+        <div class="marquee-item">
+          <img src="assets/img/brands/axis.svg" alt="Axis Bank" />
+        </div>
+        <div class="marquee-item">
+          <img src="assets/img/brands/ultratech.svg" alt="UltraTech Cement" />
+        </div>
+        <div class="marquee-item">
+          <img src="assets/img/brands/tata-steel.svg" alt="Tata Steel" />
+        </div>
+        <div class="marquee-item">
+          <img src="assets/img/brands/lt.svg" alt="L&T Infra" />
+        </div>
+        <!-- Set 2 (Seamless Loop Duplicate) -->
+        <div class="marquee-item" aria-hidden="true">
+          <img src="assets/img/brands/sbi.svg" alt="" />
+        </div>
+        <div class="marquee-item" aria-hidden="true">
+          <img src="assets/img/brands/hdfc.svg" alt="" />
+        </div>
+        <div class="marquee-item" aria-hidden="true">
+          <img src="assets/img/brands/icici.svg" alt="" />
+        </div>
+        <div class="marquee-item" aria-hidden="true">
+          <img src="assets/img/brands/axis.svg" alt="" />
+        </div>
+        <div class="marquee-item" aria-hidden="true">
+          <img src="assets/img/brands/ultratech.svg" alt="" />
+        </div>
+        <div class="marquee-item" aria-hidden="true">
+          <img src="assets/img/brands/tata-steel.svg" alt="" />
+        </div>
+        <div class="marquee-item" aria-hidden="true">
+          <img src="assets/img/brands/lt.svg" alt="" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Corporate Professional Footer -->
+  <footer class="footer-clean" id="career">
+    <div class="container">
+      <div class="row gx-lg-5 gy-4 align-items-start">
+        <div class="col-lg-4 col-md-6">
+          <a href="#home" class="brand-logo mb-3">
+            <img src="assets/img/Ace-logo.png" alt="Ace Infra Private Limited" class="footer-logo-img" />
+          </a>
+          <p class="footer-desc">Ace Infra Private Limited develops RERA-sanctioned residential and commercial plotted layouts engineered for clear titles and lasting value.</p>
+          <div class="footer-office-box">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Plot No. 57A, Navjeevan Colony, Wardha Road, Nagpur - 440015</span>
+          </div>
+          <div class="footer-rera-note">MahaRERA &amp; NMRDA Compliant Developments</div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h4 class="footer-col-title">Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="media.html">Media</a></li>
+            <li><a href="career.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4 class="footer-col-title">Developments</h4>
+          <ul class="footer-links">
+            <li><a href="project-details.html?slug=emerald-enclave">Emerald Enclave</a></li>
+            <li><a href="project-details.html?slug=meridian-greens">Meridian Greens</a></li>
+            <li><a href="project-details.html?slug=crest-boulevard">Crest Boulevard</a></li>
+            <li><a href="project-details.html?slug=horizon-estates">Horizon Estates</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6" id="contact">
+          <h4 class="footer-col-title">Advisory Desk</h4>
+          <a class="footer-contact-line" href="tel:+918446915896">+91 84469 15896</a>
+          <a class="footer-contact-line" href="mailto:aceeinfrapvtltd@gmail.com">aceeinfrapvtltd@gmail.com</a>
+          <div class="footer-hours">Mon – Sun &middot; 9:30 AM – 7:00 PM</div>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Ace Infra Private Limited. All Rights Reserved.</span>
+        <div class="footer-legal">
+          <a href="#about">RERA Disclosures</a>
+          <a href="#contact">Privacy Policy</a>
+          <a href="#career">Terms of Use</a>
+          <a href="#home" class="footer-top-link">Back to Top <i class="fa-solid fa-arrow-up"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <!-- Floating Call & WhatsApp Widget -->
+  <div class="floating-contact-widget" aria-label="Quick Contact">
+    <a href="tel:+918446915896" class="fcw-btn fcw-call" aria-label="Call +91 84469 15896">
+      <i class="fa-solid fa-phone"></i>
+      <span class="fcw-tooltip">Call +91 84469 15896</span>
+    </a>
+    <a
+      href="https://wa.me/918446915896?text=Hello%20Ace%20Infra%2C%20I%20would%20like%20details%20about%20your%20plotted%20layouts."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="fcw-btn fcw-whatsapp"
+      aria-label="Chat on WhatsApp"
+    >
+      <i class="fa-brands fa-whatsapp"></i>
+      <span class="fcw-tooltip">WhatsApp Us</span>
+    </a>
+  </div>
+
+</body>
+</html>
