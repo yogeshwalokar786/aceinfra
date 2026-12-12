@@ -4,11 +4,7 @@
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
-CREATE DATABASE IF NOT EXISTS `ace_infra`
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-
-USE `ace_infra`;
+-- Target database: u171790771_ace (select it in phpMyAdmin before importing)
 
 -- --------------------------------------------------------
 -- Laravel Framework Tables (migrations, users, sessions, cache, jobs)
