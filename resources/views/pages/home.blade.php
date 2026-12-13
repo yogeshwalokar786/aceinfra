@@ -125,26 +125,38 @@
         </div>
 
         <div class="col-lg-6">
-          <div class="app-modules-grid">
-            <div class="app-module-card">
-              <span class="app-module-icon"><i class="fa-solid fa-cubes"></i></span>
-              <h3>Building Materials</h3>
-              <p>Direct mill-rate cement, TMT steel, sand, bricks &amp; aggregates.</p>
-            </div>
-            <div class="app-module-card">
-              <span class="app-module-icon"><i class="fa-solid fa-trowel-bricks"></i></span>
-              <h3>Civil Contractors</h3>
-              <p>Verified architects, engineers &amp; turnkey home builders.</p>
-            </div>
-            <div class="app-module-card">
-              <span class="app-module-icon"><i class="fa-solid fa-calculator"></i></span>
-              <h3>BOQ Cost Estimator</h3>
-              <p>Instant material &amp; construction budget planning per sq.ft.</p>
-            </div>
-            <div class="app-module-card">
-              <span class="app-module-icon"><i class="fa-solid fa-truck-fast"></i></span>
-              <h3>Live Site Delivery</h3>
-              <p>Scheduled on-site unloading &amp; transparent order tracking.</p>
+          <div class="playstore-phone-wrap">
+            <div class="playstore-phone">
+              <div class="playstore-notch"></div>
+              <div class="playstore-screen">
+                <div class="ps-header">
+                  <i class="fa-solid fa-arrow-left"></i>
+                  <span>Google Play</span>
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <div class="ps-app-row">
+                  <div class="ps-app-icon">
+                    <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra App Icon" width="52" height="17" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="ps-app-meta">
+                    <strong>Ace Infra: Build &amp; Materials</strong>
+                    <span>Ace Infra Private Limited</span>
+                    <small>Construction &bull; Coming Soon</small>
+                  </div>
+                </div>
+                <div class="ps-stats-row">
+                  <div><strong>4.9 <i class="fa-solid fa-star"></i></strong><span>Early Rating</span></div>
+                  <div><strong>100%</strong><span>Verified</span></div>
+                  <div><strong>Free</strong><span>Download</span></div>
+                </div>
+                <div class="ps-install-btn">Pre-Register · Coming Soon</div>
+                <div class="ps-shots-row">
+                  <div class="ps-shot"><i class="fa-solid fa-cubes"></i><span>Cement &amp; Steel</span></div>
+                  <div class="ps-shot"><i class="fa-solid fa-trowel-bricks"></i><span>Contractors</span></div>
+                  <div class="ps-shot"><i class="fa-solid fa-calculator"></i><span>BOQ Estimator</span></div>
+                  <div class="ps-shot"><i class="fa-solid fa-truck-fast"></i><span>Site Delivery</span></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

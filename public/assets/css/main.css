@@ -3969,40 +3969,140 @@ button {
   margin: 14px 0 0;
 }
 
-.app-modules-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+.playstore-phone-wrap {
+  display: flex;
+  justify-content: center;
 }
-.app-module-card {
-  background: #202227;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.playstore-phone {
+  width: 310px;
+  max-width: 100%;
+  padding: 12px;
+  border-radius: 34px;
+  background: #111215;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.45);
+}
+.playstore-notch {
+  width: 90px;
+  height: 16px;
+  background: #18191c;
+  border-radius: 999px;
+  margin: 2px auto 12px;
+}
+.playstore-screen {
+  background: #ffffff;
+  color: #18191c;
+  border-radius: 22px;
+  padding: 16px;
+}
+.ps-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: #202227;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eceef2;
+  margin-bottom: 14px;
+}
+.ps-app-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.ps-app-icon {
+  width: 58px;
+  height: 58px;
   border-radius: 14px;
-  padding: 22px 20px;
-}
-.app-module-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: rgba(201, 162, 39, 0.14);
-  color: #c9a227;
-  display: inline-flex;
+  background: #18191c;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
-  margin-bottom: 12px;
+  padding: 6px;
+  flex-shrink: 0;
 }
-.app-module-card h3 {
-  font-size: 16px;
+.ps-app-icon img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.ps-app-meta strong {
+  display: block;
+  font-size: 14.5px;
   font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 6px;
+  color: #18191c;
+  line-height: 1.25;
 }
-.app-module-card p {
+.ps-app-meta span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #01875f;
+}
+.ps-app-meta small {
+  display: block;
+  font-size: 10.5px;
+  color: #6b7280;
+}
+.ps-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  padding: 10px 0;
+  border-top: 1px solid #eceef2;
+  border-bottom: 1px solid #eceef2;
+  margin-bottom: 14px;
+}
+.ps-stats-row strong {
+  display: block;
   font-size: 13px;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.68);
-  margin: 0;
+  font-weight: 700;
+  color: #18191c;
+}
+.ps-stats-row strong i {
+  font-size: 11px;
+  color: #c9a227;
+}
+.ps-stats-row span {
+  display: block;
+  font-size: 10.5px;
+  color: #6b7280;
+}
+.ps-install-btn {
+  width: 100%;
+  text-align: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #01875f;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.ps-shots-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.ps-shot {
+  background: #f4f5f7;
+  border-radius: 10px;
+  padding: 12px 8px;
+  text-align: center;
+}
+.ps-shot i {
+  display: block;
+  font-size: 16px;
+  color: #c9a227;
+  margin-bottom: 4px;
+}
+.ps-shot span {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #18191c;
 }
 
 .app-store-row {
