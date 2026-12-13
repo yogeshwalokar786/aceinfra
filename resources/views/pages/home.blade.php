@@ -103,37 +103,61 @@
     </div>
   </section>
 
-  <!-- 3. About Section (Clean Minimal Slick) -->
-  <section class="sec-pad about-clean" id="about">
+  <!-- 3. Download App Section: Construction & Material Solutions -->
+  <section class="sec-pad app-download-sec" id="app-download">
     <div class="container">
       <div class="row align-items-center gy-5">
-        <div class="col-lg-6">
-          <div class="about-media-minimal">
-            <img id="aboutMainImg" src="{{ asset('assets/img/hero-poster.webp') }}" alt="Sanctioned plotted land layout with demarcated markings and paved roads" width="800" height="450" loading="lazy" decoding="async" />
+        <div class="col-lg-5">
+          <div class="app-phone-wrap">
+            <div class="app-phone-frame">
+              <div class="app-phone-notch"></div>
+              <div class="app-phone-screen">
+                <div class="app-ui-top">
+                  <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra App" width="96" height="32" loading="lazy" decoding="async" />
+                  <span class="app-ui-badge">Beta</span>
+                </div>
+                <div class="app-ui-hero">
+                  <span>All-in-One Platform</span>
+                  <strong>Construction &amp; Material Solutions</strong>
+                </div>
+                <div class="app-ui-grid">
+                  <div class="app-ui-tile"><i class="fa-solid fa-cubes"></i><span>Cement &amp; Steel</span></div>
+                  <div class="app-ui-tile"><i class="fa-solid fa-trowel-bricks"></i><span>Civil Contractors</span></div>
+                  <div class="app-ui-tile"><i class="fa-solid fa-calculator"></i><span>Cost Estimator</span></div>
+                  <div class="app-ui-tile"><i class="fa-solid fa-truck-fast"></i><span>Site Delivery</span></div>
+                </div>
+                <div class="app-ui-bar">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <span>Direct Mill Rates · Nagpur</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="col-lg-5 offset-lg-1">
-          <div class="eyebrow">Nagpur Land Legacy · Est. 2008</div>
-          <h2 class="sec-title">Your trusted partner for <span>residential plots</span></h2>
+        <div class="col-lg-6 offset-lg-1">
+          <div class="eyebrow">Mobile App · Launching Soon</div>
+          <h2 class="sec-title">All-in-one app for <span>construction &amp; materials</span></h2>
+          <p class="about-minimal-copy">Once your plot is registered, build effortlessly. We are building a dedicated mobile app to deliver verified building materials, trusted civil contractors, and transparent cost tracking right to your site.</p>
 
-          <div class="about-tabs-minimal" id="aboutTabs" role="tablist">
-            <button type="button" class="about-tab active" data-tab="vision" role="tab" aria-selected="true">Vision</button>
-            <button type="button" class="about-tab" data-tab="legal" role="tab" aria-selected="false">Legal Rigor</button>
-            <button type="button" class="about-tab" data-tab="civil" role="tab" aria-selected="false">Civil Quality</button>
+          <div class="app-feature-list">
+            <div><i class="fa-solid fa-check"></i> Verified Cement, TMT Steel, Sand &amp; Aggregates at Direct Rates</div>
+            <div><i class="fa-solid fa-check"></i> Turnkey Home Construction, Architects &amp; Civil Engineers</div>
+            <div><i class="fa-solid fa-check"></i> Instant BOQ Cost Estimator &amp; Live Material Delivery Tracking</div>
           </div>
 
-          <p id="aboutTabDesc" class="about-minimal-copy">We develop clear-title residential layouts across Nagpur’s highest-appreciating corridors so families can build their dream home with complete peace of mind.</p>
-
-          <div class="about-minimal-stats">
-            <div><strong>18+</strong><span>Years Legacy</span></div>
-            <div><strong>30-Yr</strong><span>Title Audit</span></div>
-            <div><strong>100%</strong><span>RERA Approved</span></div>
-          </div>
-
-          <div class="d-flex align-items-center flex-wrap gap-4 mt-4 pt-2">
-            <a href="{{ route('contact') }}" class="slick-btn gold">Request Master Plan <i class="fa-solid fa-arrow-right"></i></a>
-            <a href="{{ route('projects') }}" class="about-minimal-link">View Active Layouts &rarr;</a>
+          <div class="app-store-row mt-4 pt-2">
+            <a href="https://wa.me/918446915896?text=Hi%2C%20please%20notify%20me%20when%20the%20Ace%20Infra%20Construction%20%26%20Material%20App%20launches." target="_blank" rel="noopener noreferrer" class="app-store-btn is-dark">
+              <i class="fa-brands fa-google-play"></i>
+              <div><span>Coming Soon on</span><strong>Google Play</strong></div>
+            </a>
+            <a href="https://wa.me/918446915896?text=Hi%2C%20please%20notify%20me%20when%20the%20Ace%20Infra%20Construction%20%26%20Material%20App%20launches." target="_blank" rel="noopener noreferrer" class="app-store-btn is-dark">
+              <i class="fa-brands fa-apple"></i>
+              <div><span>Coming Soon on</span><strong>App Store</strong></div>
+            </a>
+            <a href="https://wa.me/918446915896?text=Hi%2C%20I%20want%20early%20access%20to%20the%20Ace%20Infra%20Construction%20%26%20Material%20App." target="_blank" rel="noopener noreferrer" class="slick-btn gold">
+              Early Access <i class="fa-solid fa-arrow-right"></i>
+            </a>
           </div>
         </div>
       </div>

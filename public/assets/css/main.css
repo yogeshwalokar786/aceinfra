@@ -3948,3 +3948,183 @@ button {
     object-fit: cover;
   }
 }
+
+/* ==========================================================================
+   HOME SECTION 3: CONSTRUCTION & MATERIAL APP DOWNLOAD
+   ========================================================================== */
+.app-download-sec {
+  background: #ffffff;
+}
+.app-phone-wrap {
+  display: flex;
+  justify-content: center;
+}
+.app-phone-frame {
+  position: relative;
+  width: 296px;
+  max-width: 100%;
+  padding: 12px;
+  border-radius: 36px;
+  background: #18191c;
+  box-shadow: 0 28px 60px rgba(24, 25, 28, 0.22);
+  border: 2px solid #2c2f36;
+}
+.app-phone-notch {
+  width: 96px;
+  height: 18px;
+  background: #111215;
+  border-radius: 999px;
+  margin: 2px auto 12px;
+}
+.app-phone-screen {
+  background: #202227;
+  border-radius: 24px;
+  padding: 18px 16px;
+  color: #ffffff;
+}
+.app-ui-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.app-ui-top img {
+  width: 84px;
+  height: auto;
+  object-fit: contain;
+}
+.app-ui-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(201, 162, 39, 0.16);
+  color: #c9a227;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+}
+.app-ui-hero {
+  background: #18191c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.app-ui-hero span {
+  display: block;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #c9a227;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.app-ui-hero strong {
+  display: block;
+  font-size: 16px;
+  line-height: 1.3;
+  color: #ffffff;
+}
+.app-ui-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.app-ui-tile {
+  background: #18191c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 14px 10px;
+  text-align: center;
+}
+.app-ui-tile i {
+  display: block;
+  font-size: 18px;
+  color: #c9a227;
+  margin-bottom: 6px;
+}
+.app-ui-tile span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+.app-ui-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #c9a227;
+  color: #18191c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.app-feature-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+.app-feature-list div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--c-ink);
+}
+.app-feature-list i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(201, 162, 39, 0.14);
+  color: #9e7d14;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.app-store-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.app-store-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #18191c;
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.app-store-btn:hover {
+  transform: translateY(-2px);
+  background: #25282f;
+  color: #ffffff;
+}
+.app-store-btn i {
+  font-size: 20px;
+  color: #c9a227;
+}
+.app-store-btn span {
+  display: block;
+  font-size: 10px;
+  line-height: 1.1;
+  color: rgba(255, 255, 255, 0.7);
+}
+.app-store-btn strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
