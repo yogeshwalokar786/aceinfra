@@ -376,3 +376,28 @@
     </div>
   </section>
 @endsection
+
+@push('scripts')
+  <script>
+    (function () {
+      var stopHeroVideo = function () {
+        var v = document.getElementById('heroBgVideo');
+        if (!v) return;
+        try {
+          v.pause();
+          v.querySelectorAll('source').forEach(function (s) { s.removeAttribute('src'); });
+          v.removeAttribute('src');
+          v.load();
+        } catch (e) {}
+      };
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (!href || href.startsWith('#') || href.startsWith('tel:') || href.startsWith('mailto:') || a.target === '_blank') return;
+        stopHeroVideo();
+      }, true);
+      window.addEventListener('pagehide', stopHeroVideo);
+    })();
+  </script>
+@endpush
