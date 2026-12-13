@@ -109,47 +109,68 @@
     </div>
   </section>
 
-  <!-- 3. About Section (Modern Bento Showcase) -->
+  <!-- 3. About Section (Full Asymmetric Bento Grid) -->
   <section class="sec-pad about-clean" id="about">
     <div class="container">
-      <div class="row align-items-center gy-5">
-        <div class="col-lg-6">
-          <div class="about-bento-wrap">
-            <div class="about-img-clean">
-              <img id="aboutMainImg" src="{{ asset('assets/img/feature-plot.jpg') }}" alt="Ace Infra landscaped residential layout" loading="lazy" decoding="async" />
-              <div class="about-media-overlay">
-                <span class="about-media-chip"><span class="live-dot"></span> Established 2008 &middot; Nagpur</span>
-                <strong>Gated Villa Boulevards</strong>
-              </div>
-            </div>
-            <div class="about-bento-stats">
-              <div class="bento-stat"><strong>18+</strong><span>Years Legacy</span></div>
-              <div class="bento-stat"><strong>30-Yr</strong><span>Title Audit</span></div>
-              <div class="bento-stat"><strong>100%</strong><span>RERA Compliant</span></div>
-            </div>
+      <div class="row align-items-end gy-4 mb-5">
+        <div class="col-lg-7">
+          <span class="about-pill-badge">Established 2008 &middot; Nagpur</span>
+          <h2 class="sec-title mt-3 mb-0">Where land meets <span>vision, and value</span> grows</h2>
+        </div>
+        <div class="col-lg-5">
+          <p class="mb-3">Master-planned gated townships engineered with 30-year vetted titles, ready infrastructure, and zero hidden surprises.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="{{ route('contact') }}" class="slick-btn gold">Request Master Plan <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="{{ route('projects') }}" class="slick-btn white">View Active Layouts</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="genz-bento-grid">
+        <!-- Tile 1: Main Visual Card (7 cols) -->
+        <div class="bento-tile bento-tile-media">
+          <img id="aboutMainImg" src="{{ asset('assets/img/feature-plot.jpg') }}" alt="Ace Infra landscaped residential layout" loading="lazy" decoding="async" />
+          <div class="bento-media-bar">
+            <span class="about-media-chip"><span class="live-dot"></span> Gated Villa Boulevards</span>
+            <span class="bento-media-tag">100% RERA &amp; NMRDA</span>
           </div>
         </div>
 
-        <div class="col-lg-5 offset-lg-1">
-          <span class="about-pill-badge">About Ace Infra</span>
-          <h2 class="sec-title mt-3">Where land meets <span>vision, and value</span> grows</h2>
-          <div class="about-tabs" id="aboutTabs" role="tablist">
+        <!-- Tile 2: Interactive Tabs Card (5 cols) -->
+        <div class="bento-tile bento-tile-tabs">
+          <div class="about-tabs mt-0" id="aboutTabs" role="tablist">
             <button type="button" class="about-tab active" data-tab="vision" role="tab" aria-selected="true">Vision</button>
             <button type="button" class="about-tab" data-tab="legal" role="tab" aria-selected="false">Legal Rigor</button>
             <button type="button" class="about-tab" data-tab="civil" role="tab" aria-selected="false">Civil Quality</button>
           </div>
-          <div class="about-tab-panel" id="aboutTabContent">
-            <p id="aboutTabDesc">We acquire high-appreciation growth corridors and engineer master-planned townships where families build custom villas and investors secure generational wealth.</p>
-            <div class="about-pillars-grid" id="aboutTabGrid">
-              <div class="pillar-box"><span class="pillar-ico"><i class="fa-solid fa-landmark"></i></span><div><strong>MahaRERA &amp; NMRDA</strong><span>100% Sanctioned Layouts</span></div></div>
-              <div class="pillar-box"><span class="pillar-ico"><i class="fa-solid fa-bolt"></i></span><div><strong>Underground Grid</strong><span>Power, Fiber &amp; Water</span></div></div>
-              <div class="pillar-box"><span class="pillar-ico"><i class="fa-solid fa-file-signature"></i></span><div><strong>Clear 30-Yr Deed</strong><span>Instant Title Transfer</span></div></div>
-              <div class="pillar-box"><span class="pillar-ico"><i class="fa-solid fa-shield-halved"></i></span><div><strong>24/7 Security</strong><span>Perimeter &amp; CCTV Gate</span></div></div>
-            </div>
+          <p id="aboutTabDesc" class="bento-tab-copy mb-0">We acquire high-appreciation growth corridors and engineer master-planned townships where families build custom villas and investors secure generational wealth.</p>
+          <div class="bento-tab-foot">
+            <span><i class="fa-solid fa-circle-check"></i> Zero-Dispute Handover</span>
+            <a href="{{ route('about') }}">Our Story &rarr;</a>
           </div>
-          <div class="d-flex flex-wrap gap-3 mt-4 pt-1">
-            <a href="{{ route('contact') }}" class="slick-btn gold">Request Master Plan <i class="fa-solid fa-arrow-right"></i></a>
-            <a href="{{ route('projects') }}" class="slick-btn white">View Active Layouts</a>
+        </div>
+
+        <!-- Tile 3: Gold Pop Stat Card (3 cols) -->
+        <div class="bento-tile bento-tile-gold">
+          <span class="bento-kicker">Track Record</span>
+          <strong class="bento-big-num">18+</strong>
+          <p class="mb-0">Years building clear-title plotted townships.</p>
+        </div>
+
+        <!-- Tile 4: Dark Stat Card (3 cols) -->
+        <div class="bento-tile bento-tile-stat">
+          <span class="bento-kicker">Due Diligence</span>
+          <strong class="bento-big-num">30-Yr</strong>
+          <p class="mb-0">Parent-deed legal audit on every parcel.</p>
+        </div>
+
+        <!-- Tile 5: 4-Pillar Matrix Card (6 cols) -->
+        <div class="bento-tile bento-tile-pillars">
+          <div class="about-pillars-grid mt-0" id="aboutTabGrid">
+            <div class="pillar-box"><span class="pillar-ico"><i class="fa-solid fa-landmark"></i></span><div><strong>MahaRERA &amp; NMRDA</strong><span>100% Sanctioned Layouts</span></div></div>
+            <div class="pillar-box"><span class="pillar-ico"><i class="fa-solid fa-bolt"></i></span><div><strong>Underground Grid</strong><span>Power, Fiber &amp; Water</span></div></div>
+            <div class="pillar-box"><span class="pillar-ico"><i class="fa-solid fa-file-signature"></i></span><div><strong>Clear 30-Yr Deed</strong><span>Instant Title Transfer</span></div></div>
+            <div class="pillar-box"><span class="pillar-ico"><i class="fa-solid fa-shield-halved"></i></span><div><strong>24/7 Security</strong><span>Perimeter &amp; CCTV Gate</span></div></div>
           </div>
         </div>
       </div>
