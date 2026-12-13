@@ -109,7 +109,7 @@
     </div>
   </section>
 
-  <!-- 3. About Section (Interactive Showcase) -->
+  <!-- 3. About Section (Modern Bento Showcase) -->
   <section class="sec-pad about-clean" id="about">
     <div class="container">
       <div class="row align-items-center gy-5">
@@ -117,10 +117,10 @@
           <div class="about-bento-wrap">
             <div class="about-img-clean">
               <img id="aboutMainImg" src="{{ asset('assets/img/feature-plot.jpg') }}" alt="Ace Infra landscaped residential layout" loading="lazy" decoding="async" />
-            </div>
-            <div class="about-inset-card">
-              <img src="{{ asset('assets/img/hero-layout-2.jpg') }}" alt="Gated community entrance" loading="lazy" decoding="async" />
-              <div class="about-inset-meta"><span>Flagship Standard</span><strong>Gated Boulevards</strong></div>
+              <div class="about-media-overlay">
+                <span class="about-media-chip"><span class="live-dot"></span> Established 2008 &middot; Nagpur</span>
+                <strong>Gated Villa Boulevards</strong>
+              </div>
             </div>
             <div class="about-bento-stats">
               <div class="bento-stat"><strong>18+</strong><span>Years Legacy</span></div>
@@ -131,23 +131,23 @@
         </div>
 
         <div class="col-lg-5 offset-lg-1">
-          <div class="eyebrow">Established 2008</div>
-          <h2 class="sec-title">Where land meets <span>vision, and value</span> grows</h2>
+          <span class="about-pill-badge">About Ace Infra</span>
+          <h2 class="sec-title mt-3">Where land meets <span>vision, and value</span> grows</h2>
           <div class="about-tabs" id="aboutTabs" role="tablist">
-            <button type="button" class="about-tab active" data-tab="vision" role="tab" aria-selected="true">01. Vision</button>
-            <button type="button" class="about-tab" data-tab="legal" role="tab" aria-selected="false">02. Legal Rigor</button>
-            <button type="button" class="about-tab" data-tab="civil" role="tab" aria-selected="false">03. Civil Quality</button>
+            <button type="button" class="about-tab active" data-tab="vision" role="tab" aria-selected="true">Vision</button>
+            <button type="button" class="about-tab" data-tab="legal" role="tab" aria-selected="false">Legal Rigor</button>
+            <button type="button" class="about-tab" data-tab="civil" role="tab" aria-selected="false">Civil Quality</button>
           </div>
           <div class="about-tab-panel" id="aboutTabContent">
             <p id="aboutTabDesc">We acquire high-appreciation growth corridors and engineer master-planned townships where families build custom villas and investors secure generational wealth.</p>
             <div class="about-pillars-grid" id="aboutTabGrid">
-              <div class="pillar-box"><i class="fa-solid fa-landmark"></i><div><strong>MahaRERA &amp; NMRDA</strong><span>100% Sanctioned Layouts</span></div></div>
-              <div class="pillar-box"><i class="fa-solid fa-bolt"></i><div><strong>Underground Grid</strong><span>Power, Fiber &amp; Water</span></div></div>
-              <div class="pillar-box"><i class="fa-solid fa-file-signature"></i><div><strong>Clear 30-Yr Deed</strong><span>Instant Title Transfer</span></div></div>
-              <div class="pillar-box"><i class="fa-solid fa-shield-halved"></i><div><strong>24/7 Security</strong><span>Perimeter &amp; CCTV Gate</span></div></div>
+              <div class="pillar-box"><span class="pillar-ico"><i class="fa-solid fa-landmark"></i></span><div><strong>MahaRERA &amp; NMRDA</strong><span>100% Sanctioned Layouts</span></div></div>
+              <div class="pillar-box"><span class="pillar-ico"><i class="fa-solid fa-bolt"></i></span><div><strong>Underground Grid</strong><span>Power, Fiber &amp; Water</span></div></div>
+              <div class="pillar-box"><span class="pillar-ico"><i class="fa-solid fa-file-signature"></i></span><div><strong>Clear 30-Yr Deed</strong><span>Instant Title Transfer</span></div></div>
+              <div class="pillar-box"><span class="pillar-ico"><i class="fa-solid fa-shield-halved"></i></span><div><strong>24/7 Security</strong><span>Perimeter &amp; CCTV Gate</span></div></div>
             </div>
           </div>
-          <div class="d-flex flex-wrap gap-3 mt-4">
+          <div class="d-flex flex-wrap gap-3 mt-4 pt-1">
             <a href="{{ route('contact') }}" class="slick-btn gold">Request Master Plan <i class="fa-solid fa-arrow-right"></i></a>
             <a href="{{ route('projects') }}" class="slick-btn white">View Active Layouts</a>
           </div>
