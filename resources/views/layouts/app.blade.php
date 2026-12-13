@@ -28,18 +28,15 @@
 
   <!-- Site Preloader -->
   <div id="pageLoader" class="site-loader" aria-hidden="true">
-    <div class="site-loader-inner">
-      <div class="site-loader-ring"></div>
-      <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra" class="site-loader-logo" width="120" height="40" />
-    </div>
+    <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra" class="site-loader-logo" width="200" height="67" />
   </div>
   <script>
     (function(){
       var hide=function(){var l=document.getElementById('pageLoader');if(l)l.classList.add('is-hidden');};
-      if(document.readyState==='complete'||document.readyState==='interactive'){setTimeout(hide,180);}
-      else{document.addEventListener('DOMContentLoaded',function(){setTimeout(hide,180);});}
-      window.addEventListener('pageshow',hide);
-      setTimeout(hide,900);
+      if(document.readyState==='complete'){setTimeout(hide,750);}
+      else{window.addEventListener('load',function(){setTimeout(hide,650);});}
+      window.addEventListener('pageshow',function(e){if(e.persisted)hide();});
+      setTimeout(hide,1600);
     })();
   </script>
 
