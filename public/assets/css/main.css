@@ -349,29 +349,10 @@ button {
   width: 200%;
   height: 100%;
   display: block;
-  will-change: transform;
 }
 
-.hero-wave .wave-back {
-  animation: waveFlow 18s linear infinite;
-}
-
-.hero-wave .wave-mid {
-  animation: waveFlowReverse 13s linear infinite;
-}
-
-.hero-wave .wave-front {
-  animation: waveFlow 10s linear infinite;
-}
-
-@keyframes waveFlow {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-@keyframes waveFlowReverse {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
+.hero-section .slick-btn {
+  transition: none;
 }
 
 .hero-video-bg {
