@@ -26,9 +26,22 @@
 </head>
 <body>
 
-  @hasSection('preloader')
-    @yield('preloader')
-  @endif
+  <!-- Site Preloader -->
+  <div id="pageLoader" class="site-loader" aria-hidden="true">
+    <div class="site-loader-inner">
+      <div class="site-loader-ring"></div>
+      <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra" class="site-loader-logo" width="120" height="40" />
+    </div>
+  </div>
+  <script>
+    (function(){
+      var hide=function(){var l=document.getElementById('pageLoader');if(l)l.classList.add('is-hidden');};
+      if(document.readyState==='complete'||document.readyState==='interactive'){setTimeout(hide,180);}
+      else{document.addEventListener('DOMContentLoaded',function(){setTimeout(hide,180);});}
+      window.addEventListener('pageshow',hide);
+      setTimeout(hide,900);
+    })();
+  </script>
 
   <!-- Header -->
   <header class="header {{ request()->routeIs('home') ? '' : 'is-sticky' }}" id="mainHeader">
