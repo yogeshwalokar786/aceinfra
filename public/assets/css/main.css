@@ -3938,3 +3938,22 @@ button {
     height: 320px;
   }
 }
+
+/* ==========================================================================
+   PROJECTS PAGE: HORIZONTAL SCANNABLE CARD
+   ========================================================================== */
+@media (min-width: 992px) {
+  .catalog-card-horizontal {
+    display: grid;
+    grid-template-columns: 44% 56%;
+    align-items: stretch;
+  }
+  .catalog-card-horizontal .catalog-card-img {
+    height: 100%;
+    min-height: 340px;
+  }
+  .catalog-card-horizontal .catalog-card-img img {
+    height: 100%;
+    object-fit: cover;
+  }
+}
