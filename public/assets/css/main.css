@@ -3953,10 +3953,28 @@ button {
    HOME SECTION 3: CONSTRUCTION & MATERIAL APP DOWNLOAD (DARK)
    ========================================================================== */
 .app-download-sec.is-dark {
+  position: relative;
   background: #18191c;
   color: #ffffff;
   padding-bottom: 0;
   overflow: hidden;
+}
+.app-download-sec.is-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../img/layout-wireframe.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: invert(1);
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 0;
+}
+.app-download-sec.is-dark > .container {
+  position: relative;
+  z-index: 1;
 }
 .app-copy-col {
   padding-bottom: 84px;
