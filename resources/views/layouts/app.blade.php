@@ -206,5 +206,21 @@
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
   @stack('scripts')
   <script src="{{ asset('assets/js/main.min.js') }}?v={{ filemtime(public_path('assets/js/main.min.js')) }}" defer></script>
+  <script type="speculationrules">
+    {
+      "prefetch": [
+        {
+          "source": "document",
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/assets/*" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
 </body>
 </html>

@@ -14,6 +14,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const p = heroVideo.play();
       if (p && typeof p.catch === "function") p.catch(() => {});
     }
+    window.addEventListener("pagehide", () => heroVideo.pause());
+    document.querySelectorAll('a[href]:not([href^="#"]):not([href^="tel:"]):not([href^="mailto:"]):not([target="_blank"])').forEach((link) => {
+      link.addEventListener("click", () => heroVideo.pause());
+    });
   }
 
   // 2. Sticky Header (keep solid sticky on inner pages, toggle on home hero scroll)
