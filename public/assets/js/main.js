@@ -147,6 +147,24 @@ document.addEventListener("DOMContentLoaded", () => {
     window.setTimeout(() => toast.classList.remove("show"), 4200);
   };
 
+  // 8a. Home Projects Quick Filter Pills
+  const homeFilterBar = document.getElementById("homeProjectFilters");
+  if (homeFilterBar) {
+    const homeBtns = homeFilterBar.querySelectorAll(".home-pill");
+    const homeCards = document.querySelectorAll("#homeProjectsGrid .home-project-card");
+    homeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter");
+        homeBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        homeCards.forEach((card) => {
+          const cat = card.getAttribute("data-category");
+          card.style.display = filter === "all" || cat === filter ? "" : "none";
+        });
+      });
+    });
+  }
+
   // 8. Projects Page Filtering
   const projectBar = document.getElementById("projectFilters");
   if (projectBar) {

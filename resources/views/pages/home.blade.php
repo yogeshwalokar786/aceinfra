@@ -232,7 +232,7 @@
     </div>
   </section>
 
-  <!-- 6. Featured Plotted Layouts (From MySQL) -->
+  <!-- 6. Featured Plotted Layouts -->
   <section class="sec-pad layouts-clean" id="layouts">
     <div class="container">
       <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-5">
@@ -240,35 +240,36 @@
           <div class="eyebrow">Active Townships</div>
           <h2 class="sec-title mb-0">Signature <span>plotted layouts</span></h2>
         </div>
-        <div class="d-flex gap-2">
-          <button type="button" class="nav-circle project-prev" aria-label="Previous layout"><i class="fa-solid fa-arrow-left"></i></button>
-          <button type="button" class="nav-circle project-next" aria-label="Next layout"><i class="fa-solid fa-arrow-right"></i></button>
+        <div class="home-filter-pills" id="homeProjectFilters" role="tablist" aria-label="Filter Plotted Layouts">
+          <button type="button" class="home-pill active" data-filter="all">All ({{ $projects->count() }})</button>
+          <button type="button" class="home-pill" data-filter="ready">Ready ({{ $projects->where('category', 'ready')->count() }})</button>
+          <button type="button" class="home-pill" data-filter="ongoing">Ongoing ({{ $projects->where('category', 'ongoing')->count() }})</button>
+          <button type="button" class="home-pill" data-filter="upcoming">Upcoming ({{ $projects->where('category', 'upcoming')->count() }})</button>
         </div>
       </div>
 
-      <div class="swiper project-carousel">
-        <div class="swiper-wrapper">
-          @foreach ($projects as $project)
-            <div class="swiper-slide">
-              <div class="layout-card">
-                <div class="layout-card-img">
-                  <img src="{{ asset($project->image) }}" alt="{{ $project->name }}" loading="lazy" decoding="async" />
-                </div>
-                <div class="layout-meta mb-3">
-                  <h3 class="mb-0"><a href="{{ route('project.details', $project->slug) }}">{{ $project->name }}</a></h3>
-                </div>
-                <div class="d-flex gap-2 flex-wrap">
-                  <a href="{{ route('project.details', $project->slug) }}" class="slick-btn gold flex-grow-1 justify-content-center">
-                    View Details <i class="fa-solid fa-arrow-right"></i>
-                  </a>
-                  <a href="tel:+918446915896" class="slick-btn white flex-grow-1 justify-content-center">
-                    Call Now <i class="fa-solid fa-phone"></i>
-                  </a>
-                </div>
+      <div class="home-projects-grid" id="homeProjectsGrid">
+        @foreach ($projects as $project)
+          <article class="home-project-card" data-category="{{ $project->category }}">
+            <a href="{{ route('project.details', $project->slug) }}" class="home-project-media">
+              <img src="{{ asset($project->image) }}" alt="{{ $project->name }}" loading="lazy" decoding="async" />
+              <span class="layout-badge">{{ $project->status }}</span>
+            </a>
+            <div class="home-project-body">
+              <h3 class="home-project-title">
+                <a href="{{ route('project.details', $project->slug) }}">{{ $project->name }}</a>
+              </h3>
+              <div class="d-flex gap-2 flex-wrap mt-auto">
+                <a href="{{ route('project.details', $project->slug) }}" class="slick-btn gold flex-grow-1 justify-content-center">
+                  View Project <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="tel:+918446915896" class="slick-btn white flex-grow-1 justify-content-center">
+                  Call Now <i class="fa-solid fa-phone"></i>
+                </a>
               </div>
             </div>
-          @endforeach
-        </div>
+          </article>
+        @endforeach
       </div>
     </div>
   </section>

@@ -1229,6 +1229,125 @@ button {
   color: var(--c-ink);
 }
 
+.home-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.home-pill {
+  font-family: var(--ff-heading);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.home-pill:hover {
+  border-color: var(--c-gold);
+  color: var(--c-gold);
+}
+
+.home-pill.active {
+  background: var(--c-gold);
+  border-color: var(--c-gold);
+  color: var(--c-white);
+}
+
+.home-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.home-project-card {
+  background: #121b2d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s ease, border-color 0.28s ease;
+}
+
+.home-project-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(212, 168, 67, 0.5);
+}
+
+.home-project-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #070b14;
+}
+
+.home-project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.home-project-card:hover .home-project-media img {
+  transform: scale(1.05);
+}
+
+.home-project-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.home-project-title {
+  font-family: var(--ff-heading);
+  font-size: 21px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.home-project-title a {
+  color: var(--c-white);
+  text-decoration: none;
+}
+
+.home-project-title a:hover {
+  color: var(--c-gold);
+}
+
+.home-project-card .slick-btn:not(.gold) {
+  color: var(--c-white);
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.home-project-card .slick-btn:not(.gold):hover {
+  background: var(--c-white);
+  border-color: var(--c-white);
+  color: var(--c-ink);
+}
+
+@media (max-width: 991px) {
+  .home-projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 575px) {
+  .home-projects-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
 .layout-card-img {
   height: 300px;
   border-radius: 12px;
