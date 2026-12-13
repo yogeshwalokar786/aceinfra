@@ -18,9 +18,23 @@
       playsinline
       preload="none"
       poster="{{ asset('assets/img/hero-poster.webp') }}"
-    >
-      <source src="{{ asset('assets/video/new-video.mp4') }}" type="video/mp4" />
-    </video>
+      data-video-src="{{ asset('assets/video/new-video.mp4') }}"
+    ></video>
+    <script>
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          var v = document.getElementById('heroBgVideo');
+          if (!v || v.src) return;
+          var src = v.getAttribute('data-video-src');
+          if (src) {
+            v.src = src;
+            v.load();
+            var p = v.play();
+            if (p && p.catch) p.catch(function () {});
+          }
+        }, 350);
+      });
+    </script>
 
     <div class="container hero-container">
       <div class="hero-top">
