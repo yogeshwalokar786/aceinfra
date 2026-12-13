@@ -108,17 +108,8 @@
     <div class="container">
       <div class="row align-items-center gy-5">
         <div class="col-lg-6">
-          <div class="about-media-grid">
-            <div class="about-media-minimal">
-              <img id="aboutMainImg" src="{{ asset('assets/img/hero-poster.webp') }}" alt="Sanctioned plotted land layout with demarcated markings and paved roads" width="800" height="450" loading="lazy" decoding="async" />
-            </div>
-            <div class="about-zoning-tile">
-              <img src="{{ asset('assets/img/amrutsiddhi-zoning-map.webp') }}" alt="Wakeshwar NH 7 and ODR 163 Corridor Zoning Map" width="472" height="1024" loading="lazy" decoding="async" />
-              <div class="about-zoning-caption">
-                <span>Corridor Zoning</span>
-                <strong>Wakeshwar · NH 7 &amp; ODR 163</strong>
-              </div>
-            </div>
+          <div class="about-media-minimal">
+            <img id="aboutMainImg" src="{{ asset('assets/img/hero-poster.webp') }}" alt="Sanctioned plotted land layout with demarcated markings and paved roads" width="800" height="450" loading="lazy" decoding="async" />
           </div>
         </div>
 
