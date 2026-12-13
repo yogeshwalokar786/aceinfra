@@ -108,7 +108,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 6. Animated Counters on Scroll
+  // 6. Animated Counters & Skill Bars on Scroll
+  const skillBars = document.querySelectorAll("#aceSkillBars .skillbar");
+  if (skillBars.length) {
+    const skillObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const bar = entry.target.querySelector(".count-bar");
+          const pct = entry.target.getAttribute("data-percent") || "0%";
+          if (bar) bar.style.width = pct;
+          obs.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.25 }
+    );
+    skillBars.forEach((s) => skillObserver.observe(s));
+  }
+
   const counters = document.querySelectorAll(".counter-num");
   const animateCounter = (el) => {
     const target = Number(el.getAttribute("data-target") || 0);
