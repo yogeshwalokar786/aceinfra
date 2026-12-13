@@ -25,7 +25,7 @@
       preload="metadata"
       poster="{{ asset('assets/img/hero-poster.jpg') }}"
     >
-      <source src="{{ asset('assets/video/hero-layout-opt.mp4') }}" type="video/mp4" />
+      <source src="{{ asset('assets/video/new-video.mp4') }}" type="video/mp4" />
     </video>
 
     <div class="container hero-container">
