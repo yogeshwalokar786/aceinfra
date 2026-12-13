@@ -164,9 +164,11 @@
             </div>
 
             <div class="d-flex flex-column gap-2 mt-4">
-              <a href="{{ route('contact') }}" class="slick-btn gold w-100 justify-content-between">Book Guided Site Visit <i class="fa-solid fa-arrow-right"></i></a>
-              <a href="{{ route('contact') }}" class="slick-btn white w-100 justify-content-between">
-                Request CAD Master Plan <i class="fa-solid fa-download"></i>
+              <a href="{{ asset('assets/docs/amrutsiddhi-brochure.pdf') }}" download="Amrutsiddhi-Brochure.pdf" target="_blank" rel="noopener noreferrer" class="slick-btn gold w-100 justify-content-between">
+                Download Brochure <i class="fa-solid fa-download"></i>
+              </a>
+              <a href="tel:+918446915896" class="slick-btn white w-100 justify-content-between">
+                Book Guided Site Visit <i class="fa-solid fa-phone"></i>
               </a>
             </div>
           </div>
