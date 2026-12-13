@@ -30,10 +30,6 @@ html {
 
 body {
   background-color: var(--c-bg);
-  background-image:
-    radial-gradient(circle at 88% 12%, rgba(212, 168, 67, 0.06), transparent 38%),
-    radial-gradient(rgba(11, 17, 30, 0.05) 1px, transparent 1px);
-  background-size: 100% 100%, 26px 26px;
   font-family: var(--ff-body);
   font-size: 15px;
   line-height: 1.65;
@@ -662,12 +658,6 @@ button {
 ===================================================== */
 .about-clean {
   background-color: var(--c-dark);
-  background-image:
-    radial-gradient(circle at 12% 20%, rgba(212, 168, 67, 0.12), transparent 45%),
-    radial-gradient(circle at 88% 82%, rgba(212, 168, 67, 0.08), transparent 45%),
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
   color: rgba(255, 255, 255, 0.76);
   position: relative;
   overflow: hidden;
@@ -968,10 +958,6 @@ button {
   border-bottom: 1px solid var(--c-border);
   padding: 58px 0;
   background-color: var(--c-bg);
-  background-image:
-    radial-gradient(circle at 86% 18%, rgba(212, 168, 67, 0.06), transparent 40%),
-    radial-gradient(rgba(11, 17, 30, 0.045) 1px, transparent 1px);
-  background-size: 100% 100%, 26px 26px;
 }
 
 .metrics-head {
@@ -1149,10 +1135,6 @@ button {
 ===================================================== */
 .process-clean {
   background-color: var(--c-surface);
-  background-image:
-    radial-gradient(circle at 10% 85%, rgba(212, 168, 67, 0.06), transparent 40%),
-    radial-gradient(rgba(11, 17, 30, 0.045) 1px, transparent 1px);
-  background-size: 100% 100%, 26px 26px;
   border-bottom: 1px solid var(--c-border);
 }
 
@@ -1201,11 +1183,6 @@ button {
 ===================================================== */
 .layouts-clean {
   background-color: var(--c-dark);
-  background-image:
-    radial-gradient(circle at 82% 18%, rgba(212, 168, 67, 0.11), transparent 42%),
-    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-  background-size: 100% 100%, 48px 48px, 48px 48px;
   color: rgba(255, 255, 255, 0.72);
 }
 
@@ -1518,11 +1495,6 @@ button {
 ===================================================== */
 .director-section {
   background-color: var(--c-dark);
-  background-image:
-    radial-gradient(circle at 18% 25%, rgba(212, 168, 67, 0.12), transparent 44%),
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 48px 48px, 48px 48px;
   color: rgba(255, 255, 255, 0.78);
 }
 
@@ -2177,11 +2149,6 @@ button {
 ===================================================== */
 .page-hero {
   background-color: var(--c-dark);
-  background-image:
-    radial-gradient(circle at 82% 22%, rgba(212, 168, 67, 0.14), transparent 44%),
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 48px 48px, 48px 48px;
   padding: 148px 0 72px;
   border-bottom: 1px solid rgba(212, 168, 67, 0.25);
   color: var(--c-white);
