@@ -103,61 +103,52 @@
     </div>
   </section>
 
-  <!-- 3. Download App Section: Construction & Material Solutions -->
-  <section class="sec-pad app-download-sec" id="app-download">
+  <!-- 3. Download App Section (Dark) -->
+  <section class="sec-pad app-download-sec is-dark" id="app-download">
     <div class="container">
       <div class="row align-items-center gy-5">
-        <div class="col-lg-5">
-          <div class="app-phone-wrap">
-            <div class="app-phone-frame">
-              <div class="app-phone-notch"></div>
-              <div class="app-phone-screen">
-                <div class="app-ui-top">
-                  <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra App" width="96" height="32" loading="lazy" decoding="async" />
-                  <span class="app-ui-badge">Beta</span>
-                </div>
-                <div class="app-ui-hero">
-                  <span>All-in-One Platform</span>
-                  <strong>Construction &amp; Material Solutions</strong>
-                </div>
-                <div class="app-ui-grid">
-                  <div class="app-ui-tile"><i class="fa-solid fa-cubes"></i><span>Cement &amp; Steel</span></div>
-                  <div class="app-ui-tile"><i class="fa-solid fa-trowel-bricks"></i><span>Civil Contractors</span></div>
-                  <div class="app-ui-tile"><i class="fa-solid fa-calculator"></i><span>Cost Estimator</span></div>
-                  <div class="app-ui-tile"><i class="fa-solid fa-truck-fast"></i><span>Site Delivery</span></div>
-                </div>
-                <div class="app-ui-bar">
-                  <i class="fa-solid fa-circle-check"></i>
-                  <span>Direct Mill Rates · Nagpur</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-6 offset-lg-1">
+        <div class="col-lg-6">
           <div class="eyebrow">Mobile App · Launching Soon</div>
           <h2 class="sec-title">All-in-one app for <span>construction &amp; materials</span></h2>
-          <p class="about-minimal-copy">Once your plot is registered, build effortlessly. We are building a dedicated mobile app to deliver verified building materials, trusted civil contractors, and transparent cost tracking right to your site.</p>
-
-          <div class="app-feature-list">
-            <div><i class="fa-solid fa-check"></i> Verified Cement, TMT Steel, Sand &amp; Aggregates at Direct Rates</div>
-            <div><i class="fa-solid fa-check"></i> Turnkey Home Construction, Architects &amp; Civil Engineers</div>
-            <div><i class="fa-solid fa-check"></i> Instant BOQ Cost Estimator &amp; Live Material Delivery Tracking</div>
-          </div>
+          <p class="app-dark-copy">Once your plot is registered, build effortlessly. Our upcoming mobile app delivers verified building materials, trusted civil contractors, and transparent cost tracking right to your site.</p>
 
           <div class="app-store-row mt-4 pt-2">
-            <a href="https://wa.me/918446915896?text=Hi%2C%20please%20notify%20me%20when%20the%20Ace%20Infra%20Construction%20%26%20Material%20App%20launches." target="_blank" rel="noopener noreferrer" class="app-store-btn is-dark">
+            <a href="https://wa.me/918446915896?text=Hi%2C%20please%20notify%20me%20when%20the%20Ace%20Infra%20Construction%20%26%20Material%20App%20launches." target="_blank" rel="noopener noreferrer" class="app-store-btn">
               <i class="fa-brands fa-google-play"></i>
               <div><span>Coming Soon on</span><strong>Google Play</strong></div>
             </a>
-            <a href="https://wa.me/918446915896?text=Hi%2C%20please%20notify%20me%20when%20the%20Ace%20Infra%20Construction%20%26%20Material%20App%20launches." target="_blank" rel="noopener noreferrer" class="app-store-btn is-dark">
+            <a href="https://wa.me/918446915896?text=Hi%2C%20please%20notify%20me%20when%20the%20Ace%20Infra%20Construction%20%26%20Material%20App%20launches." target="_blank" rel="noopener noreferrer" class="app-store-btn">
               <i class="fa-brands fa-apple"></i>
               <div><span>Coming Soon on</span><strong>App Store</strong></div>
             </a>
             <a href="https://wa.me/918446915896?text=Hi%2C%20I%20want%20early%20access%20to%20the%20Ace%20Infra%20Construction%20%26%20Material%20App." target="_blank" rel="noopener noreferrer" class="slick-btn gold">
               Early Access <i class="fa-solid fa-arrow-right"></i>
             </a>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="app-modules-grid">
+            <div class="app-module-card">
+              <span class="app-module-icon"><i class="fa-solid fa-cubes"></i></span>
+              <h3>Building Materials</h3>
+              <p>Direct mill-rate cement, TMT steel, sand, bricks &amp; aggregates.</p>
+            </div>
+            <div class="app-module-card">
+              <span class="app-module-icon"><i class="fa-solid fa-trowel-bricks"></i></span>
+              <h3>Civil Contractors</h3>
+              <p>Verified architects, engineers &amp; turnkey home builders.</p>
+            </div>
+            <div class="app-module-card">
+              <span class="app-module-icon"><i class="fa-solid fa-calculator"></i></span>
+              <h3>BOQ Cost Estimator</h3>
+              <p>Instant material &amp; construction budget planning per sq.ft.</p>
+            </div>
+            <div class="app-module-card">
+              <span class="app-module-icon"><i class="fa-solid fa-truck-fast"></i></span>
+              <h3>Live Site Delivery</h3>
+              <p>Scheduled on-site unloading &amp; transparent order tracking.</p>
+            </div>
           </div>
         </div>
       </div>
