@@ -16,11 +16,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 2. Sticky Header
+  // 2. Sticky Header (keep solid sticky on inner pages, toggle on home hero scroll)
   const header = document.getElementById("mainHeader");
+  const hasHomeHero = Boolean(document.querySelector(".hero-section"));
   const onScroll = () => {
     if (!header) return;
-    if (window.scrollY > 40) {
+    if (!hasHomeHero || window.scrollY > 40) {
       header.classList.add("is-sticky");
     } else {
       header.classList.remove("is-sticky");
