@@ -1528,6 +1528,11 @@ button {
 
 .director-section .sec-title {
   color: var(--c-white);
+  font-weight: 600;
+}
+
+.director-section .sec-title span {
+  font-weight: 600;
 }
 
 .director-card {
@@ -1565,7 +1570,7 @@ button {
 .director-badge span {
   display: block;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 1.2px;
   color: var(--c-gold);
@@ -1575,16 +1580,16 @@ button {
 .director-badge strong {
   font-family: var(--ff-heading);
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--c-white);
 }
 
 .director-quote {
-  font-family: var(--ff-heading);
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--c-white);
+  font-family: var(--ff-body);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.92);
   border-left: 3px solid var(--c-gold);
   padding-left: 20px;
   margin: 20px 0 18px;
@@ -1608,7 +1613,7 @@ button {
   display: block;
   font-family: var(--ff-heading);
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--c-gold);
 }
 
