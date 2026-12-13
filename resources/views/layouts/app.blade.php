@@ -117,7 +117,7 @@
   <footer class="footer-clean">
     <div class="container">
       <div class="row gx-lg-5 gy-4 align-items-start">
-        <div class="col-lg-4 col-md-6">
+        <div class="col-12 col-lg-4 col-md-6">
           <a href="{{ route('home') }}" class="brand-logo mb-3">
             <img src="{{ asset('assets/img/Ace-logo.png') }}" alt="Ace Infra Private Limited" class="footer-logo-img" />
           </a>
@@ -129,7 +129,7 @@
           <div class="footer-rera-note">MahaRERA &amp; NMRDA Compliant Developments</div>
         </div>
 
-        <div class="col-lg-2 col-md-6">
+        <div class="col-6 col-lg-2 col-md-6">
           <h4 class="footer-col-title">Company</h4>
           <ul class="footer-links">
             <li><a href="{{ route('about') }}">About Us</a></li>
@@ -140,7 +140,7 @@
           </ul>
         </div>
 
-        <div class="col-lg-3 col-md-6">
+        <div class="col-6 col-lg-3 col-md-6">
           <h4 class="footer-col-title">Developments</h4>
           <ul class="footer-links">
             <li><a href="{{ route('project.details', 'amrutsiddhi') }}">Amrutsiddhi</a></li>
@@ -150,7 +150,7 @@
           </ul>
         </div>
 
-        <div class="col-lg-3 col-md-6" id="contact">
+        <div class="col-12 col-lg-3 col-md-6" id="contact">
           <h4 class="footer-col-title">Advisory Desk</h4>
           <a class="footer-contact-line" href="tel:+918446915896">+91 84469 15896</a>
           <a class="footer-contact-line" href="mailto:aceeinfrapvtltd@gmail.com">aceeinfrapvtltd@gmail.com</a>
