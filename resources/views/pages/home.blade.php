@@ -6,12 +6,6 @@
   <link rel="preload" as="image" href="{{ asset('assets/img/hero-poster.jpg') }}" fetchpriority="high" />
 @endpush
 
-@section('preloader')
-  <div class="preloader" id="preloader">
-    <img src="{{ asset('assets/img/Ace-logo.png') }}" alt="Ace Infra Private Limited" class="preloader-logo-img" decoding="async" />
-  </div>
-@endsection
-
 @section('content')
   <!-- 1. Hero Video Section -->
   <section class="hero-section" id="home">
