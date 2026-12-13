@@ -27,7 +27,7 @@
           </div>
         </div>
         <div class="col-lg-6">
-          <div class="about-img-clean"><img src="{{ asset('assets/img/hero-layout-1.jpg') }}" alt="Ace Infra aerial plotted layout" /></div>
+          <div class="about-img-clean"><img src="{{ asset('assets/img/hero-layout-1.webp') }}" alt="Ace Infra aerial plotted layout" width="854" height="480" fetchpriority="high" decoding="async" /></div>
         </div>
       </div>
     </div>
@@ -79,7 +79,7 @@
       <div class="row align-items-center gy-5">
         <div class="col-lg-5">
           <div class="director-card">
-            <div class="director-photo"><img src="{{ asset('assets/img/director-placeholder.svg') }}" alt="Mr. Mahesh Balpande - Managing Director" /></div>
+            <div class="director-photo"><img src="{{ asset('assets/img/director-placeholder.svg') }}" alt="Mr. Mahesh Balpande - Managing Director" width="400" height="400" loading="lazy" decoding="async" /></div>
             <div class="director-badge"><span>Managing Director</span><strong>Mr. Mahesh Balpande</strong></div>
           </div>
         </div>
@@ -133,7 +133,7 @@
         @foreach ($teamMembers as $member)
           <div class="col-lg-3 col-sm-6">
             <div class="team-card">
-              <div class="team-photo"><img src="{{ asset($member->photo) }}" alt="{{ $member->name }}" /></div>
+              <div class="team-photo"><img src="{{ asset($member->photo) }}" alt="{{ $member->name }}" width="320" height="320" loading="lazy" decoding="async" /></div>
               <div class="team-body">
                 <span class="team-role">{{ $member->role }}</span>
                 <h3>{{ $member->name }}</h3>

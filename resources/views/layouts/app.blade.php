@@ -33,10 +33,10 @@
   <script>
     (function(){
       var hide=function(){var l=document.getElementById('pageLoader');if(l)l.classList.add('is-hidden');};
-      if(document.readyState==='complete'){setTimeout(hide,750);}
-      else{window.addEventListener('load',function(){setTimeout(hide,650);});}
-      window.addEventListener('pageshow',function(e){if(e.persisted)hide();});
-      setTimeout(hide,1600);
+      if(document.readyState==='complete'||document.readyState==='interactive'){setTimeout(hide,220);}
+      else{document.addEventListener('DOMContentLoaded',function(){setTimeout(hide,220);});}
+      window.addEventListener('pageshow',hide);
+      setTimeout(hide,750);
     })();
   </script>
 
