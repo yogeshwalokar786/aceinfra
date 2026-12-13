@@ -246,89 +246,115 @@
     </div>
   </section>
 
-  <!-- Project Gallery -->
-  <section class="sec-pad" id="project-gallery">
+  <!-- Project Gallery (White) -->
+  <section class="sec-pad sp-gallery-section" id="project-gallery">
     <div class="container">
-      <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-4">
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-5">
         <div>
           <div class="eyebrow">Visual Tour</div>
-          <h2 class="sec-title mb-0">Project <span>gallery &amp; site views</span></h2>
+          <h2 class="sec-title mb-0">Project <span>Gallery</span></h2>
         </div>
-        <span class="pd-gallery-count">5 Verified Site Visuals</span>
+        <p class="mb-0 text-muted" style="max-width: 420px;">
+          Click any site view or zoning map to inspect full-screen details.
+        </p>
       </div>
 
-      <div class="pd-gallery-grid">
-        <a href="{{ asset('assets/img/hero-layout-1.webp') }}" target="_blank" rel="noopener noreferrer" class="pd-gallery-item pd-gallery-wide">
-          <img src="{{ asset('assets/img/hero-layout-1.webp') }}" alt="{{ $project->name }} Entrance &amp; Township" width="854" height="480" loading="lazy" decoding="async" />
-          <div class="pd-gallery-cap"><span>01</span><strong>Grand Township Entrance</strong></div>
-        </a>
-        <a href="{{ asset('assets/img/hero-poster.webp') }}" target="_blank" rel="noopener noreferrer" class="pd-gallery-item">
-          <img src="{{ asset('assets/img/hero-poster.webp') }}" alt="{{ $project->name }} Aerial Layout &amp; Plot Markings" width="854" height="480" loading="lazy" decoding="async" />
-          <div class="pd-gallery-cap"><span>02</span><strong>Sanctioned Plot Markings &amp; Roads</strong></div>
-        </a>
-        <a href="{{ asset('assets/img/hero-layout-2.webp') }}" target="_blank" rel="noopener noreferrer" class="pd-gallery-item">
-          <img src="{{ asset('assets/img/hero-layout-2.webp') }}" alt="{{ $project->name }} Avenue &amp; Gate" width="854" height="480" loading="lazy" decoding="async" />
-          <div class="pd-gallery-cap"><span>03</span><strong>Gated Security &amp; Avenues</strong></div>
-        </a>
-        <a href="{{ asset('assets/img/feature-plot.webp') }}" target="_blank" rel="noopener noreferrer" class="pd-gallery-item">
-          <img src="{{ asset('assets/img/feature-plot.webp') }}" alt="{{ $project->name }} Landscaped Open Space" width="800" height="533" loading="lazy" decoding="async" />
-          <div class="pd-gallery-cap"><span>04</span><strong>Landscaped Open Spaces</strong></div>
-        </a>
-        <a href="{{ asset('assets/img/amrutsiddhi-zoning-map.webp') }}" target="_blank" rel="noopener noreferrer" class="pd-gallery-item">
+      <div class="sp-gallery-grid">
+        <button type="button" class="sp-gallery-item" data-lightbox-src="{{ asset('assets/img/hero-layout-1.webp') }}" data-lightbox-cap="Grand Township Entrance &amp; Boulevard">
+          <img src="{{ asset('assets/img/hero-layout-1.webp') }}" alt="{{ $project->name }} Entrance" width="854" height="480" loading="lazy" decoding="async" />
+          <span class="sp-gallery-cap">Grand Township Entrance</span>
+        </button>
+        <button type="button" class="sp-gallery-item" data-lightbox-src="{{ asset('assets/img/hero-poster.webp') }}" data-lightbox-cap="Sanctioned Plot Markings &amp; Paved Roads">
+          <img src="{{ asset('assets/img/hero-poster.webp') }}" alt="{{ $project->name }} Plot Markings &amp; Roads" width="854" height="480" loading="lazy" decoding="async" />
+          <span class="sp-gallery-cap">Sanctioned Plot Markings &amp; Roads</span>
+        </button>
+        <button type="button" class="sp-gallery-item" data-lightbox-src="{{ asset('assets/img/hero-layout-2.webp') }}" data-lightbox-cap="Gated Entry &amp; Internal Tar Roads">
+          <img src="{{ asset('assets/img/hero-layout-2.webp') }}" alt="{{ $project->name }} Gated Entry" width="854" height="480" loading="lazy" decoding="async" />
+          <span class="sp-gallery-cap">Gated Entry &amp; Internal Roads</span>
+        </button>
+        <button type="button" class="sp-gallery-item" data-lightbox-src="{{ asset('assets/img/feature-plot.webp') }}" data-lightbox-cap="Landscaped Open Space &amp; Civic Park">
+          <img src="{{ asset('assets/img/feature-plot.webp') }}" alt="{{ $project->name }} Landscaped Park" width="800" height="533" loading="lazy" decoding="async" />
+          <span class="sp-gallery-cap">Landscaped Open Spaces</span>
+        </button>
+        <button type="button" class="sp-gallery-item" data-lightbox-src="{{ asset('assets/img/amrutsiddhi-zoning-map.webp') }}" data-lightbox-cap="Wakeshwar · NH 7 &amp; ODR 163 Corridor Zoning Map">
           <img src="{{ asset('assets/img/amrutsiddhi-zoning-map.webp') }}" alt="{{ $project->name }} Corridor Zoning Map" width="472" height="1024" loading="lazy" decoding="async" />
-          <div class="pd-gallery-cap"><span>05</span><strong>Wakeshwar · NH 7 Zoning Map</strong></div>
-        </a>
+          <span class="sp-gallery-cap">Wakeshwar · NH 7 Zoning Map</span>
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- Project Location Map -->
-  <section class="sec-pad" id="project-location-map" style="background-color: var(--c-surface); border-top: 1px solid var(--c-border);">
+  <!-- Full-Screen Gallery Lightbox -->
+  <div id="spLightbox" class="sp-lightbox" aria-hidden="true">
+    <button type="button" class="sp-lightbox-close" id="spLightboxClose" aria-label="Close gallery">&times;</button>
+    <div class="sp-lightbox-body">
+      <img id="spLightboxImg" src="" alt="" />
+      <p id="spLightboxCap"></p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var box = document.getElementById('spLightbox');
+      var img = document.getElementById('spLightboxImg');
+      var cap = document.getElementById('spLightboxCap');
+      var closeBtn = document.getElementById('spLightboxClose');
+      if (!box || !img) return;
+      document.querySelectorAll('[data-lightbox-src]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          img.src = btn.getAttribute('data-lightbox-src');
+          img.alt = btn.getAttribute('data-lightbox-cap') || '';
+          if (cap) cap.textContent = btn.getAttribute('data-lightbox-cap') || '';
+          box.classList.add('is-open');
+          box.setAttribute('aria-hidden', 'false');
+        });
+      });
+      var close = function () {
+        box.classList.remove('is-open');
+        box.setAttribute('aria-hidden', 'true');
+      };
+      if (closeBtn) closeBtn.addEventListener('click', close);
+      box.addEventListener('click', function (e) { if (e.target === box) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    })();
+  </script>
+
+  <!-- Project Location Map (Dark) -->
+  <section class="sec-pad sp-map-dark" id="project-location-map">
     <div class="container">
       <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-4">
         <div>
-          <div class="eyebrow">Site Location</div>
-          <h2 class="sec-title mb-0">Project <span>location map</span></h2>
+          <div class="eyebrow">Location &amp; Connectivity</div>
+          <h2 class="sec-title mb-0">Situated in <span>Mouza Deoli (Nistane), Nagpur</span></h2>
         </div>
-        <a href="https://www.google.com/maps?q=20.95681319,79.04732431" target="_blank" rel="noopener noreferrer" class="slick-btn gold">
-          Open in Google Maps <i class="fa-solid fa-arrow-up-right-from-square"></i>
-        </a>
+        <a href="{{ route('projects') }}" class="slick-btn white">&larr; Back to All Projects</a>
       </div>
 
-      <div class="row g-4 align-items-stretch">
-        <div class="col-lg-8">
-          <div class="pd-map-frame">
-            <iframe
-              title="{{ $project->name }} Location Map"
-              src="https://maps.google.com/maps?q=20.95681319,79.04732431&amp;t=k&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen
-            ></iframe>
-          </div>
+      <div class="sp-single-map-wrap">
+        <iframe
+          title="{{ $project->name }} Location Map"
+          src="https://maps.google.com/maps?q=20.95681319,79.04732431&amp;t=k&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div class="sp-sanction-card mt-4">
+        <div class="sp-sanction-thumb">
+          <img src="{{ asset('assets/img/amrutsiddhi-zoning-map.webp') }}" alt="Wakeshwar Corridor Zoning Map" width="472" height="1024" loading="lazy" decoding="async" />
         </div>
-        <div class="col-lg-4">
-          <div class="pd-location-card">
-            <div class="pd-loc-badge"><i class="fa-solid fa-location-dot"></i> Exact Site Coordinates</div>
-            <h3>{{ $project->name }}</h3>
-            <p class="pd-loc-addr">{{ $project->location }}</p>
-
-            <div class="pd-loc-meta">
-              <div><span>Khasra No.</span><strong>{{ $project->rera }}</strong></div>
-              <div><span>GPS Coordinates</span><strong>20.9568° N, 79.0473° E</strong></div>
-              <div><span>Corridor</span><strong>Wakeshwar · NH 7 &amp; ODR 163 · Butibori</strong></div>
-            </div>
-
-            <a href="{{ asset('assets/img/amrutsiddhi-zoning-map.webp') }}" target="_blank" rel="noopener noreferrer" class="pd-zoning-preview mt-3">
-              <img src="{{ asset('assets/img/amrutsiddhi-zoning-map.webp') }}" alt="Wakeshwar Zoning Plan" width="472" height="1024" loading="lazy" decoding="async" />
-              <span>View Full Zoning Plan <i class="fa-solid fa-magnifying-glass-plus"></i></span>
-            </a>
-
-            <div class="d-flex gap-2 mt-4">
-              <a href="tel:+918446915896" class="slick-btn gold flex-grow-1 justify-content-center"><i class="fa-solid fa-phone"></i> Site Visit</a>
-              <a href="https://wa.me/918446915896" target="_blank" rel="noopener noreferrer" class="slick-btn white flex-grow-1 justify-content-center"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
-            </div>
-          </div>
+        <div class="sp-sanction-info">
+          <span class="sp-sanction-tag"><i class="fa-solid fa-file-shield"></i> Town Planning Sanctioned &amp; Zoning</span>
+          <h3>{{ $project->name }} · {{ $project->rera }}</h3>
+          <p>{{ $project->location }} · GPS: 20.9568° N, 79.0473° E</p>
+        </div>
+        <div class="sp-sanction-actions">
+          <a href="https://www.google.com/maps?q=20.95681319,79.04732431" target="_blank" rel="noopener noreferrer" class="slick-btn gold">
+            Open Google Maps <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+          <a href="tel:+918446915896" class="slick-btn white">
+            <i class="fa-solid fa-phone"></i> Site Visit
+          </a>
         </div>
       </div>
     </div>

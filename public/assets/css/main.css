@@ -3748,94 +3748,156 @@ button {
 }
 
 /* ==========================================================================
-   PROJECT SINGLE PAGE: GALLERY & LOCATION MAP
+   PROJECT SINGLE PAGE: GALLERY (LIGHTBOX) & LOCATION MAP (DARK)
    ========================================================================== */
-.pd-gallery-count {
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--c-gold);
+.sp-gallery-section {
+  background: #ffffff;
 }
-.pd-gallery-grid {
+.sp-gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: 20px;
 }
-.pd-gallery-item {
+.sp-gallery-item {
   position: relative;
   display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
   border-radius: 14px;
   overflow: hidden;
   aspect-ratio: 16 / 10;
   background: #18191c;
-  text-decoration: none;
+  cursor: pointer;
+  text-align: left;
 }
-.pd-gallery-wide {
-  grid-column: span 2;
-  aspect-ratio: 16 / 9;
-}
-.pd-gallery-item img {
+.sp-gallery-item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
   transition: transform 0.55s ease;
 }
-.pd-gallery-item:hover img {
-  transform: scale(1.04);
+.sp-gallery-item:hover img {
+  transform: scale(1.05);
 }
-.pd-gallery-cap {
+.sp-gallery-cap {
   position: absolute;
   left: 12px;
   right: 12px;
   bottom: 12px;
-  padding: 10px 14px;
+  padding: 9px 14px;
   border-radius: 10px;
   background: rgba(17, 18, 21, 0.86);
   backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.pd-gallery-cap span {
-  font-size: 11px;
-  font-weight: 700;
-  color: #c9a227;
-}
-.pd-gallery-cap strong {
+  color: #ffffff;
   font-size: 13px;
   font-weight: 600;
-  color: #ffffff;
 }
 
-.pd-map-frame {
+.sp-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(12, 13, 16, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.sp-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.sp-lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 26px;
+  background: none;
+  border: 0;
+  color: #ffffff;
+  font-size: 36px;
+  line-height: 1;
+  cursor: pointer;
+}
+.sp-lightbox-body {
+  max-width: 1000px;
   width: 100%;
-  height: 100%;
-  min-height: 440px;
+  text-align: center;
+}
+.sp-lightbox-body img {
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: 12px;
+  object-fit: contain;
+}
+.sp-lightbox-body p {
+  margin: 14px 0 0;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sp-map-dark {
+  background: #18191c;
+  color: #ffffff;
+}
+.sp-map-dark .eyebrow {
+  color: #c9a227;
+}
+.sp-map-dark .sec-title {
+  color: #ffffff;
+}
+.sp-single-map-wrap {
+  width: 100%;
+  height: 440px;
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid var(--c-border);
-  background: #18191c;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #111215;
 }
-.pd-map-frame iframe {
+.sp-single-map-wrap iframe {
   width: 100%;
   height: 100%;
-  min-height: 440px;
   border: 0;
   display: block;
 }
 
-.pd-location-card {
-  height: 100%;
-  padding: 24px;
-  border-radius: 16px;
-  background: #18191c;
-  color: #ffffff;
+.sp-sanction-card {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: #202227;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
-.pd-loc-badge {
+.sp-sanction-thumb {
+  width: 78px;
+  height: 78px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  flex-shrink: 0;
+}
+.sp-sanction-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.sp-sanction-info {
+  flex: 1;
+  min-width: 240px;
+}
+.sp-sanction-tag {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -3844,86 +3906,35 @@ button {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #c9a227;
-  margin-bottom: 10px;
+  margin-bottom: 4px;
 }
-.pd-location-card h3 {
-  font-size: 22px;
+.sp-sanction-info h3 {
+  font-size: 18px;
   font-weight: 700;
   color: #ffffff;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
-.pd-loc-addr {
+.sp-sanction-info p {
   font-size: 13px;
   color: rgba(255, 255, 255, 0.72);
-  margin-bottom: 16px;
+  margin: 0;
 }
-.pd-loc-meta {
-  display: grid;
-  gap: 10px;
-  padding: 14px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-.pd-loc-meta span {
-  display: block;
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.55);
-}
-.pd-loc-meta strong {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  color: #ffffff;
-}
-.pd-zoning-preview {
-  position: relative;
-  display: block;
-  height: 120px;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid rgba(201, 162, 39, 0.4);
-  text-decoration: none;
-}
-.pd-zoning-preview img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.pd-zoning-preview span {
-  position: absolute;
-  inset: auto 8px 8px 8px;
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: rgba(17, 18, 21, 0.88);
-  color: #ffffff;
-  font-size: 11.5px;
-  font-weight: 600;
+.sp-sanction-actions {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 @media (max-width: 991px) {
-  .pd-gallery-grid {
+  .sp-gallery-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-  .pd-gallery-wide {
-    grid-column: span 2;
   }
 }
 @media (max-width: 575px) {
-  .pd-gallery-grid {
+  .sp-gallery-grid {
     grid-template-columns: 1fr;
   }
-  .pd-gallery-wide {
-    grid-column: span 1;
-    aspect-ratio: 16 / 10;
-  }
-  .pd-map-frame,
-  .pd-map-frame iframe {
-    min-height: 320px;
+  .sp-single-map-wrap {
+    height: 320px;
   }
 }
