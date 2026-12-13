@@ -3,7 +3,7 @@
 @section('title', 'Ace Infra Private Limited — Plotted Layouts & Land Development')
 
 @push('styles')
-  <link rel="preload" as="image" href="{{ asset('assets/img/hero-poster.jpg') }}" fetchpriority="high" />
+  <link rel="preload" as="image" href="{{ asset('assets/img/hero-poster.webp') }}" fetchpriority="high" />
 @endpush
 
 @section('content')
@@ -17,7 +17,7 @@
       loop
       playsinline
       preload="none"
-      poster="{{ asset('assets/img/hero-poster.jpg') }}"
+      poster="{{ asset('assets/img/hero-poster.webp') }}"
     >
       <source src="{{ asset('assets/video/new-video.mp4') }}" type="video/mp4" />
     </video>
@@ -109,7 +109,7 @@
       <div class="row align-items-center gy-5">
         <div class="col-lg-6">
           <div class="about-media-minimal">
-            <img id="aboutMainImg" src="{{ asset('assets/img/feature-plot.jpg') }}" alt="Ace Infra landscaped residential layout" loading="lazy" decoding="async" />
+            <img id="aboutMainImg" src="{{ asset('assets/img/feature-plot.webp') }}" alt="Ace Infra landscaped residential layout" width="800" height="533" loading="lazy" decoding="async" />
           </div>
         </div>
 
@@ -203,7 +203,7 @@
           <div class="eyebrow">Active Townships</div>
           <h2 class="sec-title mb-0">Signature <span>plotted layouts</span></h2>
         </div>
-        <div class="home-filter-pills" id="homeProjectFilters" role="tablist" aria-label="Filter Plotted Layouts">
+        <div class="home-filter-pills" id="homeProjectFilters" aria-label="Filter Plotted Layouts">
           <button type="button" class="home-pill active" data-filter="all">All ({{ $projects->count() }})</button>
           <button type="button" class="home-pill" data-filter="ready">Ready ({{ $projects->where('category', 'ready')->count() }})</button>
           <button type="button" class="home-pill" data-filter="ongoing">Ongoing ({{ $projects->where('category', 'ongoing')->count() }})</button>
@@ -215,7 +215,7 @@
         @foreach ($projects as $project)
           <article class="home-project-card" data-category="{{ $project->category }}">
             <a href="{{ route('project.details', $project->slug) }}" class="home-project-media">
-              <img src="{{ asset($project->image) }}" alt="{{ $project->name }}" loading="lazy" decoding="async" />
+              <img src="{{ asset(str_replace('.jpg', '.webp', $project->image)) }}" alt="{{ $project->name }}" width="854" height="480" loading="lazy" decoding="async" />
               <span class="home-status-badge {{ in_array($project->slug, ['amrutsiddhi']) || $project->category === 'ongoing' ? 'is-gold' : '' }}">{{ $project->status }}</span>
             </a>
             <div class="home-project-body">
@@ -268,7 +268,7 @@
         <div class="col-lg-5">
           <div class="director-card">
             <div class="director-photo">
-              <img src="{{ asset('assets/img/director-placeholder.svg') }}" alt="Director Portrait Placeholder" loading="lazy" decoding="async" />
+              <img src="{{ asset('assets/img/director-placeholder.svg') }}" alt="Director Portrait Placeholder" width="400" height="400" loading="lazy" decoding="async" />
             </div>
             <div class="director-badge">
               <span>Managing Director</span>
@@ -373,10 +373,10 @@
     <div class="marquee-track-wrap">
       <div class="marquee-track">
         @foreach (['sbi' => 'State Bank of India', 'hdfc' => 'HDFC Bank', 'icici' => 'ICICI Bank', 'axis' => 'Axis Bank', 'ultratech' => 'UltraTech Cement', 'tata-steel' => 'Tata Steel', 'lt' => 'L&T Infra'] as $file => $alt)
-          <div class="marquee-item"><img src="{{ asset('assets/img/brands/' . $file . '.svg') }}" alt="{{ $alt }}" loading="lazy" decoding="async" /></div>
+          <div class="marquee-item"><img src="{{ asset('assets/img/brands/' . $file . '.svg') }}" alt="{{ $alt }}" width="140" height="56" loading="lazy" decoding="async" /></div>
         @endforeach
         @foreach (['sbi', 'hdfc', 'icici', 'axis', 'ultratech', 'tata-steel', 'lt'] as $file)
-          <div class="marquee-item" aria-hidden="true"><img src="{{ asset('assets/img/brands/' . $file . '.svg') }}" alt="" loading="lazy" decoding="async" /></div>
+          <div class="marquee-item" aria-hidden="true"><img src="{{ asset('assets/img/brands/' . $file . '.svg') }}" alt="" width="140" height="56" loading="lazy" decoding="async" /></div>
         @endforeach
       </div>
     </div>

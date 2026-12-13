@@ -10,15 +10,16 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="image" href="{{ asset('assets/img/Ace-logo.png') }}" />
+  <link rel="preload" as="image" href="{{ asset('assets/img/Ace-logo.webp') }}" />
 
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
   </noscript>
   @stack('styles')
   <link rel="stylesheet" href="{{ asset('assets/css/main.min.css') }}?v={{ filemtime(public_path('assets/css/main.min.css')) }}" />
@@ -34,7 +35,7 @@
     <div class="container">
       <div class="primary-header-inner">
         <a href="{{ route('home') }}" class="brand-logo">
-          <img src="{{ asset('assets/img/Ace-logo.png') }}" alt="Ace Infra Private Limited" class="brand-logo-img" />
+          <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra Private Limited" class="brand-logo-img" width="204" height="68" decoding="async" />
         </a>
 
         <nav class="header-menu-wrap" aria-label="Primary Navigation">
@@ -64,7 +65,7 @@
   <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
     <div class="drawer-head">
       <a href="{{ route('home') }}" class="brand-logo">
-        <img src="{{ asset('assets/img/Ace-logo.png') }}" alt="Ace Infra Private Limited" class="brand-logo-img" />
+        <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra Private Limited" class="brand-logo-img" width="204" height="68" loading="lazy" decoding="async" />
       </a>
       <button type="button" class="header-icon-btn" id="drawerCloseBtn" aria-label="Close menu">
         <i class="fa-solid fa-xmark"></i>
@@ -124,7 +125,7 @@
       <div class="row gx-lg-5 gy-4 align-items-start">
         <div class="col-12 col-lg-4 col-md-6">
           <a href="{{ route('home') }}" class="brand-logo mb-3">
-            <img src="{{ asset('assets/img/Ace-logo.png') }}" alt="Ace Infra Private Limited" class="footer-logo-img" />
+            <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra Private Limited" class="footer-logo-img" width="192" height="64" loading="lazy" decoding="async" />
           </a>
           <p class="footer-desc">Ace Infra Private Limited develops MahaRERA-sanctioned residential and commercial plotted layouts engineered for clear titles and lasting value.</p>
           <div class="footer-office-box">
@@ -135,7 +136,7 @@
         </div>
 
         <div class="col-6 col-lg-2 col-md-6">
-          <h4 class="footer-col-title">Company</h4>
+          <h3 class="footer-col-title">Company</h3>
           <ul class="footer-links">
             <li><a href="{{ route('about') }}">About Us</a></li>
             <li><a href="{{ route('projects') }}">Projects</a></li>
@@ -146,7 +147,7 @@
         </div>
 
         <div class="col-6 col-lg-3 col-md-6">
-          <h4 class="footer-col-title">Developments</h4>
+          <h3 class="footer-col-title">Developments</h3>
           <ul class="footer-links">
             <li><a href="{{ route('project.details', 'amrutsiddhi') }}">Amrutsiddhi</a></li>
             <li><a href="{{ route('project.details', 'emerald-enclave') }}">Emerald Enclave</a></li>
@@ -156,7 +157,7 @@
         </div>
 
         <div class="col-12 col-lg-3 col-md-6" id="contact">
-          <h4 class="footer-col-title">Advisory Desk</h4>
+          <h3 class="footer-col-title">Advisory Desk</h3>
           <a class="footer-contact-line" href="tel:+918446915896">+91 84469 15896</a>
           <a class="footer-contact-line" href="mailto:aceeinfrapvtltd@gmail.com">aceeinfrapvtltd@gmail.com</a>
           <div class="footer-hours">Mon – Sun &middot; 9:30 AM – 7:00 PM</div>
