@@ -24,9 +24,9 @@
 
     <div class="container hero-container">
       <div class="hero-top">
-        <div class="eyebrow">MahaRERA &amp; NMRDA Approved</div>
-        <h1 class="hero-title">Building Landmark <br> <span>Plotted Layouts</span></h1>
-        <p class="hero-sub">Clear-title villa plots and master-planned gated communities engineered with ready roads, underground utilities, and lasting value.</p>
+        <div class="eyebrow">Residential Land Developer · Nagpur</div>
+        <h1 class="hero-title">Sanctioned Residential <br> <span>Plotted Layouts</span></h1>
+        <p class="hero-sub">NMRDA &amp; Town Planning sanctioned residential plots in Nagpur with clear 7/12 titles, ready paved roads, boundary demarcation, and bank loan approvals.</p>
       </div>
 
       <div class="hero-bottom">
@@ -66,38 +66,38 @@
     <div class="container">
       <div class="row align-items-end mb-5">
         <div class="col-lg-6">
-          <div class="eyebrow">Who We Are</div>
-          <h2 class="sec-title mb-lg-0">Engineering <span>future communities</span> from the ground up</h2>
+          <div class="eyebrow">Residential Land Development</div>
+          <h2 class="sec-title mb-lg-0">Trusted Nagpur <span>residential land developers</span></h2>
         </div>
         <div class="col-lg-5 offset-lg-1">
-          <p class="mb-0">We acquire high-growth urban corridors and transform raw acreage into legally compliant, infrastructure-ready plotted developments.</p>
+          <p class="mb-0">From raw land acquisition to Town Planning sanction and full site development, we deliver ready-to-build residential plots for families and investors.</p>
         </div>
       </div>
 
       <div class="cap-grid">
         <div class="cap-item">
           <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-map-location-dot"></i></span><span class="cap-num">01</span></div>
-          <h3>Master-Planned Layouts</h3>
-          <p>Thoughtfully zoned townships with optimal plot orientations, wide turning radii, and civic parks.</p>
-          <div class="cap-footer"><span>40ft &amp; 60ft Road Grid</span><a href="{{ route('projects') }}" aria-label="View Layouts"><i class="fa-solid fa-arrow-right"></i></a></div>
+          <h3>Sanctioned Residential Layouts</h3>
+          <p>NA &amp; Town Planning sanctioned layouts with wide 12m &amp; 15m paved roads and landscaped open spaces.</p>
+          <div class="cap-footer"><span>NA &amp; TP Sanctioned</span><a href="{{ route('projects') }}" aria-label="View Layouts"><i class="fa-solid fa-arrow-right"></i></a></div>
         </div>
         <div class="cap-item">
           <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-file-shield"></i></span><span class="cap-num">02</span></div>
-          <h3>Clear Title &amp; Approvals</h3>
-          <p>30-year vetted parent deeds, MahaRERA registration, NMRDA sanction, and bank pre-approvals.</p>
-          <div class="cap-footer"><span>100% RERA &amp; Bank Approved</span><a href="{{ route('about') }}" aria-label="View Approvals"><i class="fa-solid fa-arrow-right"></i></a></div>
+          <h3>Clear 7/12 &amp; Legal Titles</h3>
+          <p>30-year vetted title search, plot demarcation, and bank loan pre-approvals from leading national banks.</p>
+          <div class="cap-footer"><span>100% Bank Loanable</span><a href="{{ route('about') }}" aria-label="View Approvals"><i class="fa-solid fa-arrow-right"></i></a></div>
         </div>
         <div class="cap-item">
           <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-road"></i></span><span class="cap-num">03</span></div>
-          <h3>Turnkey Infrastructure</h3>
-          <p>Concrete roads, underground stormwater drains, concealed power lines, and metered water.</p>
-          <div class="cap-footer"><span>Ready Before Handover</span><a href="{{ route('projects') }}" aria-label="View Infrastructure"><i class="fa-solid fa-arrow-right"></i></a></div>
+          <h3>Ready Site Infrastructure</h3>
+          <p>Grand entrance gates, compound boundary walls, electricity lines, water supply, and drainage ready upfront.</p>
+          <div class="cap-footer"><span>Ready Before Registry</span><a href="{{ route('projects') }}" aria-label="View Infrastructure"><i class="fa-solid fa-arrow-right"></i></a></div>
         </div>
         <div class="cap-item">
           <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-building-columns"></i></span><span class="cap-num">04</span></div>
-          <h3>Plot Advisory</h3>
-          <p>Dedicated advisors helping families and investors select high-yield corner and park-facing plots.</p>
-          <div class="cap-footer"><span>Guided Site Selection</span><a href="{{ route('contact') }}" aria-label="Book Plot Advisory"><i class="fa-solid fa-arrow-right"></i></a></div>
+          <h3>Direct Developer Plots</h3>
+          <p>Transparent square-foot pricing with zero brokerage, direct sale-deed support, and guided site visits.</p>
+          <div class="cap-footer"><span>Zero Brokerage · Direct Sale</span><a href="{{ route('contact') }}" aria-label="Book Plot Advisory"><i class="fa-solid fa-arrow-right"></i></a></div>
         </div>
       </div>
     </div>
@@ -123,8 +123,8 @@
         </div>
 
         <div class="col-lg-5 offset-lg-1">
-          <div class="eyebrow">Established 2008</div>
-          <h2 class="sec-title">Where land meets <span>vision, and value</span> grows</h2>
+          <div class="eyebrow">Nagpur Land Legacy · Est. 2008</div>
+          <h2 class="sec-title">Your trusted partner for <span>residential plots</span></h2>
 
           <div class="about-tabs-minimal" id="aboutTabs" role="tablist">
             <button type="button" class="about-tab active" data-tab="vision" role="tab" aria-selected="true">Vision</button>
@@ -132,7 +132,7 @@
             <button type="button" class="about-tab" data-tab="civil" role="tab" aria-selected="false">Civil Quality</button>
           </div>
 
-          <p id="aboutTabDesc" class="about-minimal-copy">We acquire high-appreciation growth corridors and engineer master-planned townships where families build custom villas and investors secure generational wealth.</p>
+          <p id="aboutTabDesc" class="about-minimal-copy">We develop clear-title residential layouts across Nagpur’s highest-appreciating corridors so families can build their dream home with complete peace of mind.</p>
 
           <div class="about-minimal-stats">
             <div><strong>18+</strong><span>Years Legacy</span></div>
