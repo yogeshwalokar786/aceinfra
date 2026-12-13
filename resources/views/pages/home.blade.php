@@ -121,9 +121,6 @@
               <i class="fa-brands fa-apple"></i>
               <div><span>Coming Soon on</span><strong>App Store</strong></div>
             </a>
-            <a href="https://wa.me/918446915896?text=Hi%2C%20I%20want%20early%20access%20to%20the%20Ace%20Infra%20Construction%20%26%20Material%20App." target="_blank" rel="noopener noreferrer" class="slick-btn gold">
-              Early Access <i class="fa-solid fa-arrow-right"></i>
-            </a>
           </div>
         </div>
 
