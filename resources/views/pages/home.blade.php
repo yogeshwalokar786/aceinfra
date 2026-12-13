@@ -232,14 +232,12 @@
             </a>
             <div class="home-project-body">
               <div class="home-project-meta">
-                <span>{{ $project->location }}</span>
-                <span>&bull;</span>
-                <span>{{ $project->sizes }}</span>
+                <span>{{ $project->acres }}</span>
               </div>
               <h3 class="home-project-title">
                 <a href="{{ route('project.details', $project->slug) }}">{{ $project->name }}</a>
               </h3>
-              <p class="home-project-desc">{{ \Illuminate\Support\Str::limit($project->overview, 118) }}</p>
+              <p class="home-project-desc">{{ \Illuminate\Support\Str::limit($project->overview, 85) }}</p>
               <div class="home-project-actions mt-auto">
                 <a href="{{ route('project.details', $project->slug) }}" class="home-text-link">
                   View Project <span aria-hidden="true">&rarr;</span>
