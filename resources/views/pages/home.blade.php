@@ -12,13 +12,14 @@
     <video
       id="heroBgVideo"
       class="hero-video-bg"
+      autoplay
       muted
       loop
       playsinline
-      preload="none"
+      preload="metadata"
       poster="{{ asset('assets/img/hero-poster.webp') }}"
     >
-      <source data-src="{{ asset('assets/video/new-video.mp4') }}" type="video/mp4" />
+      <source src="{{ asset('assets/video/new-video.mp4') }}" type="video/mp4" />
     </video>
 
     <div class="container hero-container">

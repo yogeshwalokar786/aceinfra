@@ -198,12 +198,12 @@ class PageController extends Controller
     private function staticPressClippings(): Collection
     {
         return collect([
-            ['id' => 1, 'publication' => 'The Times of India', 'published_date' => '14 October 2025', 'title' => 'The Times of India — 14 October 2025', 'image' => 'assets/img/press/press-1.svg'],
-            ['id' => 2, 'publication' => 'The Economic Times', 'published_date' => '02 August 2025', 'title' => 'The Economic Times — 02 August 2025', 'image' => 'assets/img/press/press-2.svg'],
-            ['id' => 3, 'publication' => 'Dainik Bhaskar', 'published_date' => '19 May 2025', 'title' => 'Dainik Bhaskar — 19 May 2025', 'image' => 'assets/img/press/press-3.svg'],
-            ['id' => 4, 'publication' => 'Deccan Herald', 'published_date' => '11 February 2025', 'title' => 'Deccan Herald — 11 February 2025', 'image' => 'assets/img/press/press-4.svg'],
-            ['id' => 5, 'publication' => 'Lokmat', 'published_date' => '26 November 2024', 'title' => 'Lokmat — 26 November 2024', 'image' => 'assets/img/press/press-5.svg'],
-            ['id' => 6, 'publication' => 'The Times of India', 'published_date' => '08 August 2024', 'title' => 'The Times of India — 08 August 2024', 'image' => 'assets/img/press/press-6.svg'],
+            ['id' => 1, 'publication' => 'The Times of India', 'published_date' => '14 October 2025', 'title' => 'The Times of India — 14 October 2025', 'image' => 'assets/img/press-placeholder.svg'],
+            ['id' => 2, 'publication' => 'The Economic Times', 'published_date' => '02 August 2025', 'title' => 'The Economic Times — 02 August 2025', 'image' => 'assets/img/press-placeholder.svg'],
+            ['id' => 3, 'publication' => 'Dainik Bhaskar', 'published_date' => '19 May 2025', 'title' => 'Dainik Bhaskar — 19 May 2025', 'image' => 'assets/img/press-placeholder.svg'],
+            ['id' => 4, 'publication' => 'Deccan Herald', 'published_date' => '11 February 2025', 'title' => 'Deccan Herald — 11 February 2025', 'image' => 'assets/img/press-placeholder.svg'],
+            ['id' => 5, 'publication' => 'Lokmat', 'published_date' => '26 November 2024', 'title' => 'Lokmat — 26 November 2024', 'image' => 'assets/img/press-placeholder.svg'],
+            ['id' => 6, 'publication' => 'The Times of India', 'published_date' => '08 August 2024', 'title' => 'The Times of India — 08 August 2024', 'image' => 'assets/img/press-placeholder.svg'],
         ])->mapInto(Fluent::class);
     }
 
