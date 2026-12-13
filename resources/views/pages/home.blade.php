@@ -108,8 +108,17 @@
     <div class="container">
       <div class="row align-items-center gy-5">
         <div class="col-lg-6">
-          <div class="about-media-minimal">
-            <img id="aboutMainImg" src="{{ asset('assets/img/feature-plot.webp') }}" alt="Ace Infra landscaped residential layout" width="800" height="533" loading="lazy" decoding="async" />
+          <div class="about-media-grid">
+            <div class="about-media-minimal">
+              <img id="aboutMainImg" src="{{ asset('assets/img/feature-plot.webp') }}" alt="Ace Infra landscaped residential layout" width="800" height="533" loading="lazy" decoding="async" />
+            </div>
+            <div class="about-zoning-tile">
+              <img src="{{ asset('assets/img/amrutsiddhi-zoning-map.webp') }}" alt="Wakeshwar NH 7 and ODR 163 Corridor Zoning Map" width="472" height="1024" loading="lazy" decoding="async" />
+              <div class="about-zoning-caption">
+                <span>Corridor Zoning</span>
+                <strong>Wakeshwar · NH 7 &amp; ODR 163</strong>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -195,89 +204,51 @@
     </div>
   </section>
 
-  <!-- 5. Featured Plotted Layout: Amrutsiddhi Only (Dark) -->
+  <!-- 5. Featured Plotted Layouts (Dark) -->
   <section class="sec-pad layouts-clean" id="layouts">
     <div class="container">
       <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-5">
         <div>
-          <div class="eyebrow">Flagship Development</div>
-          <h2 class="sec-title mb-0">Signature <span>Amrutsiddhi Township</span></h2>
+          <div class="eyebrow">Active Townships</div>
+          <h2 class="sec-title mb-0">Signature <span>plotted layouts</span></h2>
         </div>
-        <div class="amrutsiddhi-brand-chip">
-          <img src="{{ asset('assets/img/amrutsiddhi-logo.webp') }}" alt="Amrutsiddhi Logo" width="76" height="45" loading="lazy" decoding="async" />
-          <div>
-            <strong>Amrutsiddhi</strong>
-            <span>Mouza Deoli (Nistane) · Kh. No. 21/1,4,5</span>
-          </div>
+        <div class="home-filter-pills" id="homeProjectFilters" aria-label="Filter Plotted Layouts">
+          <button type="button" class="home-pill active" data-filter="all">All ({{ $projects->count() }})</button>
+          <button type="button" class="home-pill" data-filter="ready">Ready ({{ $projects->where('category', 'ready')->count() }})</button>
+          <button type="button" class="home-pill" data-filter="ongoing">Ongoing ({{ $projects->where('category', 'ongoing')->count() }})</button>
+          <button type="button" class="home-pill" data-filter="upcoming">Upcoming ({{ $projects->where('category', 'upcoming')->count() }})</button>
         </div>
       </div>
 
-      @php $project = $projects->first(); @endphp
-      @if ($project)
-        <div class="amrutsiddhi-showcase">
-          <div class="row g-4 align-items-stretch">
-            <!-- Visual Gallery + Zoning Map -->
-            <div class="col-lg-7">
-              <div class="amrut-media-stack">
-                <a href="{{ route('project.details', $project->slug) }}" class="amrut-main-photo">
-                  <img src="{{ asset('assets/img/hero-layout-1.webp') }}" alt="Amrutsiddhi Entrance &amp; Township" width="854" height="480" loading="lazy" decoding="async" />
-                  <span class="home-status-badge is-gold">{{ $project->status }}</span>
+      <div class="home-projects-grid" id="homeProjectsGrid">
+        @foreach ($projects as $project)
+          <article class="home-project-card" data-category="{{ $project->category }}">
+            <a href="{{ route('project.details', $project->slug) }}" class="home-project-media">
+              <img src="{{ asset(str_replace('.jpg', '.webp', $project->image)) }}" alt="{{ $project->name }}" width="854" height="480" loading="lazy" decoding="async" />
+              <span class="home-status-badge {{ in_array($project->slug, ['amrutsiddhi']) || $project->category === 'ongoing' ? 'is-gold' : '' }}">{{ $project->status }}</span>
+              @if ($project->slug === 'amrutsiddhi')
+                <img src="{{ asset('assets/img/amrutsiddhi-logo.webp') }}" alt="Amrutsiddhi Logo" class="home-project-logo-pill" width="72" height="42" loading="lazy" decoding="async" />
+              @endif
+            </a>
+            <div class="home-project-body">
+              <div class="home-project-meta">
+                <span>{{ $project->location }}</span>
+                <span>&bull;</span>
+                <span>{{ $project->sizes }}</span>
+              </div>
+              <h3 class="home-project-title">
+                <a href="{{ route('project.details', $project->slug) }}">{{ $project->name }}</a>
+              </h3>
+              <p class="home-project-desc">{{ \Illuminate\Support\Str::limit($project->overview, 118) }}</p>
+              <div class="home-project-actions mt-auto">
+                <a href="{{ route('project.details', $project->slug) }}" class="home-text-link">
+                  View Project <span aria-hidden="true">&rarr;</span>
                 </a>
-                <div class="amrut-gallery-strip">
-                  <div class="amrut-thumb-tile">
-                    <img src="{{ asset('assets/img/hero-layout-2.webp') }}" alt="Amrutsiddhi Aerial Layout" width="427" height="240" loading="lazy" decoding="async" />
-                    <span>Aerial Masterplan</span>
-                  </div>
-                  <div class="amrut-thumb-tile">
-                    <img src="{{ asset('assets/img/feature-plot.webp') }}" alt="Amrutsiddhi Landscaped Plots" width="427" height="240" loading="lazy" decoding="async" />
-                    <span>Landscaped Avenues</span>
-                  </div>
-                  <div class="amrut-thumb-tile">
-                    <img src="{{ asset('assets/img/hero-poster.webp') }}" alt="Amrutsiddhi Township Infrastructure" width="427" height="240" loading="lazy" decoding="async" />
-                    <span>Ready Infrastructure</span>
-                  </div>
-                </div>
               </div>
             </div>
-
-            <!-- Amrutsiddhi Zoning Map & Project Dossier -->
-            <div class="col-lg-5 d-flex flex-column gap-4">
-              <div class="amrut-zoning-card">
-                <div class="amrut-zoning-media">
-                  <img src="{{ asset('assets/img/amrutsiddhi-zoning-map.webp') }}" alt="Amrutsiddhi Wakeshwar Zoning and Corridor Map" width="472" height="1024" loading="lazy" decoding="async" />
-                </div>
-                <div class="amrut-zoning-info">
-                  <span class="amrut-map-tag"><i class="fa-solid fa-map-location-dot"></i> Corridor Zoning Plan</span>
-                  <h3>Wakeshwar · NH 7 &amp; ODR 163</h3>
-                  <p>Strategic parcel positioning along the Wakeshwar – Butibori – New Nagpur IBFC growth belt with direct highway &amp; metro connectivity.</p>
-                </div>
-              </div>
-
-              <div class="amrut-dossier-card mt-auto">
-                <div class="d-flex align-items-center gap-3 mb-3">
-                  <img src="{{ asset('assets/img/amrutsiddhi-logo.webp') }}" alt="Amrutsiddhi" class="amrut-inline-logo" width="64" height="38" loading="lazy" decoding="async" />
-                  <div>
-                    <h3 class="amrut-card-title mb-0">{{ $project->name }}</h3>
-                    <div class="amrut-card-loc">{{ $project->location }}</div>
-                  </div>
-                </div>
-
-                <div class="amrut-specs-grid">
-                  <div><span>Total Area</span><strong>{{ $project->acres }}</strong></div>
-                  <div><span>Plot Sizes</span><strong>{{ $project->sizes }}</strong></div>
-                  <div><span>Road Width</span><strong>12m &amp; 15m Tar Roads</strong></div>
-                  <div><span>Sanction</span><strong>Town Planning Approved</strong></div>
-                </div>
-
-                <div class="d-flex flex-wrap gap-2 mt-4">
-                  <a href="{{ route('project.details', $project->slug) }}" class="slick-btn gold">View Amrutsiddhi <i class="fa-solid fa-arrow-right"></i></a>
-                  <a href="tel:+918446915896" class="slick-btn white"><i class="fa-solid fa-phone"></i> Call Now</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      @endif
+          </article>
+        @endforeach
+      </div>
     </div>
   </section>
 
