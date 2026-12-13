@@ -16,7 +16,7 @@
       muted
       loop
       playsinline
-      preload="metadata"
+      preload="none"
       poster="{{ asset('assets/img/hero-poster.jpg') }}"
     >
       <source src="{{ asset('assets/video/new-video.mp4') }}" type="video/mp4" />

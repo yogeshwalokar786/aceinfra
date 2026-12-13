@@ -1,8 +1,19 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Preloader
+  // 1. Preloader & Network-Aware Hero Video
   const preloader = document.getElementById("preloader");
   if (preloader) {
     window.setTimeout(() => preloader.classList.add("loaded"), 50);
+  }
+
+  const heroVideo = document.getElementById("heroBgVideo");
+  if (heroVideo) {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const isSlow = conn && (conn.saveData || conn.effectiveType === "slow-2g" || conn.effectiveType === "2g");
+    if (!isSlow) {
+      heroVideo.preload = "metadata";
+      const p = heroVideo.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    }
   }
 
   // 2. Sticky Header
