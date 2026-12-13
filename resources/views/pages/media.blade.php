@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Media & Press Clippings â€” Ace Infra Private Limited')
+@section('title', 'Media & Press Clippings — Ace Infra Private Limited')
 
 @section('content')
   <!-- Page Hero -->

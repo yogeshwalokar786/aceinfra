@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Ace Infra Private Limited â€” Plotted Layouts & Land Development')
+@section('title', 'Ace Infra Private Limited — Plotted Layouts & Land Development')
 
 @push('styles')
   <link rel="preload" as="image" href="{{ asset('assets/img/hero-poster.jpg') }}" fetchpriority="high" />
@@ -280,7 +280,7 @@
           <div class="eyebrow">From The Director's Desk</div>
           <h2 class="sec-title">Building land assets with <span>integrity &amp; clarity</span></h2>
           <blockquote class="director-quote">
-            â€œAt Ace Infra Private Limited, every plotted layout begins with one non-negotiable promise â€” 30-year vetted legal titles, infrastructure completed before handover, and growth corridors built for generational value.â€
+            “At Ace Infra Private Limited, every plotted layout begins with one non-negotiable promise — 30-year vetted legal titles, infrastructure completed before handover, and growth corridors built for generational value.”
           </blockquote>
           <p class="director-note">Our engineering and legal teams personally audit every parcel before launch so families and investors can register with complete confidence.</p>
           <div class="director-highlights">
