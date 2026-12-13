@@ -109,62 +109,37 @@
     </div>
   </section>
 
-  <!-- 3. About & Skills Section (Clean Minimal Slick) -->
+  <!-- 3. About Section (Clean Minimal Slick) -->
   <section class="sec-pad about-clean" id="about">
     <div class="container">
       <div class="row align-items-center gy-5">
         <div class="col-lg-6">
-          <div class="eyebrow">Our Skills &amp; Craft</div>
-          <h2 class="sec-title">Skills that shape <span>enduring layouts</span></h2>
-          <p class="about-minimal-copy">Our engineering, urban planning, and legal teams work closely together to deliver MahaRERA-sanctioned plotted townships with ready infrastructure and clear titles.</p>
+          <div class="about-media-minimal">
+            <img id="aboutMainImg" src="{{ asset('assets/img/feature-plot.jpg') }}" alt="Ace Infra landscaped residential layout" loading="lazy" decoding="async" />
+          </div>
+        </div>
 
-          <div class="our-skillbar" id="aceSkillBars">
-            <div class="skillbar" data-percent="98%">
-              <div class="skill-data">
-                <span class="skill-title">Master Layout &amp; Road Engineering</span>
-                <span class="skill-no">98%</span>
-              </div>
-              <div class="skill-progress">
-                <div class="count-bar"></div>
-              </div>
-            </div>
+        <div class="col-lg-5 offset-lg-1">
+          <div class="eyebrow">Established 2008</div>
+          <h2 class="sec-title">Where land meets <span>vision, and value</span> grows</h2>
 
-            <div class="skillbar" data-percent="100%">
-              <div class="skill-data">
-                <span class="skill-title">30-Year Legal Title &amp; RERA Compliance</span>
-                <span class="skill-no">100%</span>
-              </div>
-              <div class="skill-progress">
-                <div class="count-bar"></div>
-              </div>
-            </div>
+          <div class="about-tabs-minimal" id="aboutTabs" role="tablist">
+            <button type="button" class="about-tab active" data-tab="vision" role="tab" aria-selected="true">Vision</button>
+            <button type="button" class="about-tab" data-tab="legal" role="tab" aria-selected="false">Legal Rigor</button>
+            <button type="button" class="about-tab" data-tab="civil" role="tab" aria-selected="false">Civil Quality</button>
+          </div>
 
-            <div class="skillbar" data-percent="95%">
-              <div class="skill-data">
-                <span class="skill-title">Underground Utilities &amp; Green Zoning</span>
-                <span class="skill-no">95%</span>
-              </div>
-              <div class="skill-progress">
-                <div class="count-bar"></div>
-              </div>
-            </div>
+          <p id="aboutTabDesc" class="about-minimal-copy">We acquire high-appreciation growth corridors and engineer master-planned townships where families build custom villas and investors secure generational wealth.</p>
+
+          <div class="about-minimal-stats">
+            <div><strong>18+</strong><span>Years Legacy</span></div>
+            <div><strong>30-Yr</strong><span>Title Audit</span></div>
+            <div><strong>100%</strong><span>RERA Approved</span></div>
           </div>
 
           <div class="d-flex align-items-center flex-wrap gap-4 mt-4 pt-2">
             <a href="{{ route('contact') }}" class="slick-btn gold">Request Master Plan <i class="fa-solid fa-arrow-right"></i></a>
             <a href="{{ route('projects') }}" class="about-minimal-link">View Active Layouts &rarr;</a>
-          </div>
-        </div>
-
-        <div class="col-lg-6">
-          <div class="skill-gallery-grid">
-            <div class="skill-gal-col">
-              <div class="skill-gal-img"><img src="{{ asset('assets/img/hero-layout-1.jpg') }}" alt="Ace Infra aerial layout" loading="lazy" decoding="async" /></div>
-              <div class="skill-gal-img"><img src="{{ asset('assets/img/hero-layout-2.jpg') }}" alt="Ace Infra gated entrance" loading="lazy" decoding="async" /></div>
-            </div>
-            <div class="skill-gal-tall">
-              <img src="{{ asset('assets/img/feature-plot.jpg') }}" alt="Ace Infra landscaped avenue" loading="lazy" decoding="async" />
-            </div>
           </div>
         </div>
       </div>
