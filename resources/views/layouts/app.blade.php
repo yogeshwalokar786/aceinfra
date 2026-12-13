@@ -13,28 +13,16 @@
   <link rel="preload" as="image" href="{{ asset('assets/img/Ace-logo.webp') }}" />
 
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" onload="this.onload=null;this.rel='stylesheet'" />
-  @stack('styles')
-  <link rel="stylesheet" href="{{ asset('assets/css/main.min.css') }}?v={{ filemtime(public_path('assets/css/main.min.css')) }}" media="print" onload="this.media='all'" />
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="{{ asset('assets/css/main.min.css') }}?v={{ filemtime(public_path('assets/css/main.min.css')) }}" />
   </noscript>
-  <style>
-    body{margin:0;font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif;background:#fff;color:#18191c}
-    .site-loader{position:fixed;inset:0;z-index:9999;background:#18191c;display:flex;align-items:center;justify-content:center;transition:opacity .28s ease,visibility .28s ease}
-    .site-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-    .site-loader-logo{width:260px;max-width:75vw;height:auto;object-fit:contain;animation:siteLoaderZoomIn .42s ease-out forwards}
-    @keyframes siteLoaderZoomIn{0%{transform:scale(.35);opacity:0}100%{transform:scale(1);opacity:1}}
-    .header{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0}
-    .hero-section{position:relative;min-height:86vh;display:flex;padding:116px 0 100px;background:#18191c;overflow:hidden;color:#fff}
-    .hero-video-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  </style>
+  @stack('styles')
+  <link rel="stylesheet" href="{{ asset('assets/css/main.min.css') }}?v={{ filemtime(public_path('assets/css/main.min.css')) }}" />
 </head>
 <body>
 
@@ -45,10 +33,10 @@
   <script>
     (function(){
       var hide=function(){var l=document.getElementById('pageLoader');if(l)l.classList.add('is-hidden');};
-      if(document.readyState==='complete'||document.readyState==='interactive'){setTimeout(hide,260);}
-      else{document.addEventListener('DOMContentLoaded',function(){setTimeout(hide,260);});}
+      if(document.readyState==='complete'||document.readyState==='interactive'){setTimeout(hide,120);}
+      else{document.addEventListener('DOMContentLoaded',function(){setTimeout(hide,120);});}
       window.addEventListener('pageshow',function(e){if(e.persisted)hide();});
-      setTimeout(hide,600);
+      setTimeout(hide,350);
     })();
   </script>
 
