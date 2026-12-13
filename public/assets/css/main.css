@@ -1182,10 +1182,8 @@ button {
    7. Featured Layouts Carousel (Header Dark #18191c)
 ===================================================== */
 .layouts-clean {
-  background-color: var(--c-surface);
-  border-top: 1px solid var(--c-border);
-  border-bottom: 1px solid var(--c-border);
-  color: var(--c-muted);
+  background-color: var(--c-dark);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .layouts-clean .eyebrow {
@@ -1193,7 +1191,7 @@ button {
 }
 
 .layouts-clean .sec-title {
-  color: var(--c-ink);
+  color: var(--c-white);
 }
 
 .layouts-clean .nav-circle {
@@ -1243,9 +1241,9 @@ button {
   font-weight: 600;
   padding: 8px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(24, 25, 28, 0.14);
-  background: var(--c-white);
-  color: var(--c-ink);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
   cursor: pointer;
   transition: all 0.25s ease;
 }
@@ -1256,9 +1254,9 @@ button {
 }
 
 .home-pill.active {
-  background: var(--c-ink);
-  border-color: var(--c-ink);
-  color: var(--c-white);
+  background: var(--c-gold);
+  border-color: var(--c-gold);
+  color: var(--c-ink);
 }
 
 .home-projects-grid {
