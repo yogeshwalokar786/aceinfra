@@ -253,7 +253,7 @@
           <article class="home-project-card" data-category="{{ $project->category }}">
             <a href="{{ route('project.details', $project->slug) }}" class="home-project-media">
               <img src="{{ asset($project->image) }}" alt="{{ $project->name }}" loading="lazy" decoding="async" />
-              <span class="layout-badge">{{ $project->status }}</span>
+              <span class="home-status-badge {{ in_array($project->slug, ['amrutsiddhi']) || $project->category === 'ongoing' ? 'is-gold' : '' }}">{{ $project->status }}</span>
             </a>
             <div class="home-project-body">
               <div class="home-project-meta">
@@ -268,9 +268,6 @@
               <div class="home-project-actions mt-auto">
                 <a href="{{ route('project.details', $project->slug) }}" class="home-text-link">
                   View Project <span aria-hidden="true">&rarr;</span>
-                </a>
-                <a href="tel:+918446915896" class="home-call-link">
-                  <i class="fa-solid fa-phone"></i> Call Now
                 </a>
               </div>
             </div>
