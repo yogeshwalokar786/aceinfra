@@ -321,9 +321,9 @@ button {
 ===================================================== */
 .hero-section {
   position: relative;
-  min-height: 102vh;
+  min-height: 86vh;
   display: flex;
-  padding: 132px 0 116px;
+  padding: 116px 0 100px;
   background: var(--c-dark);
   overflow: hidden;
   z-index: 1;
@@ -465,14 +465,14 @@ button {
 
 @media (max-width: 767px) {
   .hero-section {
-    min-height: 92vh;
-    padding: 110px 0 96px;
+    min-height: 82vh;
+    padding: 102px 0 88px;
   }
   .hero-wave {
     height: 76px;
   }
   .hero-container {
-    min-height: calc(92vh - 206px);
+    min-height: calc(82vh - 190px);
     align-items: flex-start;
     text-align: left;
   }
