@@ -391,10 +391,11 @@ button {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(24, 25, 28, 0.72) 0%,
-    rgba(24, 25, 28, 0.28) 50%,
-    rgba(24, 25, 28, 0.72) 100%
+    rgba(10, 42, 28, 0.78) 0%,
+    rgba(14, 58, 38, 0.56) 50%,
+    rgba(9, 34, 22, 0.85) 100%
   );
+  backdrop-filter: blur(0.5px);
   z-index: -1;
 }
 
