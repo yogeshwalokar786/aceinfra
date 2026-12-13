@@ -106,8 +106,8 @@
   <!-- 3. Download App Section (Dark) -->
   <section class="sec-pad app-download-sec is-dark" id="app-download">
     <div class="container">
-      <div class="row align-items-center gy-5">
-        <div class="col-lg-6">
+      <div class="row align-items-end gy-4">
+        <div class="col-lg-6 app-copy-col">
           <div class="eyebrow">Mobile App · Launching Soon</div>
           <h2 class="sec-title">All-in-one app for <span>construction &amp; materials</span></h2>
           <p class="app-dark-copy">Once your plot is registered, build effortlessly. Our upcoming mobile app delivers verified building materials, trusted civil contractors, and transparent cost tracking right to your site.</p>
@@ -126,7 +126,7 @@
 
         <div class="col-lg-6">
           <div class="app-hand-wrap">
-            <img src="{{ asset('assets/img/app-hand-mockup.webp') }}" alt="Ace Infra Construction and Material Mobile App" width="670" height="1024" loading="lazy" decoding="async" />
+            <img src="{{ asset('assets/img/app-hand-mockup.webp') }}" alt="Ace Infra Construction and Material Mobile App" width="460" height="703" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>

@@ -3955,6 +3955,11 @@ button {
 .app-download-sec.is-dark {
   background: #18191c;
   color: #ffffff;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.app-copy-col {
+  padding-bottom: 84px;
 }
 .app-download-sec.is-dark .eyebrow {
   color: #c9a227;
@@ -3973,6 +3978,7 @@ button {
   display: flex;
   justify-content: center;
   align-items: flex-end;
+  margin-bottom: 0;
 }
 .app-hand-wrap img {
   width: 340px;
@@ -3980,6 +3986,11 @@ button {
   height: auto;
   display: block;
   filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.55));
+}
+@media (max-width: 991px) {
+  .app-copy-col {
+    padding-bottom: 16px;
+  }
 }
 
 .app-store-row {
