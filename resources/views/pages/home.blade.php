@@ -110,7 +110,7 @@
         <div class="col-lg-6">
           <div class="about-media-grid">
             <div class="about-media-minimal">
-              <img id="aboutMainImg" src="{{ asset('assets/img/feature-plot.webp') }}" alt="Ace Infra landscaped residential layout" width="800" height="533" loading="lazy" decoding="async" />
+              <img id="aboutMainImg" src="{{ asset('assets/img/hero-poster.webp') }}" alt="Sanctioned plotted land layout with demarcated markings and paved roads" width="800" height="450" loading="lazy" decoding="async" />
             </div>
             <div class="about-zoning-tile">
               <img src="{{ asset('assets/img/amrutsiddhi-zoning-map.webp') }}" alt="Wakeshwar NH 7 and ODR 163 Corridor Zoning Map" width="472" height="1024" loading="lazy" decoding="async" />
