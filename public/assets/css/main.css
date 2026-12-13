@@ -3231,18 +3231,75 @@ button {
 }
 
 .map-frame-wrap {
+  position: relative;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--c-border);
   box-shadow: 0 12px 30px rgba(24, 25, 28, 0.06);
-  height: 420px;
+  height: 440px;
   background: var(--c-white);
 }
 
-#aceOfficeMap {
+#aceOfficeMap,
+.contact-leaflet-map {
   width: 100%;
   height: 100%;
   z-index: 1;
+}
+
+.map-floating-card {
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+  z-index: 400;
+  max-width: 310px;
+  background: rgba(24, 25, 28, 0.94);
+  backdrop-filter: blur(10px);
+  color: var(--c-white);
+  border: 1px solid rgba(212, 168, 67, 0.4);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 16px 36px rgba(17, 18, 21, 0.35);
+}
+
+.map-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--c-gold);
+  margin-bottom: 6px;
+}
+
+.map-floating-card h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--c-white);
+  margin-bottom: 4px;
+}
+
+.map-floating-card p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.74);
+  margin-bottom: 10px;
+}
+
+.map-dir-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-gold);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-dir-link:hover {
+  color: var(--c-white);
 }
 
 .ace-map-pin {
@@ -3358,7 +3415,10 @@ button {
 }
 
 .contact-quick-card {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
   background: var(--c-white);
   border: 1px solid var(--c-border);
   border-radius: 12px;
@@ -3374,28 +3434,118 @@ button {
 }
 
 .cq-icon {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
   background: var(--c-dark);
   color: var(--c-gold);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
-  margin-bottom: 12px;
+  font-size: 17px;
+  flex-shrink: 0;
 }
 
-.contact-quick-card strong {
+.cq-label {
   display: block;
-  font-family: var(--ff-heading);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--c-ink);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-muted);
   margin-bottom: 2px;
 }
 
-.contact-quick-card span:not(.cq-icon) {
+.cq-val,
+.contact-quick-card strong {
+  display: block;
+  font-family: var(--ff-heading);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--c-ink);
+  word-break: break-word;
+}
+
+.contact-direct-panel {
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: 14px;
+  padding: 34px;
+  box-shadow: 0 10px 28px rgba(24, 25, 28, 0.04);
+}
+
+.direct-channel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.direct-channel-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  background: var(--c-surface);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.direct-channel-item:hover {
+  border-color: rgba(212, 168, 67, 0.55);
+  transform: translateY(-2px);
+}
+
+.dc-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: var(--c-dark);
+  color: var(--c-gold);
+  font-family: var(--ff-heading);
   font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dc-body {
+  flex: 1;
+}
+
+.dc-body h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--c-ink);
+  margin-bottom: 3px;
+}
+
+.dc-body p {
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--c-muted);
+  margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+  .contact-direct-panel {
+    padding: 24px 20px;
+  }
+  .direct-channel-item {
+    flex-wrap: wrap;
+  }
+  .map-frame-wrap {
+    height: auto;
+  }
+  .contact-leaflet-map {
+    height: 320px;
+  }
+  .map-floating-card {
+    position: static;
+    max-width: 100%;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
 }
