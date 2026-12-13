@@ -211,28 +211,7 @@
     </div>
   </section>
 
-  <!-- 5. Buying Process -->
-  <section class="sec-pad process-clean" id="process">
-    <div class="container">
-      <div class="row align-items-end mb-5">
-        <div class="col-lg-6">
-          <div class="eyebrow">How We Work</div>
-          <h2 class="sec-title mb-lg-0">A transparent path from <span>site visit to registration</span></h2>
-        </div>
-        <div class="col-lg-5 offset-lg-1">
-          <p class="mb-0">Zero hidden charges. Our in-house legal and advisory desk guides every step through sub-registrar execution.</p>
-        </div>
-      </div>
-      <div class="row gy-4">
-        <div class="col-lg-3 col-md-6"><div class="step-card"><span class="step-idx">01</span><h3>Guided Site Visit</h3><p>Tour the layout in person, inspect road widths, parks, and surrounding growth corridors.</p></div></div>
-        <div class="col-lg-3 col-md-6"><div class="step-card"><span class="step-idx">02</span><h3>Plot Selection</h3><p>Pick your preferred dimension, Vaastu facing, or corner plot and lock pricing.</p></div></div>
-        <div class="col-lg-3 col-md-6"><div class="step-card"><span class="step-idx">03</span><h3>Legal &amp; Bank Check</h3><p>Review our 30-year legal dossier and avail fast-track loans from leading banks.</p></div></div>
-        <div class="col-lg-3 col-md-6"><div class="step-card"><span class="step-idx">04</span><h3>Deed &amp; Handover</h3><p>Seamless registration, title transfer, and physical demarcation of your plot.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Featured Plotted Layouts -->
+  <!-- 5. Featured Plotted Layouts (Dark) -->
   <section class="sec-pad layouts-clean" id="layouts">
     <div class="container">
       <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-5">
@@ -277,7 +256,60 @@
     </div>
   </section>
 
-  <!-- 7. Testimonials & Bank Approvals (From MySQL) -->
+  <!-- 6. Buying Process (White) -->
+  <section class="sec-pad process-clean" id="process">
+    <div class="container">
+      <div class="row align-items-end mb-5">
+        <div class="col-lg-6">
+          <div class="eyebrow">How We Work</div>
+          <h2 class="sec-title mb-lg-0">A transparent path from <span>site visit to registration</span></h2>
+        </div>
+        <div class="col-lg-5 offset-lg-1">
+          <p class="mb-0">Zero hidden charges. Our in-house legal and advisory desk guides every step through sub-registrar execution.</p>
+        </div>
+      </div>
+      <div class="row gy-4">
+        <div class="col-lg-3 col-md-6"><div class="step-card"><span class="step-idx">01</span><h3>Guided Site Visit</h3><p>Tour the layout in person, inspect road widths, parks, and surrounding growth corridors.</p></div></div>
+        <div class="col-lg-3 col-md-6"><div class="step-card"><span class="step-idx">02</span><h3>Plot Selection</h3><p>Pick your preferred dimension, Vaastu facing, or corner plot and lock pricing.</p></div></div>
+        <div class="col-lg-3 col-md-6"><div class="step-card"><span class="step-idx">03</span><h3>Legal &amp; Bank Check</h3><p>Review our 30-year legal dossier and avail fast-track loans from leading banks.</p></div></div>
+        <div class="col-lg-3 col-md-6"><div class="step-card"><span class="step-idx">04</span><h3>Deed &amp; Handover</h3><p>Seamless registration, title transfer, and physical demarcation of your plot.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Director's Desk Section (Dark) -->
+  <section class="sec-pad director-section" id="director">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-5">
+          <div class="director-card">
+            <div class="director-photo">
+              <img src="{{ asset('assets/img/director-placeholder.svg') }}" alt="Director Portrait Placeholder" loading="lazy" decoding="async" />
+            </div>
+            <div class="director-badge">
+              <span>Managing Director</span>
+              <strong>Mr. Mahesh Balpande</strong>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 offset-lg-1">
+          <div class="eyebrow">From The Director's Desk</div>
+          <h2 class="sec-title">Building land assets with <span>integrity &amp; clarity</span></h2>
+          <blockquote class="director-quote">
+            “At Ace Infra Private Limited, every plotted layout begins with one non-negotiable promise — 30-year vetted legal titles, infrastructure completed before handover, and growth corridors built for generational value.”
+          </blockquote>
+          <p class="director-note">Our engineering and legal teams personally audit every parcel before launch so families and investors can register with complete confidence.</p>
+          <div class="director-highlights">
+            <div class="dh-item"><strong>18+ Years</strong><span>Land &amp; Infra Leadership</span></div>
+            <div class="dh-item"><strong>24+ Layouts</strong><span>Zero-Dispute Handover</span></div>
+            <div class="dh-item"><strong>650+ Acres</strong><span>Master-Planned</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Testimonials & Bank Approvals (White) -->
   <section class="sec-pad">
     <div class="container">
       <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-5">
@@ -331,38 +363,6 @@
         <span class="approval-chip">HDFC Bank</span>
         <span class="approval-chip">ICICI Bank</span>
         <span class="approval-chip">Axis Bank</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. Director's Desk Section -->
-  <section class="sec-pad director-section" id="director">
-    <div class="container">
-      <div class="row align-items-center gy-5">
-        <div class="col-lg-5">
-          <div class="director-card">
-            <div class="director-photo">
-              <img src="{{ asset('assets/img/director-placeholder.svg') }}" alt="Director Portrait Placeholder" loading="lazy" decoding="async" />
-            </div>
-            <div class="director-badge">
-              <span>Managing Director</span>
-              <strong>Mr. Mahesh Balpande</strong>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-6 offset-lg-1">
-          <div class="eyebrow">From The Director's Desk</div>
-          <h2 class="sec-title">Building land assets with <span>integrity &amp; clarity</span></h2>
-          <blockquote class="director-quote">
-            “At Ace Infra Private Limited, every plotted layout begins with one non-negotiable promise — 30-year vetted legal titles, infrastructure completed before handover, and growth corridors built for generational value.”
-          </blockquote>
-          <p class="director-note">Our engineering and legal teams personally audit every parcel before launch so families and investors can register with complete confidence.</p>
-          <div class="director-highlights">
-            <div class="dh-item"><strong>18+ Years</strong><span>Land &amp; Infra Leadership</span></div>
-            <div class="dh-item"><strong>24+ Layouts</strong><span>Zero-Dispute Handover</span></div>
-            <div class="dh-item"><strong>650+ Acres</strong><span>Master-Planned</span></div>
-          </div>
-        </div>
       </div>
     </div>
   </section>

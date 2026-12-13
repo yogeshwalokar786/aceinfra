@@ -1134,8 +1134,7 @@ button {
    6. Process Timeline (Architectural Step Cards)
 ===================================================== */
 .process-clean {
-  background-color: var(--c-surface);
-  border-bottom: 1px solid var(--c-border);
+  background-color: var(--c-bg);
 }
 
 .step-card {
