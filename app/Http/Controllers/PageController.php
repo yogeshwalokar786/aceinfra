@@ -149,6 +149,22 @@ class PageController extends Controller
                 'overview' => 'Positioned at the Samruddhi Expressway Junction growth node, Ace Horizon Estates brings 35 acres of master-planned corner and park-facing plots engineered for strong capital appreciation.',
                 'sort_order' => 5,
             ],
+            [
+                'id' => 6,
+                'slug' => 'royal-orchards',
+                'name' => 'Ace Royal Orchards',
+                'category' => 'ongoing',
+                'status' => 'Ongoing Phase I',
+                'location' => 'Outer Ring Road, Hingna · Nagpur',
+                'price' => '₹3,699 / sq.ft',
+                'acres' => '24 Acres · 280 Villa Plots',
+                'sizes' => '1,200 – 2,800 Sq.Ft',
+                'approval' => 'MahaRERA & NMRDA Sanctioned',
+                'rera' => 'P50500056190',
+                'image' => 'assets/img/hero-layout-2.jpg',
+                'overview' => 'Located along the Hingna Outer Ring Road corridor, Ace Royal Orchards blends tree-lined 40ft concrete avenues, underground utilities, and landscaped civic parks for serene residential living.',
+                'sort_order' => 6,
+            ],
         ])->mapInto(Fluent::class);
     }
 

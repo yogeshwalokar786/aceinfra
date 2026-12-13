@@ -256,15 +256,21 @@
               <span class="layout-badge">{{ $project->status }}</span>
             </a>
             <div class="home-project-body">
+              <div class="home-project-meta">
+                <span>{{ $project->location }}</span>
+                <span>&bull;</span>
+                <span>{{ $project->sizes }}</span>
+              </div>
               <h3 class="home-project-title">
                 <a href="{{ route('project.details', $project->slug) }}">{{ $project->name }}</a>
               </h3>
-              <div class="d-flex gap-2 flex-wrap mt-auto">
-                <a href="{{ route('project.details', $project->slug) }}" class="slick-btn gold flex-grow-1 justify-content-center">
-                  View Project <i class="fa-solid fa-arrow-right"></i>
+              <p class="home-project-desc">{{ \Illuminate\Support\Str::limit($project->overview, 118) }}</p>
+              <div class="home-project-actions mt-auto">
+                <a href="{{ route('project.details', $project->slug) }}" class="home-text-link">
+                  View Project <span aria-hidden="true">&rarr;</span>
                 </a>
-                <a href="tel:+918446915896" class="slick-btn white flex-grow-1 justify-content-center">
-                  Call Now <i class="fa-solid fa-phone"></i>
+                <a href="tel:+918446915896" class="home-call-link">
+                  <i class="fa-solid fa-phone"></i> Call Now
                 </a>
               </div>
             </div>
