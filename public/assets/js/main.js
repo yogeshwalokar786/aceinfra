@@ -403,4 +403,18 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+
+  // 14. Deferred Hero Video Load (keeps initial page weight under 1 MB)
+  const heroVideo = document.getElementById("heroBgVideo");
+  if (heroVideo) {
+    const startHeroVideo = () => {
+      const srcEl = heroVideo.querySelector("source[data-src]");
+      if (srcEl && !srcEl.getAttribute("src")) {
+        srcEl.setAttribute("src", srcEl.getAttribute("data-src"));
+        heroVideo.load();
+        heroVideo.play().catch(() => {});
+      }
+    };
+    window.addEventListener("load", () => setTimeout(startHeroVideo, 800), { once: true });
+  }
 });
