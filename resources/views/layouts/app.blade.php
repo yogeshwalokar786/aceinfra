@@ -86,15 +86,11 @@
       <li><a href="{{ route('contact') }}" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">05</span>Contact</span><i class="fa-solid fa-arrow-right"></i></a></li>
     </ul>
 
-    <div class="drawer-section-label mt-4">Active Layouts</div>
+    <div class="drawer-section-label mt-4">Flagship Layout</div>
     <div class="drawer-layouts-grid">
-      <a href="{{ route('project.details', 'amrutsiddhi') }}" class="drawer-layout-chip drawer-link">
+      <a href="{{ route('project.details', 'amrutsiddhi') }}" class="drawer-layout-chip drawer-link" style="grid-column: 1 / -1;">
         <strong>Amrutsiddhi</strong>
-        <span>47 Acres · 463 Plots</span>
-      </a>
-      <a href="{{ route('project.details', 'emerald-enclave') }}" class="drawer-layout-chip drawer-link">
-        <strong>Emerald Enclave</strong>
-        <span>Wardha Rd · ₹4,499/sq.ft</span>
+        <span>47 Acres · 463 Plots · Mouza Deoli (Nistane)</span>
       </a>
     </div>
 
@@ -149,10 +145,10 @@
         <div class="col-6 col-lg-3 col-md-6">
           <h3 class="footer-col-title">Developments</h3>
           <ul class="footer-links">
-            <li><a href="{{ route('project.details', 'amrutsiddhi') }}">Amrutsiddhi</a></li>
-            <li><a href="{{ route('project.details', 'emerald-enclave') }}">Emerald Enclave</a></li>
-            <li><a href="{{ route('project.details', 'meridian-greens') }}">Meridian Greens</a></li>
-            <li><a href="{{ route('project.details', 'crest-boulevard') }}">Crest Boulevard</a></li>
+            <li><a href="{{ route('project.details', 'amrutsiddhi') }}">Amrutsiddhi Township</a></li>
+            <li><a href="{{ route('projects') }}">All Projects</a></li>
+            <li><a href="{{ route('home') }}#specs">Infrastructure Standards</a></li>
+            <li><a href="{{ route('home') }}#director">Director's Desk</a></li>
           </ul>
         </div>
 

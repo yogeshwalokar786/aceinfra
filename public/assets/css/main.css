@@ -3622,3 +3622,216 @@ button {
     border-bottom: 0;
   }
 }
+
+/* ==========================================================================
+   AMRUTSIDDHI SINGLE-PROJECT FLAGSHIP SHOWCASE (HOME)
+   ========================================================================== */
+.amrutsiddhi-brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #202227;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+}
+.amrutsiddhi-brand-chip img {
+  width: 68px;
+  height: 40px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 3px 6px;
+}
+.amrutsiddhi-brand-chip strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+.amrutsiddhi-brand-chip span {
+  display: block;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.amrut-media-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+}
+.amrut-main-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #202227;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.amrut-main-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease;
+}
+.amrut-main-photo:hover img {
+  transform: scale(1.03);
+}
+
+.amrut-gallery-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.amrut-thumb-tile {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #202227;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.amrut-thumb-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.amrut-thumb-tile span {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(17, 18, 21, 0.85);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  backdrop-filter: blur(6px);
+}
+
+.amrut-zoning-card {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 16px;
+  padding: 16px;
+  background: #202227;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  align-items: center;
+}
+.amrut-zoning-media {
+  width: 120px;
+  height: 168px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #111215;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+}
+.amrut-zoning-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.amrut-map-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #c9a227;
+  margin-bottom: 6px;
+}
+.amrut-zoning-info h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+.amrut-zoning-info p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0;
+}
+
+.amrut-dossier-card {
+  padding: 22px;
+  background: #202227;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+}
+.amrut-inline-logo {
+  width: 64px;
+  height: 38px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 3px 6px;
+  flex-shrink: 0;
+}
+.amrut-card-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+}
+.amrut-card-loc {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.65);
+}
+.amrut-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.amrut-specs-grid div {
+  background: #18191c;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.amrut-specs-grid span {
+  display: block;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 2px;
+}
+.amrut-specs-grid strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+@media (max-width: 767px) {
+  .amrut-gallery-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+  .amrut-gallery-strip .amrut-thumb-tile:last-child {
+    grid-column: span 2;
+    aspect-ratio: 21 / 9;
+  }
+  .amrut-zoning-card {
+    grid-template-columns: 1fr;
+  }
+  .amrut-zoning-media {
+    width: 100%;
+    height: 220px;
+  }
+  .amrut-specs-grid {
+    grid-template-columns: 1fr;
+  }
+}

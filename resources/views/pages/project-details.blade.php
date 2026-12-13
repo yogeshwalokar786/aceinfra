@@ -12,7 +12,7 @@
       <div class="d-flex align-items-end justify-content-between flex-wrap gap-4">
         <div class="d-flex align-items-center gap-3 flex-wrap">
           @if ($project->slug === 'amrutsiddhi')
-            <img src="{{ asset('assets/img/amrutsiddhi-logo.png') }}" alt="Amrutsiddhi Logo" style="width: 84px; height: 84px; object-fit: contain; border-radius: 50%; background: #fff; padding: 3px; border: 2px solid rgba(201, 162, 39,0.6);" />
+            <img src="{{ asset('assets/img/amrutsiddhi-logo.webp') }}" alt="Amrutsiddhi Logo" width="84" height="49" style="width: 84px; height: 84px; object-fit: contain; border-radius: 50%; background: #fff; padding: 4px; border: 2px solid rgba(201, 162, 39,0.6);" />
           @endif
           <div>
             <span class="pd-status-pill mb-3" id="pdStatus">{{ $project->status }}</span>
@@ -35,13 +35,14 @@
         <!-- Left Content -->
         <div class="col-lg-8">
           <div class="pd-gallery-main">
-            <img id="pdMainImg" src="{{ asset($project->image) }}" alt="{{ $project->name }}" />
+            <img id="pdMainImg" src="{{ asset(str_replace('.jpg', '.webp', $project->image)) }}" alt="{{ $project->name }}" width="854" height="480" />
           </div>
 
           <div class="pd-thumbs" id="pdThumbs">
-            <button type="button" class="pd-thumb active" data-img="{{ asset($project->image) }}"><img src="{{ asset($project->image) }}" alt="{{ $project->name }} view" /></button>
-            <button type="button" class="pd-thumb" data-img="{{ asset('assets/img/hero-layout-2.jpg') }}"><img src="{{ asset('assets/img/hero-layout-2.jpg') }}" alt="Entrance gate" /></button>
-            <button type="button" class="pd-thumb" data-img="{{ asset('assets/img/feature-plot.jpg') }}"><img src="{{ asset('assets/img/feature-plot.jpg') }}" alt="Plot infrastructure" /></button>
+            <button type="button" class="pd-thumb active" data-img="{{ asset('assets/img/hero-layout-1.webp') }}"><img src="{{ asset('assets/img/hero-layout-1.webp') }}" alt="{{ $project->name }} view" /></button>
+            <button type="button" class="pd-thumb" data-img="{{ asset('assets/img/hero-layout-2.webp') }}"><img src="{{ asset('assets/img/hero-layout-2.webp') }}" alt="Aerial layout view" /></button>
+            <button type="button" class="pd-thumb" data-img="{{ asset('assets/img/feature-plot.webp') }}"><img src="{{ asset('assets/img/feature-plot.webp') }}" alt="Plot infrastructure" /></button>
+            <button type="button" class="pd-thumb" data-img="{{ asset('assets/img/amrutsiddhi-zoning-map.webp') }}"><img src="{{ asset('assets/img/amrutsiddhi-zoning-map.webp') }}" alt="Wakeshwar zoning map" /></button>
           </div>
 
           <div class="mt-5">
