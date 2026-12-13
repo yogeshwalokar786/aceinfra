@@ -3721,7 +3721,8 @@ button {
   pointer-events: none;
 }
 .site-loader-logo {
-  width: 200px;
+  width: 260px;
+  max-width: 75vw;
   height: auto;
   object-fit: contain;
   animation: siteLoaderZoomIn 1.1s ease-in-out forwards;

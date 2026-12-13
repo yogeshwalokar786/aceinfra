@@ -28,7 +28,7 @@
 
   <!-- Site Preloader -->
   <div id="pageLoader" class="site-loader" aria-hidden="true">
-    <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra" class="site-loader-logo" width="200" height="67" />
+    <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra" class="site-loader-logo" width="260" height="87" />
   </div>
   <script>
     (function(){
