@@ -99,7 +99,7 @@
   <!-- Lightbox Modal -->
   <div class="modal fade" id="mediaLightboxModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content" style="background: #0b111e; color: #fff; border: 1px solid rgba(212,168,67,0.3); border-radius: 6px; overflow: hidden;">
+      <div class="modal-content" style="background: #18191c; color: #fff; border: 1px solid rgba(212,168,67,0.3); border-radius: 6px; overflow: hidden;">
         <div class="modal-header border-bottom" style="border-color: rgba(255,255,255,0.12) !important;">
           <div>
             <span class="press-pub d-block mb-1" id="lightboxMeta">Publication</span>
@@ -107,7 +107,7 @@
           </div>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body p-3 text-center" style="background: #05080f;">
+        <div class="modal-body p-3 text-center" style="background: #0d0e10;">
           <img id="lightboxImg" src="" alt="Newspaper Cutout" class="img-fluid rounded" style="max-height: 72vh;" />
         </div>
       </div>

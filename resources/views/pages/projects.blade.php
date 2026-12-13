@@ -38,7 +38,7 @@
                   <div><span>RERA ID</span><strong>{{ $project->rera }}</strong></div>
                 </div>
                 <div class="d-flex justify-content-between align-items-center mt-auto">
-                  <a href="tel:+918446915896" class="slick-btn gold">Book Site Visit <i class="fa-solid fa-arrow-right"></i></a>
+                  <a href="{{ route('contact') }}" class="slick-btn gold">Book Site Visit <i class="fa-solid fa-arrow-right"></i></a>
                   <a href="{{ route('project.details', $project->slug) }}" class="slick-btn">View Details</a>
                 </div>
               </div>

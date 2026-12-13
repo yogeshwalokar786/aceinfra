@@ -103,7 +103,7 @@
           <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-building-columns"></i></span><span class="cap-num">04</span></div>
           <h3>Plot Advisory</h3>
           <p>Dedicated advisors helping families and investors select high-yield corner and park-facing plots.</p>
-          <div class="cap-footer"><span>Guided Site Selection</span><a href="tel:+918446915896" aria-label="Book Plot Advisory"><i class="fa-solid fa-arrow-right"></i></a></div>
+          <div class="cap-footer"><span>Guided Site Selection</span><a href="{{ route('contact') }}" aria-label="Book Plot Advisory"><i class="fa-solid fa-arrow-right"></i></a></div>
         </div>
       </div>
     </div>
@@ -148,7 +148,7 @@
             </div>
           </div>
           <div class="d-flex flex-wrap gap-3 mt-4">
-            <a href="tel:+918446915896" class="slick-btn gold">Request Master Plan <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="{{ route('contact') }}" class="slick-btn gold">Request Master Plan <i class="fa-solid fa-arrow-right"></i></a>
             <a href="{{ route('projects') }}" class="slick-btn white">View Active Layouts</a>
           </div>
         </div>
@@ -371,13 +371,13 @@
   <section class="walkthrough-banner" id="media">
     <div class="bg-img" style="background-image: url('{{ asset('assets/img/hero-layout-2.jpg') }}');"></div>
     <div class="container">
-      <a href="#media" class="walkthrough-play" aria-label="View Media & Walkthroughs">
+      <a href="{{ route('media') }}" class="walkthrough-play" aria-label="View Media & Walkthroughs">
         <i class="fa-solid fa-play"></i>
       </a>
       <div class="eyebrow" style="color: rgba(255,255,255,0.75);">On-Site &amp; Virtual Tour</div>
       <h2>Walk through your future plot today</h2>
       <p>Schedule a guided site visit or live drone walkthrough with our property advisors to inspect available corner and park-facing plots.</p>
-      <a href="tel:+918446915896" class="slick-btn white">Schedule Site Visit <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="{{ route('contact') }}" class="slick-btn white">Schedule Site Visit <i class="fa-solid fa-arrow-right"></i></a>
     </div>
   </section>
 
