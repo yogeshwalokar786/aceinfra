@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Media & Press Clippings — Ace Infra Private Limited')
+@section('title', 'Media & Press Clippings â€” Ace Infra Private Limited')
 
 @section('content')
   <!-- Page Hero -->
@@ -99,7 +99,7 @@
   <!-- Lightbox Modal -->
   <div class="modal fade" id="mediaLightboxModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content" style="background: #18191c; color: #fff; border: 1px solid rgba(212,168,67,0.3); border-radius: 6px; overflow: hidden;">
+      <div class="modal-content" style="background: #18191c; color: #fff; border: 1px solid rgba(201, 162, 39,0.3); border-radius: 6px; overflow: hidden;">
         <div class="modal-header border-bottom" style="border-color: rgba(255,255,255,0.12) !important;">
           <div>
             <span class="press-pub d-block mb-1" id="lightboxMeta">Publication</span>

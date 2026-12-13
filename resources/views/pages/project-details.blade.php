@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $project->name . ' — Ace Infra Private Limited')
+@section('title', $project->name . ' â€” Ace Infra Private Limited')
 
 @section('content')
   <!-- Project Single Hero -->
@@ -12,7 +12,7 @@
       <div class="d-flex align-items-end justify-content-between flex-wrap gap-4">
         <div class="d-flex align-items-center gap-3 flex-wrap">
           @if ($project->slug === 'amrutsiddhi')
-            <img src="{{ asset('assets/img/amrutsiddhi-logo.png') }}" alt="Amrutsiddhi Logo" style="width: 84px; height: 84px; object-fit: contain; border-radius: 50%; background: #fff; padding: 3px; border: 2px solid rgba(212,168,67,0.6);" />
+            <img src="{{ asset('assets/img/amrutsiddhi-logo.png') }}" alt="Amrutsiddhi Logo" style="width: 84px; height: 84px; object-fit: contain; border-radius: 50%; background: #fff; padding: 3px; border: 2px solid rgba(201, 162, 39,0.6);" />
           @endif
           <div>
             <span class="pd-status-pill mb-3" id="pdStatus">{{ $project->status }}</span>
@@ -98,7 +98,7 @@
             <h3 class="fs-4 mb-3">Ready-to-Build Infrastructure</h3>
             @if ($project->slug === 'amrutsiddhi')
               <div class="row g-3">
-                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-expand"></i> Covering 47 Acres · 463 Premium Plots</div></div>
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-expand"></i> Covering 47 Acres Â· 463 Premium Plots</div></div>
                 <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-road"></i> 12.00 M &amp; 15.00 M Well Laid Tar Roads</div></div>
                 <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-droplet"></i> Electricity &amp; Common Water Well Supply</div></div>
                 <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-tree"></i> Landscaped, Well-Fenced &amp; 20% Open Space</div></div>
@@ -123,10 +123,10 @@
               <div class="eyebrow">Growth Corridor</div>
               <h3 class="fs-4 mb-3">Key Industrial &amp; Infrastructure Drivers</h3>
               <div class="row g-3">
-                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-city"></i> New Nagpur IBFC (1,710 Acres · ₹6,500 Cr NMRDA)</div></div>
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-city"></i> New Nagpur IBFC (1,710 Acres Â· â‚¹6,500 Cr NMRDA)</div></div>
                 <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-industry"></i> Butibori MIDC-II (3,846 Acres Automobile Zone)</div></div>
-                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-battery-full"></i> Vardhaan Lithium (₹42,535 Cr Refinery &amp; Battery)</div></div>
-                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-solar-panel"></i> Avaada (₹13,650 Cr), Jupiter (₹10,900 Cr) &amp; JSW Solar</div></div>
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-battery-full"></i> Vardhaan Lithium (â‚¹42,535 Cr Refinery &amp; Battery)</div></div>
+                <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-solar-panel"></i> Avaada (â‚¹13,650 Cr), Jupiter (â‚¹10,900 Cr) &amp; JSW Solar</div></div>
                 <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-train-subway"></i> Proposed Nagpur Metro Extension to Butibori</div></div>
                 <div class="col-md-6"><div class="pd-spec-chip"><i class="fa-solid fa-road"></i> Golden Arch Highway (New 3rd Ring Road)</div></div>
               </div>

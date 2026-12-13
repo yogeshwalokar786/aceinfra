@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Ace Infra Private Limited — Plotted Layouts & Land Development')
+@section('title', 'Ace Infra Private Limited â€” Plotted Layouts & Land Development')
 
 @push('styles')
   <link rel="preload" as="image" href="{{ asset('assets/img/hero-poster.jpg') }}" fetchpriority="high" />
@@ -55,14 +55,14 @@
 
     <div class="hero-wave" aria-hidden="true">
       <svg class="wave-layer wave-back" viewBox="0 0 2880 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0,65 C360,15 360,115 720,65 C1080,15 1080,115 1440,65 C1800,15 1800,115 2160,65 C2520,15 2520,115 2880,65 L2880,140 L0,140 Z" fill="rgba(212, 168, 67, 0.30)" />
+        <path d="M0,65 C360,15 360,115 720,65 C1080,15 1080,115 1440,65 C1800,15 1800,115 2160,65 C2520,15 2520,115 2880,65 L2880,140 L0,140 Z" fill="rgba(201, 162, 39, 0.30)" />
       </svg>
       <svg class="wave-layer wave-mid" viewBox="0 0 2880 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M0,75 C360,125 360,25 720,75 C1080,125 1080,25 1440,75 C1800,125 1800,25 2160,75 C2520,125 2520,25 2880,75 L2880,140 L0,140 Z" fill="rgba(255, 255, 255, 0.48)" />
       </svg>
       <svg class="wave-layer wave-front" viewBox="0 0 2880 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M0,85 C360,40 360,130 720,85 C1080,40 1080,130 1440,85 C1800,40 1800,130 2160,85 C2520,40 2520,130 2880,85 L2880,140 L0,140 Z" fill="#ffffff" />
-        <path d="M0,85 C360,40 360,130 720,85 C1080,40 1080,130 1440,85 C1800,40 1800,130 2160,85 C2520,40 2520,130 2880,85" fill="none" stroke="rgba(212, 168, 67, 0.72)" stroke-width="2" />
+        <path d="M0,85 C360,40 360,130 720,85 C1080,40 1080,130 1440,85 C1800,40 1800,130 2160,85 C2520,40 2520,130 2880,85" fill="none" stroke="rgba(201, 162, 39, 0.72)" stroke-width="2" />
       </svg>
     </div>
   </section>
@@ -296,7 +296,7 @@
           <div class="eyebrow">From The Director's Desk</div>
           <h2 class="sec-title">Building land assets with <span>integrity &amp; clarity</span></h2>
           <blockquote class="director-quote">
-            “At Ace Infra Private Limited, every plotted layout begins with one non-negotiable promise — 30-year vetted legal titles, infrastructure completed before handover, and growth corridors built for generational value.”
+            â€œAt Ace Infra Private Limited, every plotted layout begins with one non-negotiable promise â€” 30-year vetted legal titles, infrastructure completed before handover, and growth corridors built for generational value.â€
           </blockquote>
           <p class="director-note">Our engineering and legal teams personally audit every parcel before launch so families and investors can register with complete confidence.</p>
           <div class="director-highlights">
