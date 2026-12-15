@@ -321,9 +321,9 @@ button {
 ===================================================== */
 .hero-section {
   position: relative;
-  min-height: 86vh;
+  min-height: 100vh;
   display: flex;
-  padding: 116px 0 100px;
+  padding: 132px 0 116px;
   background: var(--c-dark);
   overflow: hidden;
   z-index: 1;
@@ -369,9 +369,9 @@ button {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(24, 25, 28, 0.28) 0%,
-    rgba(24, 25, 28, 0) 22%,
-    rgba(24, 25, 28, 0.05) 100%
+    rgba(24, 25, 28, 0.72) 0%,
+    rgba(24, 25, 28, 0.28) 50%,
+    rgba(24, 25, 28, 0.72) 100%
   );
   z-index: -1;
 }
@@ -465,14 +465,14 @@ button {
 
 @media (max-width: 767px) {
   .hero-section {
-    min-height: 82vh;
-    padding: 102px 0 88px;
+    min-height: 92vh;
+    padding: 110px 0 96px;
   }
   .hero-wave {
     height: 76px;
   }
   .hero-container {
-    min-height: calc(82vh - 190px);
+    min-height: calc(92vh - 206px);
     align-items: flex-start;
     text-align: left;
   }
