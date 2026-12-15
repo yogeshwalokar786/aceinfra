@@ -252,4 +252,28 @@ INSERT INTO `faqs` (`id`, `question`, `answer`, `sort_order`, `created_at`, `upd
 (5, 'How do I schedule a guided site visit?', 'Call our advisory desk at +91 84469 15896 or message us on WhatsApp. Complimentary site tours are available Monday through Sunday from 9:30 AM to 7:00 PM.', 5, NOW(), NOW())
 ON DUPLICATE KEY UPDATE `answer` = VALUES(`answer`), `sort_order` = VALUES(`sort_order`), `updated_at` = NOW();
 
+-- --------------------------------------------------------
+-- Admin Table & Default Super Admin Account
+-- --------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS `admins` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `role` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'super_admin',
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `remember_token` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `last_login_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `admins_email_unique` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Default login: aceeinfrapvtltd@gmail.com / Admin@123 (change after first login)
+INSERT INTO `admins` (`id`, `name`, `email`, `password`, `role`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, 'Ace Infra Admin', 'aceeinfrapvtltd@gmail.com', '$2y$10$nzGTvmd2EFshA/YptTepP.f8czYuGsszfVErpQwpYLsxicr3/COzm', 'super_admin', 1, NOW(), NOW())
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`), `password` = VALUES(`password`), `role` = VALUES(`role`), `is_active` = VALUES(`is_active`), `updated_at` = NOW();
+
 SET FOREIGN_KEY_CHECKS = 1;
