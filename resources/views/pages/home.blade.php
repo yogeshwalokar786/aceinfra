@@ -19,7 +19,7 @@
       preload="metadata"
       poster="{{ asset('assets/img/hero-poster.webp') }}"
     >
-      <source src="{{ asset('assets/video/new-video.mp4') }}" type="video/mp4" />
+      <source src="{{ asset('assets/video/amrutsiddhi-v1.mp4') }}" type="video/mp4" />
     </video>
 
     <div class="container hero-container">
