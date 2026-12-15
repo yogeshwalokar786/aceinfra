@@ -22,6 +22,31 @@
       <source src="{{ asset('assets/video/amrutsiddhi-hero.mp4') }}" type="video/mp4" />
     </video>
 
+    <div class="container hero-container">
+      <div class="hero-top">
+        <div class="eyebrow">Residential Land Developer · Nagpur</div>
+        <h1 class="hero-title">Sanctioned Residential <br> <span>Plotted Layouts</span></h1>
+        <p class="hero-sub">NMRDA &amp; Town Planning sanctioned residential plots in Nagpur with clear 7/12 titles, ready paved roads, boundary demarcation, and bank loan approvals.</p>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="hero-cta-row">
+          <a href="{{ route('projects') }}" class="slick-btn gold">
+            Explore Layouts <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="{{ route('about') }}" class="slick-btn white">
+            18+ Years of Legacy
+          </a>
+        </div>
+
+        <div class="hero-meta-strip">
+          <div><strong>24+</strong><span>Delivered Layouts</span></div>
+          <div><strong>650+</strong><span>Acres Planned</span></div>
+          <div><strong>100%</strong><span>Clear Titles</span></div>
+        </div>
+      </div>
+    </div>
+
     <div class="hero-wave" aria-hidden="true">
       <svg class="wave-layer wave-back" viewBox="0 0 2880 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M0,65 C360,15 360,115 720,65 C1080,15 1080,115 1440,65 C1800,15 1800,115 2160,65 C2520,15 2520,115 2880,65 L2880,140 L0,140 Z" fill="rgba(201, 162, 39, 0.30)" />
