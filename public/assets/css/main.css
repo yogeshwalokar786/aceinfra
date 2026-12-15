@@ -369,9 +369,9 @@ button {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(24, 25, 28, 0.72) 0%,
-    rgba(24, 25, 28, 0.28) 50%,
-    rgba(24, 25, 28, 0.72) 100%
+    rgba(24, 25, 28, 0.28) 0%,
+    rgba(24, 25, 28, 0) 22%,
+    rgba(24, 25, 28, 0.05) 100%
   );
   z-index: -1;
 }
