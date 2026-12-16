@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 
 class AdminFileManagerController extends Controller
 {
-    private array $allowedFolders = ['assets/img', 'assets/img/press', 'assets/img/brands'];
+    private array $allowedFolders = ['assets/img', 'assets/img/press', 'assets/img/brands', 'assets/video', 'assets/docs'];
 
     public function index(Request $request)
     {
@@ -26,29 +26,39 @@ class AdminFileManagerController extends Controller
             return response()->json(['error' => 'Unauthorized'], 401);
         }
 
-        $baseDir = public_path('assets/img');
-        File::ensureDirectoryExists($baseDir);
-        File::ensureDirectoryExists(public_path('assets/img/press'));
+        $scanRoots = [
+            'img' => public_path('assets/img'),
+            'video' => public_path('assets/video'),
+            'docs' => public_path('assets/docs'),
+        ];
 
         $files = [];
-        $exts = ['jpg', 'jpeg', 'png', 'webp', 'svg', 'gif'];
+        $imageExts = ['jpg', 'jpeg', 'png', 'webp', 'svg', 'gif'];
+        $videoExts = ['mp4', 'webm', 'mov'];
+        $docExts = ['pdf', 'doc', 'docx'];
+        $allExts = array_merge($imageExts, $videoExts, $docExts);
 
-        foreach (File::allFiles($baseDir) as $file) {
-            $ext = strtolower($file->getExtension());
-            if (! in_array($ext, $exts, true)) {
-                continue;
+        foreach ($scanRoots as $group => $dir) {
+            File::ensureDirectoryExists($dir);
+            foreach (File::allFiles($dir) as $file) {
+                $ext = strtolower($file->getExtension());
+                if (! in_array($ext, $allExts, true)) {
+                    continue;
+                }
+                $rel = 'assets/' . $group . '/' . str_replace('\\', '/', $file->getRelativePathname());
+                $type = in_array($ext, $imageExts, true) ? 'image' : (in_array($ext, $videoExts, true) ? 'video' : 'doc');
+                $files[] = [
+                    'name' => $file->getFilename(),
+                    'path' => $rel,
+                    'url' => asset($rel) . '?t=' . $file->getMTime(),
+                    'folder' => dirname($rel),
+                    'ext' => $ext,
+                    'type' => $type,
+                    'croppable' => in_array($ext, ['jpg', 'jpeg', 'png', 'webp'], true),
+                    'size' => $this->formatBytes($file->getSize()),
+                    'mtime' => $file->getMTime(),
+                ];
             }
-            $rel = 'assets/img/' . str_replace('\\', '/', $file->getRelativePathname());
-            $folder = dirname($rel);
-            $files[] = [
-                'name' => $file->getFilename(),
-                'path' => $rel,
-                'url' => asset($rel) . '?t=' . $file->getMTime(),
-                'folder' => $folder,
-                'ext' => $ext,
-                'size' => $this->formatBytes($file->getSize()),
-                'mtime' => $file->getMTime(),
-            ];
         }
 
         usort($files, fn ($a, $b) => $b['mtime'] <=> $a['mtime']);
@@ -63,34 +73,70 @@ class AdminFileManagerController extends Controller
         }
 
         $request->validate([
-            'file' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,svg,gif', 'max:8192'],
+            'file' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,svg,gif,mp4,webm,mov,pdf,doc,docx', 'max:51200'],
             'folder' => ['nullable', 'string'],
             'filename' => ['nullable', 'string', 'max:120'],
         ]);
 
-        $folder = $request->input('folder', 'assets/img/press');
-        if (! in_array($folder, $this->allowedFolders, true)) {
+        $uploaded = $request->file('file');
+        $saved = $this->storeUploadedFile($uploaded, $request->input('folder'), $request->input('filename'));
+
+        return response()->json(array_merge(['success' => true], $saved));
+    }
+
+    public function uploadMultiple(Request $request)
+    {
+        if (! $request->session()->has('admin_id')) {
+            return response()->json(['error' => 'Unauthorized'], 401);
+        }
+
+        $request->validate([
+            'files' => ['required', 'array', 'min:1'],
+            'files.*' => ['file', 'mimes:jpg,jpeg,png,webp,svg,gif,mp4,webm,mov,pdf,doc,docx', 'max:51200'],
+            'folder' => ['nullable', 'string'],
+        ]);
+
+        $saved = [];
+        foreach ($request->file('files') as $file) {
+            $saved[] = $this->storeUploadedFile($file, $request->input('folder'));
+        }
+
+        return response()->json([
+            'success' => true,
+            'count' => count($saved),
+            'files' => $saved,
+        ]);
+    }
+
+    private function storeUploadedFile($uploaded, ?string $requestedFolder = null, ?string $customName = null): array
+    {
+        $ext = strtolower($uploaded->getClientOriginalExtension() ?: 'bin');
+
+        if ($requestedFolder && in_array($requestedFolder, $this->allowedFolders, true)) {
+            $folder = $requestedFolder;
+        } elseif (in_array($ext, ['mp4', 'webm', 'mov'], true)) {
+            $folder = 'assets/video';
+        } elseif (in_array($ext, ['pdf', 'doc', 'docx'], true)) {
+            $folder = 'assets/docs';
+        } else {
             $folder = 'assets/img/press';
         }
 
         $dir = public_path($folder);
         File::ensureDirectoryExists($dir);
 
-        $uploaded = $request->file('file');
-        $ext = strtolower($uploaded->getClientOriginalExtension() ?: 'webp');
-        $rawName = pathinfo($request->input('filename') ?: $uploaded->getClientOriginalName(), PATHINFO_FILENAME);
-        $safeBase = Str::slug($rawName) ?: 'image';
-        $finalName = $safeBase . '-' . time() . '.' . $ext;
+        $rawName = pathinfo($customName ?: $uploaded->getClientOriginalName(), PATHINFO_FILENAME);
+        $safeBase = Str::slug($rawName) ?: 'file';
+        $finalName = $safeBase . '-' . time() . '-' . Str::random(4) . '.' . $ext;
 
         $uploaded->move($dir, $finalName);
         $rel = $folder . '/' . $finalName;
 
-        return response()->json([
-            'success' => true,
+        return [
             'path' => $rel,
             'url' => asset($rel) . '?t=' . time(),
             'name' => $finalName,
-        ]);
+        ];
     }
 
     public function crop(Request $request)
@@ -100,7 +146,7 @@ class AdminFileManagerController extends Controller
         }
 
         $request->validate([
-            'file' => ['required', 'file', 'mimes:jpg,jpeg,png,webp', 'max:8192'],
+            'file' => ['required', 'file', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
             'path' => ['required', 'string'],
             'mode' => ['nullable', 'in:overwrite,copy'],
         ]);
@@ -121,11 +167,6 @@ class AdminFileManagerController extends Controller
         $uploaded = $request->file('file');
 
         if ($mode === 'overwrite' && File::exists($targetFull)) {
-            $ext = strtolower(pathinfo($targetFull, PATHINFO_EXTENSION));
-            if ($ext === 'svg') {
-                $rel = preg_replace('/\.svg$/i', '.webp', $rel);
-                $targetFull = public_path($rel);
-            }
             $uploaded->move(dirname($targetFull), basename($targetFull));
         } else {
             $base = pathinfo($rel, PATHINFO_FILENAME);
@@ -149,12 +190,12 @@ class AdminFileManagerController extends Controller
         }
 
         $rel = ltrim(str_replace('\\', '/', (string) $request->input('path')), '/');
-        if (! str_starts_with($rel, 'assets/img/')) {
+        if (! str_starts_with($rel, 'assets/img/') && ! str_starts_with($rel, 'assets/video/') && ! str_starts_with($rel, 'assets/docs/')) {
             return response()->json(['error' => 'Invalid path'], 422);
         }
 
         $full = realpath(public_path($rel));
-        $base = realpath(public_path('assets/img'));
+        $base = realpath(public_path('assets'));
         if (! $full || ! $base || ! str_starts_with($full, $base) || ! File::exists($full)) {
             return response()->json(['error' => 'File not found'], 404);
         }

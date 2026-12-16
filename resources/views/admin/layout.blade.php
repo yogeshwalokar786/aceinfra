@@ -450,19 +450,24 @@
           return;
         }
         grid.innerHTML = list.map(function (f) {
+          var mediaThumb = f.type === 'video'
+            ? '<video src="' + f.url + '" muted style="width:100%;height:100%;object-fit:cover;"></video>'
+            : (f.type === 'doc'
+              ? '<div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-secondary"><i class="fa-regular fa-file-pdf fs-2 text-danger mb-1"></i><span style="font-size:10px;text-transform:uppercase;">' + f.ext + '</span></div>'
+              : '<img src="' + f.url + '" alt="' + f.name + '" style="width:100%;height:100%;object-fit:cover;" loading="lazy" />');
           var selectBtn = activeCallback
             ? '<button type="button" class="btn btn-sm btn-warning text-dark fw-bold flex-fill fm-pick-btn" data-path="' + f.path + '" data-url="' + f.url + '">Select</button>'
-            : '<button type="button" class="btn btn-sm btn-outline-light flex-fill" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' + f.path + '\')">Copy Path</button>';
+            : '<button type="button" class="btn btn-sm btn-outline-dark flex-fill" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' + f.path + '\')">Copy Path</button>';
+          var cropBtn = f.croppable
+            ? '<button type="button" class="btn btn-sm btn-outline-secondary fm-crop-existing-btn" data-path="' + f.path + '" data-url="' + f.url + '" title="Crop"><i class="fa-solid fa-crop-simple"></i></button>'
+            : '';
           return '<div class="col-6 col-md-4 col-lg-3">' +
             '<div class="p-2 rounded-3 h-100 d-flex flex-column" style="background:#f8fafc;border:1px solid #e2e8f0;">' +
-              '<div class="rounded-2 overflow-hidden mb-2" style="aspect-ratio:16/10;background:#e2e8f0;">' +
-                '<img src="' + f.url + '" alt="' + f.name + '" style="width:100%;height:100%;object-fit:cover;" loading="lazy" />' +
-              '</div>' +
+              '<div class="rounded-2 overflow-hidden mb-2" style="aspect-ratio:16/10;background:#e2e8f0;">' + mediaThumb + '</div>' +
               '<div class="small fw-semibold text-truncate text-dark mb-1" title="' + f.path + '">' + f.name + '</div>' +
               '<div class="text-secondary mb-2" style="font-size:11px;">' + f.size + '</div>' +
               '<div class="d-flex gap-1 mt-auto">' +
-                selectBtn +
-                '<button type="button" class="btn btn-sm btn-outline-secondary fm-crop-existing-btn" data-path="' + f.path + '" data-url="' + f.url + '" title="Crop"><i class="fa-solid fa-crop-simple"></i></button>' +
+                selectBtn + cropBtn +
                 '<button type="button" class="btn btn-sm btn-outline-danger fm-del-btn" data-path="' + f.path + '" title="Delete"><i class="fa-regular fa-trash-can"></i></button>' +
               '</div>' +
             '</div>' +
@@ -554,17 +559,61 @@
       });
       document.getElementById('fmSearchInput')?.addEventListener('input', renderLibrary);
 
+      var batchList = document.getElementById('fmBatchList');
+      var batchCount = document.getElementById('fmBatchCount');
+      var batchNames = document.getElementById('fmBatchNames');
+      var uploadBatchBtn = document.getElementById('fmUploadBatchBtn');
+
       dropZone.addEventListener('click', function () { fileInput.click(); });
       fileInput.addEventListener('change', function () {
-        var f = fileInput.files && fileInput.files[0];
-        if (!f) return;
+        var files = fileInput.files;
+        if (!files || !files.length) return;
         editingPath = null;
-        editingName = f.name.replace(/\.[^.]+$/, '');
         overwriteBtn.classList.add('d-none');
         folderWrap.classList.remove('d-none');
-        var reader = new FileReader();
-        reader.onload = function (ev) { initCropper(ev.target.result); };
-        reader.readAsDataURL(f);
+
+        var f0 = files[0];
+        var isSingleCroppableImage = files.length === 1 && /\.(jpe?g|png|webp)$/i.test(f0.name);
+        if (isSingleCroppableImage) {
+          batchList.classList.add('d-none');
+          editingName = f0.name.replace(/\.[^.]+$/, '');
+          var reader = new FileReader();
+          reader.onload = function (ev) { initCropper(ev.target.result); };
+          reader.readAsDataURL(f0);
+        } else {
+          if (cropper) { cropper.destroy(); cropper = null; }
+          cropWrap.classList.add('d-none');
+          saveNewBtn.disabled = true;
+          batchList.classList.remove('d-none');
+          batchCount.textContent = files.length + (files.length === 1 ? ' file ready' : ' files ready');
+          batchNames.textContent = Array.from(files).map(function (x) { return x.name; }).join(', ');
+        }
+      });
+
+      uploadBatchBtn?.addEventListener('click', function () {
+        var files = fileInput.files;
+        if (!files || !files.length) return;
+        uploadBatchBtn.disabled = true;
+        var fd = new FormData();
+        Array.from(files).forEach(function (f) { fd.append('files[]', f); });
+        fd.append('folder', document.getElementById('fmTargetFolder').value);
+
+        fetch("{{ route('admin.files.upload.multiple') }}", {
+          method: 'POST',
+          headers: { 'X-CSRF-TOKEN': csrf },
+          body: fd
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          uploadBatchBtn.disabled = false;
+          if (res.success) {
+            batchList.classList.add('d-none');
+            fileInput.value = '';
+            if (typeof window.renderPageFileManager === 'function') window.renderPageFileManager();
+            showTab('library');
+            loadLibrary();
+          }
+        });
       });
 
       document.querySelectorAll('.fm-ratio-btn').forEach(function (b) {

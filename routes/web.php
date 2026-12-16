@@ -29,6 +29,7 @@ Route::prefix('admin')->group(function () {
     Route::get('/files', [AdminFileManagerController::class, 'index'])->name('admin.files.index');
     Route::get('/files/list', [AdminFileManagerController::class, 'list'])->name('admin.files.list');
     Route::post('/files/upload', [AdminFileManagerController::class, 'upload'])->name('admin.files.upload');
+    Route::post('/files/upload-multiple', [AdminFileManagerController::class, 'uploadMultiple'])->name('admin.files.upload.multiple');
     Route::post('/files/crop', [AdminFileManagerController::class, 'crop'])->name('admin.files.crop');
     Route::delete('/files', [AdminFileManagerController::class, 'destroy'])->name('admin.files.destroy');
 });

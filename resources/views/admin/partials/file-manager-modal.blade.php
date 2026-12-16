@@ -28,10 +28,20 @@
           <div class="row g-4">
             <div class="col-lg-8">
               <div id="fmDropZone" class="p-4 rounded-3 text-center mb-3" style="border:2px dashed #c9a227; background:#f8fafc; cursor:pointer;">
-                <input type="file" id="fmFileInput" accept=".jpg,.jpeg,.png,.webp" class="d-none" />
+                <input type="file" id="fmFileInput" multiple accept="image/*,video/mp4,video/webm,video/quicktime,.pdf,.doc,.docx" class="d-none" />
                 <i class="fa-solid fa-cloud-arrow-up fs-3 text-warning mb-2"></i>
-                <div class="fw-semibold small">Click to choose an image to upload &amp; crop</div>
-                <div class="text-secondary" style="font-size:11.5px;">JPG, PNG, WebP (Max 8 MB)</div>
+                <div class="fw-semibold small">Click to select single or multiple files (Images, Videos, PDF/Docs)</div>
+                <div class="text-secondary" style="font-size:11.5px;">Select 1 image to crop, or multiple images/videos/docs to batch upload (Max 50 MB each)</div>
+              </div>
+
+              <div id="fmBatchList" class="d-none p-3 rounded-3 mb-3" style="background:#f8fafc; border:1px solid #e2e8f0;">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="small fw-bold text-dark" id="fmBatchCount">0 files ready</span>
+                  <button type="button" id="fmUploadBatchBtn" class="adv-btn-gold py-1 px-3">
+                    <i class="fa-solid fa-upload"></i> Upload All Files
+                  </button>
+                </div>
+                <div id="fmBatchNames" class="small text-secondary"></div>
               </div>
 
               <div id="fmCropCanvasWrap" class="d-none rounded-3 overflow-hidden" style="background:#000; max-height:420px;">
@@ -67,9 +77,12 @@
                 <div class="mb-3" id="fmFolderSelectWrap">
                   <label class="form-label small text-secondary mb-1">Target Folder</label>
                   <select id="fmTargetFolder" class="form-select form-select-sm">
+                    <option value="">Auto (Press / Video / Docs)</option>
                     <option value="assets/img/press">assets/img/press</option>
                     <option value="assets/img">assets/img</option>
                     <option value="assets/img/brands">assets/img/brands</option>
+                    <option value="assets/video">assets/video</option>
+                    <option value="assets/docs">assets/docs</option>
                   </select>
                 </div>
 

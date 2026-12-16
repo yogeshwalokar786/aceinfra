@@ -41,15 +41,21 @@
           return;
         }
         grid.innerHTML = files.map(function (f) {
+          var mediaThumb = f.type === 'video'
+            ? '<video src="' + f.url + '" muted style="width:100%;height:100%;object-fit:cover;"></video>'
+            : (f.type === 'doc'
+              ? '<div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-secondary"><i class="fa-regular fa-file-pdf fs-2 text-danger mb-1"></i><span style="font-size:10px;text-transform:uppercase;">' + f.ext + '</span></div>'
+              : '<img src="' + f.url + '" alt="' + f.name + '" style="width:100%;height:100%;object-fit:cover;" loading="lazy" />');
+          var cropBtn = f.croppable
+            ? '<button type="button" class="btn btn-sm btn-warning text-dark fw-bold flex-fill" onclick="openFileManagerCrop(\'' + f.path + '\',\'' + f.url + '\')"><i class="fa-solid fa-crop-simple"></i> Crop</button>'
+            : '<a href="' + f.url + '" target="_blank" class="btn btn-sm btn-outline-dark flex-fill"><i class="fa-solid fa-eye"></i> View</a>';
           return '<div class="col-6 col-md-4 col-lg-3">' +
             '<div class="p-2 rounded-3 h-100 d-flex flex-column" style="background:#f8fafc;border:1px solid #e2e8f0;">' +
-              '<div class="rounded-2 overflow-hidden mb-2" style="aspect-ratio:16/10;background:#e2e8f0;">' +
-                '<img src="' + f.url + '" alt="' + f.name + '" style="width:100%;height:100%;object-fit:cover;" loading="lazy" />' +
-              '</div>' +
+              '<div class="rounded-2 overflow-hidden mb-2" style="aspect-ratio:16/10;background:#e2e8f0;">' + mediaThumb + '</div>' +
               '<div class="small fw-semibold text-truncate text-dark mb-1" title="' + f.path + '">' + f.name + '</div>' +
               '<div class="text-secondary mb-2" style="font-size:11px;">' + f.folder + ' &middot; ' + f.size + '</div>' +
               '<div class="d-flex gap-1 mt-auto">' +
-                '<button type="button" class="btn btn-sm btn-warning text-dark fw-bold flex-fill" onclick="openFileManagerCrop(\'' + f.path + '\',\'' + f.url + '\')"><i class="fa-solid fa-crop-simple"></i> Crop</button>' +
+                cropBtn +
                 '<button type="button" class="btn btn-sm btn-outline-secondary" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' + f.path + '\')" title="Copy path"><i class="fa-regular fa-copy"></i></button>' +
                 '<button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteFmFile(\'' + f.path + '\', true)" title="Delete"><i class="fa-regular fa-trash-can"></i></button>' +
               '</div>' +
