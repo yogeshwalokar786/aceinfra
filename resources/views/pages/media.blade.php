@@ -18,8 +18,8 @@
       <div class="row align-items-center gy-4">
         <div class="col-lg-7">
           <div class="rounded-4 overflow-hidden border" style="border-color: rgba(11,17,30,0.12) !important;">
-            <video class="w-100 d-block" controls muted loop playsinline poster="{{ asset('assets/img/hero-poster.jpg') }}" style="max-height: 400px; object-fit: cover;">
-              <source src="{{ asset('assets/video/hero-layout-opt.mp4') }}" type="video/mp4" />
+            <video class="w-100 d-block" controls muted loop playsinline poster="{{ asset('assets/img/hero-poster.webp') }}" style="max-height: 400px; object-fit: cover;">
+              <source src="{{ asset('assets/video/amrutsiddhi-v1.mp4') }}" type="video/mp4" />
             </video>
           </div>
         </div>

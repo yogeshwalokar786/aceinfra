@@ -2728,10 +2728,10 @@ button {
 
 .press-stats-strip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   padding: 24px;
-  margin-bottom: 42px;
+  margin-bottom: 36px;
   background: var(--c-dark);
   border-radius: 12px;
   border: 1px solid rgba(201, 162, 39, 0.3);
@@ -2742,18 +2742,116 @@ button {
   padding-left: 16px;
 }
 
-.press-stat-item strong {
+.press-stat-item strong,
+.press-stat-val {
   display: block;
   font-family: var(--ff-heading);
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 700;
   color: var(--c-gold);
   line-height: 1.1;
+  margin-bottom: 4px;
 }
 
-.press-stat-item span {
+.press-stat-item span,
+.press-stat-lbl {
+  display: block;
   font-size: 12.5px;
   color: rgba(255, 255, 255, 0.72);
+}
+
+.press-card {
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.press-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 162, 39, 0.55);
+  box-shadow: 0 16px 34px rgba(17, 18, 21, 0.08);
+}
+
+.press-card-img {
+  position: relative;
+  aspect-ratio: 10 / 7;
+  overflow: hidden;
+  background: #18191c;
+}
+
+.press-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.press-card:hover .press-card-img img {
+  transform: scale(1.04);
+}
+
+.press-zoom-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(17, 18, 21, 0.88);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+}
+
+.press-zoom-badge i {
+  color: var(--c-gold);
+}
+
+.press-card-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.press-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.press-pub {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9e7d14;
+}
+
+.press-date {
+  font-size: 11.5px;
+  color: var(--c-muted);
+}
+
+.press-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--c-ink);
+  line-height: 1.4;
+  margin: 0;
 }
 
 .media-toolbar {
