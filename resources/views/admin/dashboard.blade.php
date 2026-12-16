@@ -6,7 +6,7 @@
   <title>Dashboard — Ace Infra Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
@@ -14,112 +14,144 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: #f1f5f9;
-      color: #1e293b;
-      font-family: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+      background: #0b0c10;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       display: flex;
     }
-    .nova-sidebar {
-      width: 244px;
-      background: #ffffff;
-      border-right: 1px solid #e2e8f0;
+
+    /* Sidebar */
+    .adv-sidebar {
+      width: 264px;
+      background: #0f1117;
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
     }
-    .nova-brand {
-      height: 64px;
-      padding: 0 20px;
-      border-bottom: 1px solid #f1f5f9;
+    .adv-sidebar-head {
+      height: 68px;
+      padding: 0 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .nova-brand-logo {
+    .adv-brand-link {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
     }
-    .nova-brand-mark {
-      background: #0f172a;
-      border-radius: 8px;
-      padding: 5px 8px;
-      display: inline-flex;
-      align-items: center;
-    }
-    .nova-brand-mark img {
-      height: 22px;
+    .adv-brand-link img {
+      height: 30px;
       width: auto;
-      display: block;
+      object-fit: contain;
     }
-    .nova-brand-text {
-      font-size: 13px;
-      font-weight: 800;
-      color: #0f172a;
-      letter-spacing: 0.02em;
-    }
-    .nova-nav {
-      padding: 18px 14px;
-      flex: 1;
-    }
-    .nova-nav-label {
-      font-size: 11px;
+    .adv-brand-tag {
+      font-size: 10px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #94a3b8;
-      padding: 0 10px 8px;
+      letter-spacing: 0.09em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(201, 162, 39, 0.14);
+      color: #e5c158;
+      border: 1px solid rgba(201, 162, 39, 0.3);
     }
-    .nova-nav-link {
+
+    .adv-nav {
+      padding: 20px 14px;
+      flex: 1;
+    }
+    .adv-nav-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #64748b;
+      padding: 0 12px 10px;
+    }
+    .adv-nav-link {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 8px;
-      background: #f1f5f9;
-      color: #0f172a;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(201, 162, 39, 0.16) 0%, rgba(201, 162, 39, 0.04) 100%);
+      border: 1px solid rgba(201, 162, 39, 0.28);
+      color: #ffffff;
       font-size: 13.5px;
       font-weight: 700;
       text-decoration: none;
     }
-    .nova-nav-link i {
+    .adv-nav-link::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 3px;
+      border-radius: 0 4px 4px 0;
+      background: #c9a227;
+    }
+    .adv-nav-link i {
       color: #c9a227;
       font-size: 14px;
     }
-    .nova-sidebar-foot {
-      padding: 14px 16px;
-      border-top: 1px solid #f1f5f9;
+
+    .adv-sidebar-foot {
+      padding: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .adv-user-card {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
-    .nova-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      background: #0f172a;
-      color: #c9a227;
-      font-size: 12px;
+    .adv-avatar {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #d4af37, #9e7a16);
+      color: #0b0c10;
+      font-size: 12.5px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-    .nova-user-meta {
+    .adv-avatar::after {
+      content: "";
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 2px solid #0f1117;
+    }
+    .adv-user-meta {
       min-width: 0;
     }
-    .nova-user-meta strong {
+    .adv-user-meta strong {
       display: block;
       font-size: 12.5px;
       font-weight: 700;
-      color: #0f172a;
+      color: #f8fafc;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .nova-user-meta span {
+    .adv-user-meta span {
       display: block;
       font-size: 11px;
       color: #64748b;
@@ -127,77 +159,109 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .nova-shell {
+
+    /* Main Shell */
+    .adv-shell {
       flex: 1;
       min-width: 0;
       display: flex;
       flex-direction: column;
       min-height: 100vh;
+      background: radial-gradient(circle at 85% 0%, rgba(201, 162, 39, 0.06), transparent 40%), #0b0c10;
     }
-    .nova-topbar {
-      height: 64px;
+    .adv-topbar {
+      height: 68px;
       padding: 0 28px;
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
+      background: rgba(15, 17, 23, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 1020;
     }
-    .nova-breadcrumb {
+    .adv-crumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-size: 14px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-    .nova-logout-btn {
-      border: 1px solid #e2e8f0;
-      background: #ffffff;
-      color: #334155;
-      font-size: 12.5px;
       font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 8px;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      color: #f8fafc;
     }
-    .nova-logout-btn:hover {
-      background: #f8fafc;
-      border-color: #cbd5e1;
-      color: #0f172a;
+    .adv-crumb-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #c9a227;
+      box-shadow: 0 0 10px rgba(201, 162, 39, 0.7);
     }
-    .nova-main {
+    .adv-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .adv-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      color: #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .adv-btn-ghost:hover {
+      border-color: rgba(201, 162, 39, 0.45);
+      color: #ffffff;
+      background: rgba(201, 162, 39, 0.08);
+    }
+
+    .adv-main {
       flex: 1;
-      padding: 28px;
+      padding: 32px 28px;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 26px 26px;
     }
-    .nova-footer {
+
+    .adv-footer {
       padding: 16px 28px;
+      background: rgba(15, 17, 23, 0.6);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
       font-size: 12px;
       color: #64748b;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
     }
-    .nova-footer a {
-      color: #475569;
-      text-decoration: none;
-      font-weight: 700;
+    .adv-footer strong {
+      color: #cbd5e1;
+      font-weight: 600;
     }
+
     @media (max-width: 991px) {
-      .nova-sidebar {
+      .adv-sidebar {
         position: fixed;
         inset: 0 auto 0 0;
         z-index: 1040;
         transform: translateX(-100%);
         transition: transform 0.25s ease;
-        box-shadow: 8px 0 30px rgba(15, 23, 42, 0.12);
+        box-shadow: 16px 0 40px rgba(0, 0, 0, 0.65);
       }
-      .nova-sidebar.is-open {
+      .adv-sidebar.is-open {
         transform: translateX(0);
       }
-      .nova-topbar,
-      .nova-main,
-      .nova-footer {
+      .adv-topbar,
+      .adv-main,
+      .adv-footer {
         padding-left: 18px;
         padding-right: 18px;
       }
@@ -205,56 +269,66 @@
   </style>
 </head>
 <body>
-  <aside class="nova-sidebar" id="novaSidebar">
-    <div class="nova-brand">
-      <a href="{{ route('admin.dashboard') }}" class="nova-brand-logo">
-        <span class="nova-brand-mark"><img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra" /></span>
-        <span class="nova-brand-text">Ace Admin</span>
+  <aside class="adv-sidebar" id="advSidebar">
+    <div class="adv-sidebar-head">
+      <a href="{{ route('admin.dashboard') }}" class="adv-brand-link">
+        <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra" />
+        <span class="adv-brand-tag">Admin</span>
       </a>
-      <button type="button" class="btn btn-sm d-lg-none p-0 text-secondary" onclick="document.getElementById('novaSidebar').classList.remove('is-open')" aria-label="Close sidebar">
+      <button type="button" class="btn btn-sm text-secondary d-lg-none p-0" onclick="document.getElementById('advSidebar').classList.remove('is-open')" aria-label="Close sidebar">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
 
-    <nav class="nova-nav">
-      <div class="nova-nav-label">Main</div>
-      <a href="{{ route('admin.dashboard') }}" class="nova-nav-link">
-        <i class="fa-solid fa-chart-pie"></i>
+    <nav class="adv-nav">
+      <div class="adv-nav-label">Workspace</div>
+      <a href="{{ route('admin.dashboard') }}" class="adv-nav-link">
+        <i class="fa-solid fa-grid-2 fa-table-cells-large"></i>
         <span>Dashboard</span>
       </a>
     </nav>
 
-    <div class="nova-sidebar-foot">
-      <span class="nova-avatar">{{ strtoupper(substr(session('admin_name', 'A'), 0, 2)) }}</span>
-      <div class="nova-user-meta">
-        <strong>{{ session('admin_name', 'Ace Infra Admin') }}</strong>
-        <span>{{ session('admin_email') }}</span>
+    <div class="adv-sidebar-foot">
+      <div class="adv-user-card">
+        <span class="adv-avatar">{{ strtoupper(substr(session('admin_name', 'AI'), 0, 2)) }}</span>
+        <div class="adv-user-meta">
+          <strong>{{ session('admin_name', 'Ace Infra Admin') }}</strong>
+          <span>{{ session('admin_email') }}</span>
+        </div>
       </div>
     </div>
   </aside>
 
-  <div class="nova-shell">
-    <header class="nova-topbar">
+  <div class="adv-shell">
+    <header class="adv-topbar">
       <div class="d-flex align-items-center gap-3">
-        <button type="button" class="btn btn-sm btn-outline-secondary d-lg-none" onclick="document.getElementById('novaSidebar').classList.toggle('is-open')" aria-label="Toggle sidebar">
+        <button type="button" class="adv-btn-ghost d-lg-none px-2 py-1" onclick="document.getElementById('advSidebar').classList.toggle('is-open')" aria-label="Toggle sidebar">
           <i class="fa-solid fa-bars"></i>
         </button>
-        <span class="nova-breadcrumb">Dashboard</span>
+        <div class="adv-crumb">
+          <span class="adv-crumb-dot"></span>
+          <span>Dashboard</span>
+        </div>
       </div>
 
-      <form method="POST" action="{{ route('admin.logout') }}" class="m-0">
-        @csrf
-        <button type="submit" class="nova-logout-btn">
-          <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
-        </button>
-      </form>
+      <div class="adv-top-actions">
+        <a href="{{ route('home') }}" target="_blank" rel="noopener noreferrer" class="adv-btn-ghost d-none d-sm-inline-flex">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Site
+        </a>
+        <form method="POST" action="{{ route('admin.logout') }}" class="m-0">
+          @csrf
+          <button type="submit" class="adv-btn-ghost">
+            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+          </button>
+        </form>
+      </div>
     </header>
 
-    <main class="nova-main"></main>
+    <main class="adv-main"></main>
 
-    <footer class="nova-footer">
-      <span>&copy; {{ date('Y') }} Ace Infra Private Limited.</span>
-      <a href="{{ route('home') }}">View Website &rarr;</a>
+    <footer class="adv-footer">
+      <span>&copy; {{ date('Y') }} <strong>Ace Infra Private Limited</strong>. Executive Admin.</span>
+      <span>Secure Session Active</span>
     </footer>
   </div>
 </body>
