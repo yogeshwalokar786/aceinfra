@@ -3,71 +3,82 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Admin Login — Ace Infra Private Limited</title>
+  <title>Sign In — Ace Infra Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
     body {
       min-height: 100vh;
       margin: 0;
-      background: #18191c;
-      color: #ffffff;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      font-family: 'Nunito Sans', system-ui, -apple-system, sans-serif;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 24px;
     }
-    .admin-login-card {
-      width: 100%;
-      max-width: 420px;
-      background: #202227;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 18px;
-      padding: 36px 32px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    .nova-login-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      text-decoration: none;
     }
-    .admin-logo {
-      display: block;
-      height: 44px;
+    .nova-login-mark {
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nova-login-mark img {
+      height: 28px;
       width: auto;
-      margin: 0 auto 20px;
-      object-fit: contain;
+      display: block;
     }
-    .admin-eyebrow {
+    .nova-login-card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    .nova-login-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
       text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #c9a227;
       margin-bottom: 6px;
     }
-    .admin-title {
+    .nova-login-sub {
+      font-size: 13px;
+      color: #64748b;
       text-align: center;
-      font-size: 24px;
-      font-weight: 700;
       margin-bottom: 24px;
     }
     .form-label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.8);
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
       margin-bottom: 6px;
     }
     .form-control {
-      background: #18191c;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      border-radius: 10px;
-      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 13px;
       font-size: 14px;
+      color: #0f172a;
     }
     .form-control:focus {
-      background: #18191c;
-      color: #ffffff;
-      border-color: #c9a227;
-      box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.18);
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
     }
     .pass-wrap {
       position: relative;
@@ -79,41 +90,43 @@
       transform: translateY(-50%);
       background: none;
       border: 0;
-      color: rgba(255, 255, 255, 0.6);
+      color: #64748b;
       cursor: pointer;
     }
-    .btn-admin-gold {
+    .btn-nova-primary {
       width: 100%;
-      padding: 12px 18px;
-      border-radius: 10px;
+      padding: 10px 16px;
+      border-radius: 8px;
       border: 0;
-      background: #c9a227;
-      color: #18191c;
-      font-weight: 700;
+      background: #0ea5e9;
+      color: #ffffff;
       font-size: 14px;
-      transition: opacity 0.2s ease;
+      font-weight: 800;
+      transition: background 0.15s ease;
     }
-    .btn-admin-gold:hover {
-      opacity: 0.92;
+    .btn-nova-primary:hover {
+      background: #0284c7;
     }
-    .admin-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .nova-back-link {
+      margin-top: 20px;
       font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.65);
+      font-weight: 700;
+      color: #64748b;
       text-decoration: none;
     }
-    .admin-back:hover {
-      color: #c9a227;
+    .nova-back-link:hover {
+      color: #0f172a;
     }
   </style>
 </head>
 <body>
-  <div class="admin-login-card">
-    <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra Private Limited" class="admin-logo" />
-    <div class="admin-eyebrow">Ace Infra Portal</div>
-    <h1 class="admin-title">Admin Sign In</h1>
+  <a href="{{ route('home') }}" class="nova-login-brand">
+    <span class="nova-login-mark"><img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra Private Limited" /></span>
+  </a>
+
+  <div class="nova-login-card">
+    <h1 class="nova-login-title">Welcome Back!</h1>
+    <p class="nova-login-sub">Sign in to Ace Infra Admin</p>
 
     @if ($errors->any())
       <div class="alert alert-danger py-2 px-3 small mb-3" role="alert">
@@ -124,28 +137,24 @@
     <form method="POST" action="{{ route('admin.login.submit') }}" novalidate>
       @csrf
       <div class="mb-3">
-        <label for="email" class="form-label">Admin Email</label>
+        <label for="email" class="form-label">Email Address</label>
         <input type="email" class="form-control" id="email" name="email" value="{{ old('email') }}" placeholder="aceeinfrapvtltd@gmail.com" required autofocus />
       </div>
 
       <div class="mb-4">
         <label for="password" class="form-label">Password</label>
         <div class="pass-wrap">
-          <input type="password" class="form-control pe-5" id="password" name="password" placeholder="Enter your password" required />
+          <input type="password" class="form-control pe-5" id="password" name="password" placeholder="••••••••" required />
           <button type="button" class="pass-toggle" onclick="var p=document.getElementById('password');p.type=p.type==='password'?'text':'password';" aria-label="Toggle password visibility">
             <i class="fa-regular fa-eye"></i>
           </button>
         </div>
       </div>
 
-      <button type="submit" class="btn-admin-gold">
-        Sign In <i class="fa-solid fa-arrow-right ms-1"></i>
-      </button>
+      <button type="submit" class="btn-nova-primary">Log In</button>
     </form>
-
-    <div class="text-center mt-4">
-      <a href="{{ route('home') }}" class="admin-back"><i class="fa-solid fa-arrow-left"></i> Back to Website</a>
-    </div>
   </div>
+
+  <a href="{{ route('home') }}" class="nova-back-link">&larr; Back to Website</a>
 </body>
 </html>
