@@ -4,14 +4,12 @@
 @section('meta_description', 'Dedicated NRI desk for FEMA-compliant, clear-title residential plotted layouts in Nagpur with Power of Attorney registration and video site tours.')
 
 @section('content')
-  <!-- Page Hero (Dark) -->
-  <section class="page-hero">
-    <div class="container">
-      <div class="page-breadcrumb"><a href="{{ route('home') }}">Home</a> <span>/</span> <span class="current">NRI Corner</span></div>
-      <h1 class="page-hero-title">Global <span>NRI Investment</span> Desk</h1>
-      <p class="page-hero-sub">Acquire 100% clear-title residential plots in Nagpur from anywhere in the world — with FEMA-compliant banking, live drone &amp; video tours, and Power of Attorney registration support.</p>
-    </div>
-  </section>
+  @include('partials.page-hero', [
+    'pageKey' => 'nri-corner',
+    'defaultBreadcrumb' => 'NRI Corner',
+    'defaultTitle' => 'Global <span>NRI Investment</span> Desk',
+    'defaultSubtitle' => 'Acquire 100% clear-title residential plots in Nagpur from anywhere in the world — with FEMA-compliant banking, live drone & video tours, and Power of Attorney registration support.',
+  ])
 
   <!-- Why NRI Investors Trust Ace Infra (White) -->
   <section class="sec-pad">

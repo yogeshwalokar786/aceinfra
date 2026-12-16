@@ -3,14 +3,12 @@
 @section('title', 'About Us — Ace Infra Private Limited')
 
 @section('content')
-  <!-- Page Hero -->
-  <section class="page-hero">
-    <div class="container">
-      <div class="page-breadcrumb"><a href="{{ route('home') }}">Home</a> <span>/</span> <span class="current">About Us</span></div>
-      <h1 class="page-hero-title">Building <span>Clear-Title</span> Landmarks Since 2008</h1>
-      <p class="page-hero-sub">Ace Infra Private Limited is a plotted development and urban infrastructure company dedicated to transparent land ownership and enduring civil quality.</p>
-    </div>
-  </section>
+  @include('partials.page-hero', [
+    'pageKey' => 'about',
+    'defaultBreadcrumb' => 'About Us',
+    'defaultTitle' => 'Building <span>Clear-Title</span> Landmarks Since 2008',
+    'defaultSubtitle' => 'Ace Infra Private Limited is a plotted development and urban infrastructure company dedicated to transparent land ownership and enduring civil quality.',
+  ])
 
   <!-- Company Story -->
   <section class="sec-pad">

@@ -11,14 +11,12 @@
 @endpush
 
 @section('content')
-  <!-- Page Hero -->
-  <section class="page-hero">
-    <div class="container">
-      <div class="page-breadcrumb"><a href="{{ route('home') }}">Home</a> <span>/</span> <span class="current">Contact</span></div>
-      <h1 class="page-hero-title">Connect with our <span>advisory desk</span></h1>
-      <p class="page-hero-sub">Reach our Nagpur corporate headquarters directly by phone, email, or WhatsApp for site visits, legal dossiers, and plot availability.</p>
-    </div>
-  </section>
+  @include('partials.page-hero', [
+    'pageKey' => 'contact',
+    'defaultBreadcrumb' => 'Contact',
+    'defaultTitle' => 'Connect with our <span>advisory desk</span>',
+    'defaultSubtitle' => 'Reach our Nagpur corporate headquarters directly by phone, email, or WhatsApp for site visits, legal dossiers, and plot availability.',
+  ])
 
   <!-- Quick Direct Action Strip -->
   <section class="sec-pad pb-0">

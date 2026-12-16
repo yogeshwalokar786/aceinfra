@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminCareerController;
 use App\Http\Controllers\AdminFileManagerController;
 use App\Http\Controllers\AdminMediaController;
+use App\Http\Controllers\AdminPageHeaderController;
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
 
@@ -40,6 +41,9 @@ Route::prefix('admin')->group(function () {
     Route::get('/applications', [AdminCareerController::class, 'applications'])->name('admin.applications.index');
     Route::put('/applications/{application}/status', [AdminCareerController::class, 'updateApplicationStatus'])->name('admin.applications.status');
     Route::delete('/applications/{application}', [AdminCareerController::class, 'destroyApplication'])->name('admin.applications.destroy');
+
+    Route::get('/page-headers', [AdminPageHeaderController::class, 'index'])->name('admin.headers.index');
+    Route::put('/page-headers/{pageKey}', [AdminPageHeaderController::class, 'update'])->name('admin.headers.update');
 
     Route::get('/files', [AdminFileManagerController::class, 'index'])->name('admin.files.index');
     Route::get('/files/list', [AdminFileManagerController::class, 'list'])->name('admin.files.list');

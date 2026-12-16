@@ -414,6 +414,10 @@
         <i class="fa-regular fa-images"></i>
         <span>File Manager</span>
       </a>
+      <a href="{{ route('admin.headers.index') }}" class="adv-nav-link {{ request()->routeIs('admin.headers.*') ? 'is-active' : '' }}">
+        <i class="fa-solid fa-panorama"></i>
+        <span>Page Headers</span>
+      </a>
       <a href="{{ route('admin.profile') }}" class="adv-nav-link {{ request()->routeIs('admin.profile*') ? 'is-active' : '' }}">
         <i class="fa-solid fa-user-gear"></i>
         <span>Profile &amp; Password</span>

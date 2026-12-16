@@ -3,14 +3,12 @@
 @section('title', 'Media & Press Clippings — Ace Infra Private Limited')
 
 @section('content')
-  <!-- Page Hero -->
-  <section class="page-hero">
-    <div class="container">
-      <div class="page-breadcrumb"><a href="{{ route('home') }}">Home</a> <span>/</span> <span class="current">Media</span></div>
-      <h1 class="page-hero-title">Drone Tours &amp; <span>Site Gallery</span></h1>
-      <p class="page-hero-sub">Inspect real site progress, completed entrance boulevards, road infrastructure, and aerial walkthroughs across our active layouts.</p>
-    </div>
-  </section>
+  @include('partials.page-hero', [
+    'pageKey' => 'media',
+    'defaultBreadcrumb' => 'Media',
+    'defaultTitle' => 'Drone Tours &amp; <span>Site Gallery</span>',
+    'defaultSubtitle' => 'Inspect real site progress, completed entrance boulevards, road infrastructure, and aerial walkthroughs across our active layouts.',
+  ])
 
   <!-- Featured Drone Video -->
   <section class="sec-pad">

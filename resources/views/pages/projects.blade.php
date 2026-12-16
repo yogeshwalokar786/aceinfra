@@ -3,13 +3,12 @@
 @section('title', 'Projects — Ace Infra Private Limited')
 
 @section('content')
-  <section class="page-hero">
-    <div class="container">
-      <div class="page-breadcrumb"><a href="{{ route('home') }}">Home</a> <span>/</span> <span class="current">Projects</span></div>
-      <h1 class="page-hero-title">Sanctioned <span>Residential Layouts</span></h1>
-      <p class="page-hero-sub">Explore clear-title residential plotted layouts in Nagpur with ready paved roads, demarcated boundaries, and direct brochure &amp; map access.</p>
-    </div>
-  </section>
+  @include('partials.page-hero', [
+    'pageKey' => 'projects',
+    'defaultBreadcrumb' => 'Projects',
+    'defaultTitle' => 'Sanctioned <span>Residential Layouts</span>',
+    'defaultSubtitle' => 'Explore clear-title residential plotted layouts in Nagpur with ready paved roads, demarcated boundaries, and direct brochure & map access.',
+  ])
 
   <section class="sec-pad">
     <div class="container">
