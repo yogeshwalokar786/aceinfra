@@ -117,6 +117,11 @@ class PageController extends Controller
         return view('pages.contact');
     }
 
+    public function nri()
+    {
+        return view('pages.nri-corner');
+    }
+
     private function staticProjects(): Collection
     {
         return collect([

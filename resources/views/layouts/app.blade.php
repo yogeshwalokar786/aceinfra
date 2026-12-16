@@ -54,6 +54,7 @@
             <li class="{{ request()->routeIs('projects', 'project.details') ? 'active' : '' }}"><a href="{{ route('projects') }}">Projects</a></li>
             <li class="{{ request()->routeIs('media') ? 'active' : '' }}"><a href="{{ route('media') }}">Media</a></li>
             <li class="{{ request()->routeIs('careers') ? 'active' : '' }}"><a href="{{ route('careers') }}">Careers</a></li>
+            <li class="{{ request()->routeIs('nri') ? 'active' : '' }}"><a href="{{ route('nri') }}">NRI Corner</a></li>
             <li class="{{ request()->routeIs('contact') ? 'active' : '' }}"><a href="{{ route('contact') }}">Contact</a></li>
           </ul>
         </nav>
@@ -93,7 +94,8 @@
       <li><a href="{{ route('projects') }}" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">02</span>Projects</span><i class="fa-solid fa-arrow-right"></i></a></li>
       <li><a href="{{ route('media') }}" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">03</span>Media</span><i class="fa-solid fa-arrow-right"></i></a></li>
       <li><a href="{{ route('careers') }}" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">04</span>Careers</span><i class="fa-solid fa-arrow-right"></i></a></li>
-      <li><a href="{{ route('contact') }}" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">05</span>Contact</span><i class="fa-solid fa-arrow-right"></i></a></li>
+      <li><a href="{{ route('nri') }}" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">05</span>NRI Corner</span><i class="fa-solid fa-arrow-right"></i></a></li>
+      <li><a href="{{ route('contact') }}" class="drawer-link"><span class="drawer-link-left"><span class="drawer-idx">06</span>Contact</span><i class="fa-solid fa-arrow-right"></i></a></li>
     </ul>
 
     <div class="drawer-section-label mt-4">Flagship Layout</div>
@@ -148,6 +150,7 @@
             <li><a href="{{ route('projects') }}">Projects</a></li>
             <li><a href="{{ route('media') }}">Media</a></li>
             <li><a href="{{ route('careers') }}">Careers</a></li>
+            <li><a href="{{ route('nri') }}">NRI Corner</a></li>
             <li><a href="{{ route('contact') }}">Contact</a></li>
           </ul>
         </div>

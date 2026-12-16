@@ -14,6 +14,7 @@ Route::get('/projects/{slug}', [PageController::class, 'projectDetails'])->name(
 Route::get('/media', [PageController::class, 'media'])->name('media');
 Route::get('/careers', [PageController::class, 'careers'])->name('careers');
 Route::post('/careers/apply', [PageController::class, 'applyCareer'])->name('careers.apply');
+Route::get('/nri-corner', [PageController::class, 'nri'])->name('nri');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 
 Route::prefix('admin')->group(function () {
