@@ -62,17 +62,6 @@
         </div>
       </div>
 
-      <!-- Filter Bar -->
-      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
-        <div class="filter-bar mb-0" id="pressFilters">
-          <button type="button" class="filter-btn active" data-pub="all">All Publications ({{ $clippings->count() }})</button>
-          @foreach ($publications as $pubName => $pubCount)
-            <button type="button" class="filter-btn" data-pub="{{ $pubName }}">{{ $pubName }} ({{ $pubCount }})</button>
-          @endforeach
-        </div>
-        <span class="press-count-label" id="pressCountLabel">Showing {{ $clippings->count() }} of {{ $clippings->count() }} clippings</span>
-      </div>
-
       <!-- Clippings Grid -->
       <div class="row g-4" id="pressClippingsGrid">
         @foreach ($clippings as $clip)
