@@ -275,6 +275,29 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   careerSearch?.addEventListener("input", filterCareers);
 
+  const careerApplyModalEl = document.getElementById("careerApplyModal");
+  const applyRoleLabel = document.getElementById("applyRoleLabel");
+  const applyRoleInput = document.getElementById("applyRoleInput");
+  const careerApplyForm = document.getElementById("careerApplyForm");
+  document.querySelectorAll(".career-apply-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!careerApplyModalEl || typeof bootstrap === "undefined") return;
+      const role = btn.getAttribute("data-role") || "Open Role";
+      if (applyRoleLabel) applyRoleLabel.textContent = `Apply — ${role}`;
+      if (applyRoleInput) applyRoleInput.value = role;
+      bootstrap.Modal.getOrCreateInstance(careerApplyModalEl).show();
+    });
+  });
+  careerApplyForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const role = applyRoleInput?.value || "this role";
+    if (careerApplyModalEl && typeof bootstrap !== "undefined") {
+      bootstrap.Modal.getOrCreateInstance(careerApplyModalEl).hide();
+    }
+    careerApplyForm.reset();
+    showToast(`Application received for ${role}. Our HR desk will reach out shortly.`);
+  });
+
   // 11. Project Single Page Dynamic Loader & Thumbnail Switcher
   const projectCatalog = {
     "emerald-enclave": {

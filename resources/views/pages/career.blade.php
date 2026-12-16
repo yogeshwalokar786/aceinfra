@@ -89,7 +89,7 @@
                 <span class="job-chip">{{ $job->experience }}</span>
               </div>
             </div>
-            <a href="mailto:aceeinfrapvtltd@gmail.com?subject={{ rawurlencode('Application - ' . $job->title) }}" class="slick-btn gold">Apply Now <i class="fa-solid fa-arrow-right"></i></a>
+            <button type="button" class="slick-btn gold career-apply-btn" data-role="{{ $job->title }}">Apply Now <i class="fa-solid fa-arrow-right"></i></button>
           </div>
         @endforeach
       </div>
@@ -101,8 +101,60 @@
           <h3 class="text-white fs-4 mb-1">Don&rsquo;t see your exact role listed?</h3>
           <p class="mb-0" style="color: rgba(255,255,255,0.7); font-size: 14px;">Share your profile with our HR desk and we&rsquo;ll reach out when a matching opportunity opens.</p>
         </div>
-        <a href="mailto:aceeinfrapvtltd@gmail.com?subject=Application%20-%20General%20Talent%20Pool" class="slick-btn gold">Submit Your Resume <i class="fa-solid fa-arrow-right"></i></a>
+        <button type="button" class="slick-btn gold career-apply-btn" data-role="General Talent Pool">Submit Your Resume <i class="fa-solid fa-arrow-right"></i></button>
       </div>
     </div>
   </section>
+
+  <!-- Career Application Modal -->
+  <div class="modal fade" id="careerApplyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background: #18191c; color: #ffffff; border: 1px solid rgba(201, 162, 39, 0.35); border-radius: 14px;">
+        <div class="modal-header border-bottom" style="border-color: rgba(255, 255, 255, 0.1) !important;">
+          <div>
+            <span class="d-block small text-uppercase fw-bold" style="color: #c9a227; letter-spacing: 0.08em;">Career Application</span>
+            <h5 class="modal-title text-white fs-5 mb-0" id="applyRoleLabel">Apply for Position</h5>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="careerApplyForm">
+          <div class="modal-body p-4">
+            <input type="hidden" id="applyRoleInput" name="role" value="" />
+            <div class="mb-3">
+              <label for="applyName" class="form-label small text-white-50">Full Name *</label>
+              <input type="text" class="form-control bg-dark text-white border-secondary" id="applyName" placeholder="Enter your full name" required />
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label for="applyPhone" class="form-label small text-white-50">Phone / WhatsApp *</label>
+                <input type="tel" class="form-control bg-dark text-white border-secondary" id="applyPhone" placeholder="+91 98XXXXXXXX" required />
+              </div>
+              <div class="col-sm-6">
+                <label for="applyEmail" class="form-label small text-white-50">Email Address *</label>
+                <input type="email" class="form-control bg-dark text-white border-secondary" id="applyEmail" placeholder="you@example.com" required />
+              </div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label for="applyExp" class="form-label small text-white-50">Experience (Years)</label>
+                <input type="text" class="form-control bg-dark text-white border-secondary" id="applyExp" placeholder="e.g. 3 Years" />
+              </div>
+              <div class="col-sm-6">
+                <label for="applyResume" class="form-label small text-white-50">Resume (PDF/DOC)</label>
+                <input type="file" class="form-control bg-dark text-white border-secondary" id="applyResume" accept=".pdf,.doc,.docx" />
+              </div>
+            </div>
+            <div class="mb-0">
+              <label for="applyNote" class="form-label small text-white-50">Brief Note / LinkedIn URL</label>
+              <textarea class="form-control bg-dark text-white border-secondary" id="applyNote" rows="2" placeholder="Share a quick summary of your experience..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer border-top" style="border-color: rgba(255, 255, 255, 0.1) !important;">
+            <button type="button" class="slick-btn white" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="slick-btn gold">Submit Application <i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 @endsection
