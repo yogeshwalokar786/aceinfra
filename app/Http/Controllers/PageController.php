@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Career;
+use App\Models\CareerApplication;
 use App\Models\PressClipping;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Fluent;
 
 class PageController extends Controller
@@ -57,8 +61,54 @@ class PageController extends Controller
 
     public function careers()
     {
+        $careers = Career::where('is_active', 1)
+            ->orderBy('sort_order')
+            ->orderByDesc('id')
+            ->get();
+
         return view('pages.career', [
-            'careers' => $this->staticCareers(),
+            'careers' => $careers,
+        ]);
+    }
+
+    public function applyCareer(Request $request)
+    {
+        $data = $request->validate([
+            'career_id' => ['nullable', 'integer'],
+            'role' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:255'],
+            'phone' => ['required', 'string', 'max:60'],
+            'email' => ['required', 'email', 'max:255'],
+            'experience' => ['nullable', 'string', 'max:100'],
+            'note' => ['nullable', 'string', 'max:2000'],
+            'resume' => ['nullable', 'file', 'mimes:pdf,doc,docx', 'max:5120'],
+        ]);
+
+        $resumePath = null;
+        if ($request->hasFile('resume')) {
+            $dir = public_path('assets/docs/resumes');
+            File::ensureDirectoryExists($dir);
+            $file = $request->file('resume');
+            $fname = 'resume-' . time() . '-' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $file->move($dir, $fname);
+            $resumePath = 'assets/docs/resumes/' . $fname;
+        }
+
+        CareerApplication::create([
+            'career_id' => $data['career_id'] ?: null,
+            'role_title' => trim($data['role']),
+            'full_name' => trim($data['name']),
+            'phone' => trim($data['phone']),
+            'email' => strtolower(trim($data['email'])),
+            'experience' => trim((string) ($data['experience'] ?? '')) ?: null,
+            'resume_path' => $resumePath,
+            'note' => trim((string) ($data['note'] ?? '')) ?: null,
+            'status' => 'new',
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Application received for ' . trim($data['role']) . '. Our HR desk will reach out shortly.',
         ]);
     }
 

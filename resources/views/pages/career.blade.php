@@ -89,7 +89,7 @@
                 <span class="job-chip">{{ $job->experience }}</span>
               </div>
             </div>
-            <button type="button" class="slick-btn gold career-apply-btn" data-role="{{ $job->title }}">Apply Now <i class="fa-solid fa-arrow-right"></i></button>
+            <button type="button" class="slick-btn gold career-apply-btn" data-role="{{ $job->title }}" data-role-id="{{ $job->id }}">Apply Now <i class="fa-solid fa-arrow-right"></i></button>
           </div>
         @endforeach
       </div>
@@ -117,36 +117,38 @@
           </div>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <form id="careerApplyForm">
+        <form id="careerApplyForm" action="{{ route('careers.apply') }}" method="POST" enctype="multipart/form-data">
+          @csrf
           <div class="modal-body p-4">
+            <input type="hidden" id="applyRoleIdInput" name="career_id" value="" />
             <input type="hidden" id="applyRoleInput" name="role" value="" />
             <div class="mb-3">
               <label for="applyName" class="form-label small text-white-50">Full Name *</label>
-              <input type="text" class="form-control bg-dark text-white border-secondary" id="applyName" placeholder="Enter your full name" required />
+              <input type="text" name="name" class="form-control bg-dark text-white border-secondary" id="applyName" placeholder="Enter your full name" required />
             </div>
             <div class="row g-3 mb-3">
               <div class="col-sm-6">
                 <label for="applyPhone" class="form-label small text-white-50">Phone / WhatsApp *</label>
-                <input type="tel" class="form-control bg-dark text-white border-secondary" id="applyPhone" placeholder="+91 98XXXXXXXX" required />
+                <input type="tel" name="phone" class="form-control bg-dark text-white border-secondary" id="applyPhone" placeholder="+91 98XXXXXXXX" required />
               </div>
               <div class="col-sm-6">
                 <label for="applyEmail" class="form-label small text-white-50">Email Address *</label>
-                <input type="email" class="form-control bg-dark text-white border-secondary" id="applyEmail" placeholder="you@example.com" required />
+                <input type="email" name="email" class="form-control bg-dark text-white border-secondary" id="applyEmail" placeholder="you@example.com" required />
               </div>
             </div>
             <div class="row g-3 mb-3">
               <div class="col-sm-6">
                 <label for="applyExp" class="form-label small text-white-50">Experience (Years)</label>
-                <input type="text" class="form-control bg-dark text-white border-secondary" id="applyExp" placeholder="e.g. 3 Years" />
+                <input type="text" name="experience" class="form-control bg-dark text-white border-secondary" id="applyExp" placeholder="e.g. 3 Years" />
               </div>
               <div class="col-sm-6">
                 <label for="applyResume" class="form-label small text-white-50">Resume (PDF/DOC)</label>
-                <input type="file" class="form-control bg-dark text-white border-secondary" id="applyResume" accept=".pdf,.doc,.docx" />
+                <input type="file" name="resume" class="form-control bg-dark text-white border-secondary" id="applyResume" accept=".pdf,.doc,.docx" />
               </div>
             </div>
             <div class="mb-0">
               <label for="applyNote" class="form-label small text-white-50">Brief Note / LinkedIn URL</label>
-              <textarea class="form-control bg-dark text-white border-secondary" id="applyNote" rows="2" placeholder="Share a quick summary of your experience..."></textarea>
+              <textarea name="note" class="form-control bg-dark text-white border-secondary" id="applyNote" rows="2" placeholder="Share a quick summary of your experience..."></textarea>
             </div>
           </div>
           <div class="modal-footer border-top" style="border-color: rgba(255, 255, 255, 0.1) !important;">

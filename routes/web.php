@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminAuthController;
+use App\Http\Controllers\AdminCareerController;
 use App\Http\Controllers\AdminFileManagerController;
 use App\Http\Controllers\AdminMediaController;
 use App\Http\Controllers\PageController;
@@ -12,6 +13,7 @@ Route::get('/projects', [PageController::class, 'projects'])->name('projects');
 Route::get('/projects/{slug}', [PageController::class, 'projectDetails'])->name('project.details');
 Route::get('/media', [PageController::class, 'media'])->name('media');
 Route::get('/careers', [PageController::class, 'careers'])->name('careers');
+Route::post('/careers/apply', [PageController::class, 'applyCareer'])->name('careers.apply');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 
 Route::prefix('admin')->group(function () {
@@ -28,6 +30,13 @@ Route::prefix('admin')->group(function () {
     Route::post('/media', [AdminMediaController::class, 'store'])->name('admin.media.store');
     Route::put('/media/{clipping}', [AdminMediaController::class, 'update'])->name('admin.media.update');
     Route::delete('/media/{clipping}', [AdminMediaController::class, 'destroy'])->name('admin.media.destroy');
+
+    Route::get('/careers', [AdminCareerController::class, 'index'])->name('admin.careers.index');
+    Route::post('/careers', [AdminCareerController::class, 'store'])->name('admin.careers.store');
+    Route::put('/careers/{career}', [AdminCareerController::class, 'update'])->name('admin.careers.update');
+    Route::delete('/careers/{career}', [AdminCareerController::class, 'destroy'])->name('admin.careers.destroy');
+    Route::put('/applications/{application}/status', [AdminCareerController::class, 'updateApplicationStatus'])->name('admin.applications.status');
+    Route::delete('/applications/{application}', [AdminCareerController::class, 'destroyApplication'])->name('admin.applications.destroy');
 
     Route::get('/files', [AdminFileManagerController::class, 'index'])->name('admin.files.index');
     Route::get('/files/list', [AdminFileManagerController::class, 'list'])->name('admin.files.list');

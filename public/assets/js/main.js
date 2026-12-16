@@ -278,24 +278,46 @@ document.addEventListener("DOMContentLoaded", () => {
   const careerApplyModalEl = document.getElementById("careerApplyModal");
   const applyRoleLabel = document.getElementById("applyRoleLabel");
   const applyRoleInput = document.getElementById("applyRoleInput");
+  const applyRoleIdInput = document.getElementById("applyRoleIdInput");
   const careerApplyForm = document.getElementById("careerApplyForm");
   document.querySelectorAll(".career-apply-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (!careerApplyModalEl || typeof bootstrap === "undefined") return;
       const role = btn.getAttribute("data-role") || "Open Role";
+      const roleId = btn.getAttribute("data-role-id") || "";
       if (applyRoleLabel) applyRoleLabel.textContent = `Apply — ${role}`;
       if (applyRoleInput) applyRoleInput.value = role;
+      if (applyRoleIdInput) applyRoleIdInput.value = roleId;
       bootstrap.Modal.getOrCreateInstance(careerApplyModalEl).show();
     });
   });
   careerApplyForm?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const role = applyRoleInput?.value || "this role";
-    if (careerApplyModalEl && typeof bootstrap !== "undefined") {
-      bootstrap.Modal.getOrCreateInstance(careerApplyModalEl).hide();
-    }
-    careerApplyForm.reset();
-    showToast(`Application received for ${role}. Our HR desk will reach out shortly.`);
+    const submitBtn = careerApplyForm.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    const fd = new FormData(careerApplyForm);
+    fetch(careerApplyForm.getAttribute("action") || "/careers/apply", {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: fd,
+    })
+      .then((r) => r.json())
+      .then((res) => {
+        if (submitBtn) submitBtn.disabled = false;
+        if (res.success) {
+          if (careerApplyModalEl && typeof bootstrap !== "undefined") {
+            bootstrap.Modal.getOrCreateInstance(careerApplyModalEl).hide();
+          }
+          careerApplyForm.reset();
+          showToast(res.message || "Application submitted successfully.");
+        } else {
+          showToast(res.message || "Please check your details and try again.");
+        }
+      })
+      .catch(() => {
+        if (submitBtn) submitBtn.disabled = false;
+        showToast("Unable to submit right now. Please try again.");
+      });
   });
 
   // 11. Project Single Page Dynamic Loader & Thumbnail Switcher

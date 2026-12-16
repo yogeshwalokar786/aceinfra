@@ -330,6 +330,10 @@
         <i class="fa-regular fa-newspaper"></i>
         <span>Media &amp; Press</span>
       </a>
+      <a href="{{ route('admin.careers.index') }}" class="adv-nav-link {{ request()->routeIs('admin.careers.*') ? 'is-active' : '' }}">
+        <i class="fa-solid fa-briefcase"></i>
+        <span>Careers &amp; Jobs</span>
+      </a>
       <a href="{{ route('admin.files.index') }}" class="adv-nav-link {{ request()->routeIs('admin.files.*') ? 'is-active' : '' }}">
         <i class="fa-regular fa-images"></i>
         <span>File Manager</span>
