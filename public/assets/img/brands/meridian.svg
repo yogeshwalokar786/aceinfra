@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" width="240" height="80">
-  <circle cx="37" cy="40" r="19" fill="none" stroke="#0b111e" stroke-width="3"/>
-  <path d="M22,40 L52,40 M37,21 L37,59" stroke="#d4a843" stroke-width="2.5"/>
-  <text x="68" y="41" fill="#0b111e" font-family="Arial, sans-serif" font-size="18" font-weight="800" letter-spacing="1.5">MERIDIAN</text>
-  <text x="68" y="56" fill="#64748b" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="3.2">GREENS</text>
-</svg>
