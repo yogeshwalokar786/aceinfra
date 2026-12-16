@@ -334,16 +334,20 @@
         <i class="fa-regular fa-images"></i>
         <span>File Manager</span>
       </a>
+      <a href="{{ route('admin.profile') }}" class="adv-nav-link {{ request()->routeIs('admin.profile*') ? 'is-active' : '' }}">
+        <i class="fa-solid fa-user-gear"></i>
+        <span>Profile &amp; Password</span>
+      </a>
     </nav>
 
     <div class="adv-sidebar-foot">
-      <div class="adv-user-card">
+      <a href="{{ route('admin.profile') }}" class="adv-user-card text-decoration-none">
         <span class="adv-avatar">{{ strtoupper(substr(session('admin_name', 'AI'), 0, 2)) }}</span>
         <div class="adv-user-meta">
           <strong>{{ session('admin_name', 'Ace Infra Admin') }}</strong>
           <span>{{ session('admin_email') }}</span>
         </div>
-      </div>
+      </a>
     </div>
   </aside>
 

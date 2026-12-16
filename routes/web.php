@@ -19,6 +19,9 @@ Route::prefix('admin')->group(function () {
     Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('admin.login');
     Route::post('/login', [AdminAuthController::class, 'login'])->name('admin.login.submit');
     Route::get('/dashboard', [AdminAuthController::class, 'dashboard'])->name('admin.dashboard');
+    Route::get('/profile', [AdminAuthController::class, 'profile'])->name('admin.profile');
+    Route::put('/profile', [AdminAuthController::class, 'updateProfile'])->name('admin.profile.update');
+    Route::put('/password', [AdminAuthController::class, 'updatePassword'])->name('admin.password.update');
     Route::post('/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
 
     Route::get('/media', [AdminMediaController::class, 'index'])->name('admin.media.index');
