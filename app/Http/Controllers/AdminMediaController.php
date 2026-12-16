@@ -31,13 +31,9 @@ class AdminMediaController extends Controller
             'title' => ['required', 'string', 'max:255'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'image_path' => ['nullable', 'string', 'max:255'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ]);
 
         $imagePath = trim((string) ($data['image_path'] ?? '')) ?: 'assets/img/press-placeholder.svg';
-        if ($request->hasFile('image')) {
-            $imagePath = $this->uploadImage($request->file('image'));
-        }
 
         PressClipping::create([
             'publication' => trim($data['publication']),
@@ -62,14 +58,9 @@ class AdminMediaController extends Controller
             'title' => ['required', 'string', 'max:255'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'image_path' => ['nullable', 'string', 'max:255'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ]);
 
         $imagePath = trim((string) ($data['image_path'] ?? '')) ?: $clipping->image;
-        if ($request->hasFile('image')) {
-            $this->deleteUploadedImage($clipping->image);
-            $imagePath = $this->uploadImage($request->file('image'));
-        }
 
         $clipping->update([
             'publication' => trim($data['publication']),

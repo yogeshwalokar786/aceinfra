@@ -118,13 +118,12 @@
             <div class="mb-0">
               <label class="form-label small text-secondary">Cutout Image</label>
               <input type="hidden" name="image_path" id="addImagePath" value="assets/img/press-placeholder.svg" />
-              <div class="d-flex align-items-center gap-3 mb-2">
+              <div class="d-flex align-items-center gap-3">
                 <img id="addImagePreview" src="{{ asset('assets/img/press-placeholder.svg') }}" alt="Preview" style="width:76px;height:52px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.12);" />
                 <button type="button" class="adv-btn-ghost flex-fill justify-content-center" onclick="pickForField('addImagePath', 'addImagePreview')">
                   <i class="fa-regular fa-images text-warning"></i> Choose / Crop via File Manager
                 </button>
               </div>
-              <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm bg-dark text-white border-secondary" />
             </div>
           </div>
           <div class="modal-footer border-top" style="border-color:rgba(255,255,255,0.08)!important;">
@@ -169,13 +168,12 @@
             <div class="mb-0">
               <label class="form-label small text-secondary">Cutout Image</label>
               <input type="hidden" name="image_path" id="editImagePath" value="" />
-              <div class="d-flex align-items-center gap-3 mb-2">
+              <div class="d-flex align-items-center gap-3">
                 <img id="editImagePreview" src="" alt="Preview" style="width:76px;height:52px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.12);" />
                 <button type="button" class="adv-btn-ghost flex-fill justify-content-center" onclick="pickForField('editImagePath', 'editImagePreview')">
                   <i class="fa-regular fa-images text-warning"></i> Choose / Crop via File Manager
                 </button>
               </div>
-              <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm bg-dark text-white border-secondary" />
             </div>
           </div>
           <div class="modal-footer border-top" style="border-color:rgba(255,255,255,0.08)!important;">
