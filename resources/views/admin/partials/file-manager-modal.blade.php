@@ -16,14 +16,8 @@
       <div class="modal-body p-4">
         <!-- Tab 1: Library -->
         <div id="fmLibraryPane">
-          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-            <div class="d-flex gap-2 flex-wrap" id="fmFolderFilters">
-              <button type="button" class="btn btn-sm btn-warning text-dark fw-bold fm-folder-btn" data-folder="all">All</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary text-white fm-folder-btn" data-folder="assets/img/press">Press</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary text-white fm-folder-btn" data-folder="assets/img">Site Images</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary text-white fm-folder-btn" data-folder="assets/img/brands">Brands</button>
-            </div>
-            <input type="text" id="fmSearchInput" class="form-control form-control-sm bg-dark text-white border-secondary" style="max-width:240px;" placeholder="Search filename..." />
+          <div class="d-flex align-items-center justify-content-end mb-3">
+            <input type="text" id="fmSearchInput" class="form-control form-control-sm bg-dark text-white border-secondary" style="max-width:260px;" placeholder="Search filename..." />
           </div>
 
           <div id="fmFilesGrid" class="row g-3"></div>

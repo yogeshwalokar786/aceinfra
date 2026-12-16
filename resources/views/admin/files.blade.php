@@ -15,14 +15,8 @@
   </div>
 
   <div class="adv-panel p-4">
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-      <div class="d-flex gap-2 flex-wrap">
-        <button type="button" class="btn btn-sm btn-warning text-dark fw-bold page-fm-folder" data-folder="all">All Files</button>
-        <button type="button" class="btn btn-sm btn-outline-secondary text-white page-fm-folder" data-folder="assets/img/press">Press</button>
-        <button type="button" class="btn btn-sm btn-outline-secondary text-white page-fm-folder" data-folder="assets/img">Site Images</button>
-        <button type="button" class="btn btn-sm btn-outline-secondary text-white page-fm-folder" data-folder="assets/img/brands">Brands</button>
-      </div>
-      <input type="text" id="pageFmSearch" class="form-control form-control-sm bg-dark text-white border-secondary" style="max-width:250px;" placeholder="Filter by filename..." />
+    <div class="d-flex align-items-center justify-content-end mb-3">
+      <input type="text" id="pageFmSearch" class="form-control form-control-sm bg-dark text-white border-secondary" style="max-width:280px;" placeholder="Filter by filename..." />
     </div>
 
     <div id="pageFmGrid" class="row g-3"></div>
@@ -34,16 +28,13 @@
   window.renderPageFileManager = function () {
     var grid = document.getElementById('pageFmGrid');
     if (!grid) return;
-    var activeFolder = document.querySelector('.page-fm-folder.btn-warning')?.getAttribute('data-folder') || 'all';
     var q = (document.getElementById('pageFmSearch')?.value || '').trim().toLowerCase();
 
     fetch("{{ route('admin.files.list') }}")
       .then(function (r) { return r.json(); })
       .then(function (res) {
         var files = (res.files || []).filter(function (f) {
-          var okFolder = activeFolder === 'all' || f.folder === activeFolder;
-          var okQ = !q || f.name.toLowerCase().includes(q) || f.path.toLowerCase().includes(q);
-          return okFolder && okQ;
+          return !q || f.name.toLowerCase().includes(q) || f.path.toLowerCase().includes(q);
         });
         if (!files.length) {
           grid.innerHTML = '<div class="col-12 text-center text-secondary py-5">No images found.</div>';

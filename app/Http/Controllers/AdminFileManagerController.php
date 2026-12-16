@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\PressClipping;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
@@ -159,6 +160,7 @@ class AdminFileManagerController extends Controller
         }
 
         File::delete($full);
+        PressClipping::where('image', $rel)->update(['image' => 'assets/img/press-placeholder.svg']);
 
         return response()->json(['success' => true]);
     }

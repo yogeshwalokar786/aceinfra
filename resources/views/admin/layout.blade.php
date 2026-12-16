@@ -442,10 +442,9 @@
       }
 
       function renderLibrary() {
-        var folder = document.querySelector('.fm-folder-btn.btn-warning')?.getAttribute('data-folder') || 'all';
         var q = (document.getElementById('fmSearchInput')?.value || '').trim().toLowerCase();
         var list = cachedFiles.filter(function (f) {
-          return (folder === 'all' || f.folder === folder) && (!q || f.name.toLowerCase().includes(q));
+          return !q || f.name.toLowerCase().includes(q);
         });
         if (!list.length) {
           grid.innerHTML = '<div class="col-12 text-center text-secondary py-4">No images found in this folder.</div>';

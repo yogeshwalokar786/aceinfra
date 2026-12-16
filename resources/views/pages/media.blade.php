@@ -66,7 +66,10 @@
       <div class="row g-4" id="pressClippingsGrid">
         @foreach ($clippings as $clip)
           <div class="col-lg-4 col-md-6 press-item" data-pub="{{ $clip->publication }}">
-            @php $clipImg = asset($clip->image ?: 'assets/img/press-placeholder.svg'); @endphp
+            @php
+              $rawImg = $clip->image ?: 'assets/img/press-placeholder.svg';
+              $clipImg = asset(file_exists(public_path($rawImg)) ? $rawImg : 'assets/img/press-placeholder.svg');
+            @endphp
             <article class="press-card" data-img="{{ $clipImg }}" data-title="{{ $clip->title }}" data-pub="{{ $clip->publication }}" data-date="{{ $clip->published_date }}">
               <div class="press-card-img">
                 <img src="{{ $clipImg }}" alt="{{ $clip->title }}" loading="lazy" />
