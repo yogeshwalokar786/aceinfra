@@ -292,8 +292,76 @@
       vertical-align: middle;
       font-size: 13.5px;
       color: #1e293b;
+      transition: background 0.15s ease;
+    }
+    .adv-table tbody tr:hover td {
+      background: #fffdf7;
     }
     .adv-table tr:last-child td { border-bottom: 0; }
+
+    /* Polished Form Controls & Modals */
+    .modal-content {
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 18px !important;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.18) !important;
+      overflow: hidden;
+    }
+    .modal-header {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      padding: 18px 24px !important;
+    }
+    .modal-footer {
+      background: #f8fafc;
+      padding: 14px 24px !important;
+    }
+    .form-label {
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.03em;
+      color: #334155 !important;
+      margin-bottom: 6px;
+    }
+    .form-control,
+    .form-select {
+      background-color: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #0f172a;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .form-control:hover,
+    .form-select:hover {
+      border-color: #94a3b8;
+    }
+    .form-control:focus,
+    .form-select:focus {
+      background-color: #ffffff;
+      border-color: #c9a227;
+      box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.16);
+      color: #0f172a;
+    }
+    .form-control-sm,
+    .form-select-sm {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+    .form-check-input:checked {
+      background-color: #c9a227;
+      border-color: #c9a227;
+    }
+    .adv-btn-gold {
+      box-shadow: 0 6px 18px rgba(201, 162, 39, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .adv-btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(201, 162, 39, 0.35);
+      color: #0b0c10;
+    }
     @media (max-width: 991px) {
       .adv-sidebar {
         position: fixed;
