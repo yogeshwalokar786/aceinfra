@@ -113,11 +113,15 @@
             <div class="row g-3 mb-3">
               <div class="col-sm-6">
                 <label class="form-label small text-secondary">Department *</label>
-                <select name="department" class="form-select" required>
+                <select name="department" class="form-select dept-select" data-custom-target="addCustomDeptWrap" required>
                   @foreach ($departments as $k => $lbl)
                     <option value="{{ $k }}">{{ $lbl }}</option>
                   @endforeach
+                  <option value="__custom__">+ Add New Department...</option>
                 </select>
+                <div id="addCustomDeptWrap" class="mt-2 d-none">
+                  <input type="text" name="custom_department" class="form-control form-control-sm" placeholder="Enter new department name" />
+                </div>
               </div>
               <div class="col-sm-6">
                 <label class="form-label small text-secondary">Employment Type *</label>
@@ -172,11 +176,15 @@
             <div class="row g-3 mb-3">
               <div class="col-sm-6">
                 <label class="form-label small text-secondary">Department *</label>
-                <select id="editJobDept" name="department" class="form-select" required>
+                <select id="editJobDept" name="department" class="form-select dept-select" data-custom-target="editCustomDeptWrap" required>
                   @foreach ($departments as $k => $lbl)
                     <option value="{{ $k }}">{{ $lbl }}</option>
                   @endforeach
+                  <option value="__custom__">+ Add New Department...</option>
                 </select>
+                <div id="editCustomDeptWrap" class="mt-2 d-none">
+                  <input type="text" name="custom_department" class="form-control form-control-sm" placeholder="Enter new department name" />
+                </div>
               </div>
               <div class="col-sm-6">
                 <label class="form-label small text-secondary">Employment Type *</label>
@@ -215,12 +223,29 @@
 
 @push('scripts')
 <script>
+  document.querySelectorAll('.dept-select').forEach(function (sel) {
+    sel.addEventListener('change', function () {
+      var wrap = document.getElementById(sel.getAttribute('data-custom-target'));
+      if (!wrap) return;
+      var inp = wrap.querySelector('input');
+      if (sel.value === '__custom__') {
+        wrap.classList.remove('d-none');
+        if (inp) { inp.required = true; inp.focus(); }
+      } else {
+        wrap.classList.add('d-none');
+        if (inp) { inp.required = false; inp.value = ''; }
+      }
+    });
+  });
+
   document.querySelectorAll('.edit-job-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var id = btn.getAttribute('data-id');
       document.getElementById('editJobForm').action = "{{ url('/admin/careers') }}/" + id;
       document.getElementById('editJobTitle').value = btn.getAttribute('data-title') || '';
-      document.getElementById('editJobDept').value = btn.getAttribute('data-dept') || 'engineering';
+      var deptSel = document.getElementById('editJobDept');
+      deptSel.value = btn.getAttribute('data-dept') || 'engineering';
+      deptSel.dispatchEvent(new Event('change'));
       document.getElementById('editJobDesc').value = btn.getAttribute('data-desc') || '';
       document.getElementById('editJobType').value = btn.getAttribute('data-type') || 'Full-Time';
       document.getElementById('editJobLoc').value = btn.getAttribute('data-loc') || '';

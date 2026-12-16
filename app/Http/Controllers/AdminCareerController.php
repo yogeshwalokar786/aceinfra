@@ -24,10 +24,16 @@ class AdminCareerController extends Controller
         }
 
         $careers = Career::orderBy('sort_order')->orderByDesc('id')->get();
+        $departments = $this->departments;
+        foreach ($careers as $c) {
+            if ($c->department && $c->department_label && ! isset($departments[$c->department])) {
+                $departments[$c->department] = $c->department_label;
+            }
+        }
 
         return view('admin.careers', [
             'careers' => $careers,
-            'departments' => $this->departments,
+            'departments' => $departments,
         ]);
     }
 
@@ -52,7 +58,8 @@ class AdminCareerController extends Controller
 
         $data = $request->validate([
             'title' => ['required', 'string', 'max:255'],
-            'department' => ['required', 'string', 'in:engineering,sales,legal,acquisition'],
+            'department' => ['required', 'string', 'max:100'],
+            'custom_department' => ['nullable', 'string', 'max:100'],
             'description' => ['required', 'string'],
             'employment_type' => ['required', 'string', 'max:80'],
             'location' => ['required', 'string', 'max:120'],
@@ -60,13 +67,13 @@ class AdminCareerController extends Controller
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
 
-        $dept = $data['department'];
-        $keywords = strtolower($data['title'] . ' ' . $data['location'] . ' ' . $dept);
+        [$dept, $deptLabel] = $this->resolveDepartment($data['department'], $data['custom_department'] ?? null);
+        $keywords = strtolower($data['title'] . ' ' . $data['location'] . ' ' . $deptLabel);
 
         Career::create([
             'title' => trim($data['title']),
             'department' => $dept,
-            'department_label' => $this->departments[$dept] ?? ucfirst($dept),
+            'department_label' => $deptLabel,
             'description' => trim($data['description']),
             'employment_type' => trim($data['employment_type']),
             'location' => trim($data['location']),
@@ -87,7 +94,8 @@ class AdminCareerController extends Controller
 
         $data = $request->validate([
             'title' => ['required', 'string', 'max:255'],
-            'department' => ['required', 'string', 'in:engineering,sales,legal,acquisition'],
+            'department' => ['required', 'string', 'max:100'],
+            'custom_department' => ['nullable', 'string', 'max:100'],
             'description' => ['required', 'string'],
             'employment_type' => ['required', 'string', 'max:80'],
             'location' => ['required', 'string', 'max:120'],
@@ -95,13 +103,13 @@ class AdminCareerController extends Controller
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
 
-        $dept = $data['department'];
-        $keywords = strtolower($data['title'] . ' ' . $data['location'] . ' ' . $dept);
+        [$dept, $deptLabel] = $this->resolveDepartment($data['department'], $data['custom_department'] ?? null);
+        $keywords = strtolower($data['title'] . ' ' . $data['location'] . ' ' . $deptLabel);
 
         $career->update([
             'title' => trim($data['title']),
             'department' => $dept,
-            'department_label' => $this->departments[$dept] ?? ucfirst($dept),
+            'department_label' => $deptLabel,
             'description' => trim($data['description']),
             'employment_type' => trim($data['employment_type']),
             'location' => trim($data['location']),
@@ -155,5 +163,23 @@ class AdminCareerController extends Controller
         $application->delete();
 
         return redirect()->route('admin.applications.index')->with('success', 'Application deleted.');
+    }
+
+    private function resolveDepartment(string $selected, ?string $custom): array
+    {
+        if ($selected === '__custom__' && trim((string) $custom) !== '') {
+            $label = trim((string) $custom);
+            $slug = Str::slug($label) ?: 'other';
+            return [$slug, $label];
+        }
+
+        if (isset($this->departments[$selected])) {
+            return [$selected, $this->departments[$selected]];
+        }
+
+        $existing = Career::where('department', $selected)->value('department_label');
+        $label = $existing ?: ucwords(str_replace(['-', '_'], ' ', $selected));
+
+        return [Str::slug($selected) ?: 'general', $label];
     }
 }

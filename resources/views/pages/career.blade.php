@@ -65,10 +65,9 @@
       <div class="career-toolbar">
         <div class="filter-bar mb-0" id="careerFilters">
           <button type="button" class="filter-btn active" data-dept="all">All Roles ({{ $careers->count() }})</button>
-          <button type="button" class="filter-btn" data-dept="engineering">Engineering</button>
-          <button type="button" class="filter-btn" data-dept="sales">Sales &amp; Advisory</button>
-          <button type="button" class="filter-btn" data-dept="legal">Legal &amp; RERA</button>
-          <button type="button" class="filter-btn" data-dept="acquisition">Land Acquisition</button>
+          @foreach ($careers->pluck('department_label', 'department')->unique() as $deptSlug => $deptLabel)
+            <button type="button" class="filter-btn" data-dept="{{ $deptSlug }}">{{ $deptLabel }}</button>
+          @endforeach
         </div>
         <div class="career-search-wrap">
           <i class="fa-solid fa-magnifying-glass"></i>
