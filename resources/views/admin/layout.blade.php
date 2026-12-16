@@ -16,8 +16,8 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: #0b0c10;
-      color: #f8fafc;
+      background: #f4f6f9;
+      color: #0f172a;
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       display: flex;
     }
@@ -178,14 +178,14 @@
       display: flex;
       flex-direction: column;
       min-height: 100vh;
-      background: radial-gradient(circle at 85% 0%, rgba(201, 162, 39, 0.06), transparent 40%), #0b0c10;
+      background: #f4f6f9;
     }
     .adv-topbar {
       height: 68px;
       padding: 0 28px;
-      background: rgba(15, 17, 23, 0.78);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e2e8f0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -200,14 +200,14 @@
       gap: 10px;
       font-size: 14px;
       font-weight: 700;
-      color: #f8fafc;
+      color: #0f172a;
     }
     .adv-crumb-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: #c9a227;
-      box-shadow: 0 0 10px rgba(201, 162, 39, 0.7);
+      box-shadow: 0 0 8px rgba(201, 162, 39, 0.55);
     }
     .adv-top-actions {
       display: flex;
@@ -220,9 +220,9 @@
       gap: 7px;
       padding: 8px 14px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(255, 255, 255, 0.03);
-      color: #cbd5e1;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
       font-size: 12.5px;
       font-weight: 600;
       text-decoration: none;
@@ -230,9 +230,9 @@
       transition: all 0.2s ease;
     }
     .adv-btn-ghost:hover {
-      border-color: rgba(201, 162, 39, 0.45);
-      color: #ffffff;
-      background: rgba(201, 162, 39, 0.08);
+      border-color: #c9a227;
+      color: #0f172a;
+      background: #fffdf5;
     }
     .adv-btn-gold {
       display: inline-flex;
@@ -251,13 +251,11 @@
     .adv-main {
       flex: 1;
       padding: 28px;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 26px 26px;
     }
     .adv-footer {
       padding: 16px 28px;
-      background: rgba(15, 17, 23, 0.6);
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
       font-size: 12px;
       color: #64748b;
       display: flex;
@@ -266,11 +264,12 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-    .adv-footer strong { color: #cbd5e1; font-weight: 600; }
+    .adv-footer strong { color: #0f172a; font-weight: 700; }
     .adv-panel {
-      background: #0f1117;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
       overflow: hidden;
     }
     .adv-table {
@@ -284,15 +283,15 @@
       letter-spacing: 0.08em;
       color: #64748b;
       padding: 14px 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      background: rgba(255, 255, 255, 0.015);
+      border-bottom: 1px solid #e2e8f0;
+      background: #f8fafc;
     }
     .adv-table td {
       padding: 14px 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid #f1f5f9;
       vertical-align: middle;
       font-size: 13.5px;
-      color: #e2e8f0;
+      color: #1e293b;
     }
     .adv-table tr:last-child td { border-bottom: 0; }
     @media (max-width: 991px) {
@@ -455,15 +454,15 @@
             ? '<button type="button" class="btn btn-sm btn-warning text-dark fw-bold flex-fill fm-pick-btn" data-path="' + f.path + '" data-url="' + f.url + '">Select</button>'
             : '<button type="button" class="btn btn-sm btn-outline-light flex-fill" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' + f.path + '\')">Copy Path</button>';
           return '<div class="col-6 col-md-4 col-lg-3">' +
-            '<div class="p-2 rounded-3 h-100 d-flex flex-column" style="background:#18191c;border:1px solid rgba(255,255,255,0.08);">' +
-              '<div class="rounded-2 overflow-hidden mb-2" style="aspect-ratio:16/10;background:#0b0c10;">' +
+            '<div class="p-2 rounded-3 h-100 d-flex flex-column" style="background:#f8fafc;border:1px solid #e2e8f0;">' +
+              '<div class="rounded-2 overflow-hidden mb-2" style="aspect-ratio:16/10;background:#e2e8f0;">' +
                 '<img src="' + f.url + '" alt="' + f.name + '" style="width:100%;height:100%;object-fit:cover;" loading="lazy" />' +
               '</div>' +
-              '<div class="small fw-semibold text-truncate mb-1" title="' + f.path + '">' + f.name + '</div>' +
+              '<div class="small fw-semibold text-truncate text-dark mb-1" title="' + f.path + '">' + f.name + '</div>' +
               '<div class="text-secondary mb-2" style="font-size:11px;">' + f.size + '</div>' +
               '<div class="d-flex gap-1 mt-auto">' +
                 selectBtn +
-                '<button type="button" class="btn btn-sm btn-outline-secondary text-white fm-crop-existing-btn" data-path="' + f.path + '" data-url="' + f.url + '" title="Crop"><i class="fa-solid fa-crop-simple"></i></button>' +
+                '<button type="button" class="btn btn-sm btn-outline-secondary fm-crop-existing-btn" data-path="' + f.path + '" data-url="' + f.url + '" title="Crop"><i class="fa-solid fa-crop-simple"></i></button>' +
                 '<button type="button" class="btn btn-sm btn-outline-danger fm-del-btn" data-path="' + f.path + '" title="Delete"><i class="fa-regular fa-trash-can"></i></button>' +
               '</div>' +
             '</div>' +

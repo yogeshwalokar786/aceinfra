@@ -89,44 +89,44 @@
   <!-- Add Modal -->
   <div class="modal fade" id="addClippingModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content" style="background:#0f1117; color:#fff; border:1px solid rgba(255,255,255,0.12); border-radius:16px;">
-        <div class="modal-header border-bottom" style="border-color:rgba(255,255,255,0.08)!important;">
+      <div class="modal-content" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-radius:16px;">
+        <div class="modal-header border-bottom" style="border-color:#e2e8f0!important;">
           <h5 class="modal-title fs-6 fw-bold">Add Press Clipping</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
-        <form method="POST" action="{{ route('admin.media.store') }}" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('admin.media.store') }}">
           @csrf
           <div class="modal-body p-4">
             <div class="mb-3">
               <label class="form-label small text-secondary">Publication *</label>
-              <input type="text" name="publication" class="form-control bg-dark text-white border-secondary" placeholder="e.g. The Times of India" required />
+              <input type="text" name="publication" class="form-control" placeholder="e.g. The Times of India" required />
             </div>
             <div class="row g-3 mb-3">
               <div class="col-sm-7">
                 <label class="form-label small text-secondary">Published Date *</label>
-                <input type="text" name="published_date" class="form-control bg-dark text-white border-secondary" placeholder="e.g. 16 December 2026" required />
+                <input type="text" name="published_date" class="form-control" placeholder="e.g. 16 December 2026" required />
               </div>
               <div class="col-sm-5">
                 <label class="form-label small text-secondary">Sort Order</label>
-                <input type="number" name="sort_order" value="0" min="0" class="form-control bg-dark text-white border-secondary" />
+                <input type="number" name="sort_order" value="0" min="0" class="form-control" />
               </div>
             </div>
             <div class="mb-3">
               <label class="form-label small text-secondary">Headline / Title *</label>
-              <input type="text" name="title" class="form-control bg-dark text-white border-secondary" placeholder="Headline or publication summary" required />
+              <input type="text" name="title" class="form-control" placeholder="Headline or publication summary" required />
             </div>
             <div class="mb-0">
               <label class="form-label small text-secondary">Cutout Image</label>
               <input type="hidden" name="image_path" id="addImagePath" value="assets/img/press-placeholder.svg" />
               <div class="d-flex align-items-center gap-3">
-                <img id="addImagePreview" src="{{ asset('assets/img/press-placeholder.svg') }}" alt="Preview" style="width:76px;height:52px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.12);" />
+                <img id="addImagePreview" src="{{ asset('assets/img/press-placeholder.svg') }}" alt="Preview" style="width:76px;height:52px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;" />
                 <button type="button" class="adv-btn-ghost flex-fill justify-content-center" onclick="pickForField('addImagePath', 'addImagePreview')">
                   <i class="fa-regular fa-images text-warning"></i> Choose / Crop via File Manager
                 </button>
               </div>
             </div>
           </div>
-          <div class="modal-footer border-top" style="border-color:rgba(255,255,255,0.08)!important;">
+          <div class="modal-footer border-top" style="border-color:#e2e8f0!important;">
             <button type="button" class="adv-btn-ghost" data-bs-dismiss="modal">Cancel</button>
             <button type="submit" class="adv-btn-gold">Save Clipping</button>
           </div>
@@ -138,45 +138,45 @@
   <!-- Edit Modal -->
   <div class="modal fade" id="editClippingModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content" style="background:#0f1117; color:#fff; border:1px solid rgba(255,255,255,0.12); border-radius:16px;">
-        <div class="modal-header border-bottom" style="border-color:rgba(255,255,255,0.08)!important;">
+      <div class="modal-content" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0; border-radius:16px;">
+        <div class="modal-header border-bottom" style="border-color:#e2e8f0!important;">
           <h5 class="modal-title fs-6 fw-bold">Edit Press Clipping</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
-        <form id="editClippingForm" method="POST" action="" enctype="multipart/form-data">
+        <form id="editClippingForm" method="POST" action="">
           @csrf
           @method('PUT')
           <div class="modal-body p-4">
             <div class="mb-3">
               <label class="form-label small text-secondary">Publication *</label>
-              <input type="text" id="editPub" name="publication" class="form-control bg-dark text-white border-secondary" required />
+              <input type="text" id="editPub" name="publication" class="form-control" required />
             </div>
             <div class="row g-3 mb-3">
               <div class="col-sm-7">
                 <label class="form-label small text-secondary">Published Date *</label>
-                <input type="text" id="editDate" name="published_date" class="form-control bg-dark text-white border-secondary" required />
+                <input type="text" id="editDate" name="published_date" class="form-control" required />
               </div>
               <div class="col-sm-5">
                 <label class="form-label small text-secondary">Sort Order</label>
-                <input type="number" id="editOrder" name="sort_order" min="0" class="form-control bg-dark text-white border-secondary" />
+                <input type="number" id="editOrder" name="sort_order" min="0" class="form-control" />
               </div>
             </div>
             <div class="mb-3">
               <label class="form-label small text-secondary">Headline / Title *</label>
-              <input type="text" id="editTitle" name="title" class="form-control bg-dark text-white border-secondary" required />
+              <input type="text" id="editTitle" name="title" class="form-control" required />
             </div>
             <div class="mb-0">
               <label class="form-label small text-secondary">Cutout Image</label>
               <input type="hidden" name="image_path" id="editImagePath" value="" />
               <div class="d-flex align-items-center gap-3">
-                <img id="editImagePreview" src="" alt="Preview" style="width:76px;height:52px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.12);" />
+                <img id="editImagePreview" src="" alt="Preview" style="width:76px;height:52px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;" />
                 <button type="button" class="adv-btn-ghost flex-fill justify-content-center" onclick="pickForField('editImagePath', 'editImagePreview')">
                   <i class="fa-regular fa-images text-warning"></i> Choose / Crop via File Manager
                 </button>
               </div>
             </div>
           </div>
-          <div class="modal-footer border-top" style="border-color:rgba(255,255,255,0.08)!important;">
+          <div class="modal-footer border-top" style="border-color:#e2e8f0!important;">
             <button type="button" class="adv-btn-ghost" data-bs-dismiss="modal">Cancel</button>
             <button type="submit" class="adv-btn-gold">Update Clipping</button>
           </div>
