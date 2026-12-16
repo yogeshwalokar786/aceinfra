@@ -138,17 +138,10 @@
               <label class="form-label small text-secondary">Description *</label>
               <textarea name="description" class="form-control" rows="3" required></textarea>
             </div>
-            <div class="row g-3 align-items-center">
-              <div class="col-sm-6">
-                <label class="form-label small text-secondary">Sort Order</label>
-                <input type="number" name="sort_order" value="0" min="0" class="form-control" />
-              </div>
-              <div class="col-sm-6 pt-3">
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" name="is_active" id="addJobActive" checked />
-                  <label class="form-check-label small fw-semibold" for="addJobActive">Active on Website</label>
-                </div>
-              </div>
+            <input type="hidden" name="sort_order" value="0" />
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="is_active" id="addJobActive" checked />
+              <label class="form-check-label small fw-semibold" for="addJobActive">Active on Website</label>
             </div>
           </div>
           <div class="modal-footer border-top" style="border-color:#e2e8f0!important;">
@@ -204,17 +197,10 @@
               <label class="form-label small text-secondary">Description *</label>
               <textarea id="editJobDesc" name="description" class="form-control" rows="3" required></textarea>
             </div>
-            <div class="row g-3 align-items-center">
-              <div class="col-sm-6">
-                <label class="form-label small text-secondary">Sort Order</label>
-                <input type="number" id="editJobOrder" name="sort_order" min="0" class="form-control" />
-              </div>
-              <div class="col-sm-6 pt-3">
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" name="is_active" id="editJobActive" />
-                  <label class="form-check-label small fw-semibold" for="editJobActive">Active on Website</label>
-                </div>
-              </div>
+            <input type="hidden" id="editJobOrder" name="sort_order" value="0" />
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="is_active" id="editJobActive" />
+              <label class="form-check-label small fw-semibold" for="editJobActive">Active on Website</label>
             </div>
           </div>
           <div class="modal-footer border-top" style="border-color:#e2e8f0!important;">
