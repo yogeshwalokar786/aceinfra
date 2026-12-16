@@ -12,25 +12,15 @@
     <div class="container d-flex align-items-center justify-content-between">
       <div class="d-flex align-items-center gap-3">
         <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra" style="height:36px; width:auto;" />
-        <span class="badge text-dark" style="background:#c9a227;">Admin Panel</span>
+        <span class="badge text-dark" style="background:#c9a227;">Dashboard</span>
       </div>
-      <div class="d-flex align-items-center gap-3">
-        <span class="small text-white-50 d-none d-sm-inline">{{ session('admin_email') }}</span>
-        <form method="POST" action="{{ route('admin.logout') }}" class="m-0">
-          @csrf
-          <button type="submit" class="btn btn-sm btn-outline-light">Logout <i class="fa-solid fa-right-from-bracket ms-1"></i></button>
-        </form>
-      </div>
+      <form method="POST" action="{{ route('admin.logout') }}" class="m-0">
+        @csrf
+        <button type="submit" class="btn btn-sm btn-outline-light">Logout <i class="fa-solid fa-right-from-bracket ms-1"></i></button>
+      </form>
     </div>
   </nav>
 
-  <main class="container py-5">
-    <div class="p-4 rounded-4" style="background:#202227; border:1px solid rgba(255,255,255,0.1);">
-      <div class="small text-uppercase fw-bold mb-1" style="color:#c9a227; letter-spacing:0.1em;">Welcome Back</div>
-      <h1 class="h3 fw-bold mb-2">{{ session('admin_name') }}</h1>
-      <p class="text-white-50 mb-4">You are signed in as <strong>{{ session('admin_role') }}</strong>.</p>
-      <a href="{{ route('home') }}" class="btn fw-semibold" style="background:#c9a227; color:#18191c;">View Live Website</a>
-    </div>
-  </main>
+  <main class="container py-5"></main>
 </body>
 </html>
