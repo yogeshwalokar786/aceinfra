@@ -77,9 +77,9 @@
       <div class="row g-4" id="pressClippingsGrid">
         @foreach ($clippings as $clip)
           <div class="col-lg-4 col-md-6 press-item" data-pub="{{ $clip->publication }}">
-            <article class="press-card" data-img="{{ asset($clip->image) }}" data-title="{{ $clip->title }}" data-pub="{{ $clip->publication }}" data-date="{{ $clip->published_date }}">
+            <article class="press-card" data-img="{{ asset('assets/img/press-placeholder.svg') }}" data-title="{{ $clip->title }}" data-pub="{{ $clip->publication }}" data-date="{{ $clip->published_date }}">
               <div class="press-card-img">
-                <img src="{{ asset($clip->image) }}" alt="{{ $clip->title }}" loading="lazy" />
+                <img src="{{ asset('assets/img/press-placeholder.svg') }}" alt="{{ $clip->title }}" loading="lazy" />
                 <span class="press-zoom-badge"><i class="fa-solid fa-magnifying-glass-plus"></i> Read Cutout</span>
               </div>
               <div class="press-card-body">
