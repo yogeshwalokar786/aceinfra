@@ -30,10 +30,11 @@ class AdminMediaController extends Controller
             'published_date' => ['required', 'string', 'max:60'],
             'title' => ['required', 'string', 'max:255'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
+            'image_path' => ['nullable', 'string', 'max:255'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ]);
 
-        $imagePath = 'assets/img/press-placeholder.svg';
+        $imagePath = trim((string) ($data['image_path'] ?? '')) ?: 'assets/img/press-placeholder.svg';
         if ($request->hasFile('image')) {
             $imagePath = $this->uploadImage($request->file('image'));
         }
@@ -60,10 +61,11 @@ class AdminMediaController extends Controller
             'published_date' => ['required', 'string', 'max:60'],
             'title' => ['required', 'string', 'max:255'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
+            'image_path' => ['nullable', 'string', 'max:255'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ]);
 
-        $imagePath = $clipping->image;
+        $imagePath = trim((string) ($data['image_path'] ?? '')) ?: $clipping->image;
         if ($request->hasFile('image')) {
             $this->deleteUploadedImage($clipping->image);
             $imagePath = $this->uploadImage($request->file('image'));

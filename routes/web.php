@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminAuthController;
+use App\Http\Controllers\AdminFileManagerController;
 use App\Http\Controllers\AdminMediaController;
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
@@ -24,4 +25,10 @@ Route::prefix('admin')->group(function () {
     Route::post('/media', [AdminMediaController::class, 'store'])->name('admin.media.store');
     Route::put('/media/{clipping}', [AdminMediaController::class, 'update'])->name('admin.media.update');
     Route::delete('/media/{clipping}', [AdminMediaController::class, 'destroy'])->name('admin.media.destroy');
+
+    Route::get('/files', [AdminFileManagerController::class, 'index'])->name('admin.files.index');
+    Route::get('/files/list', [AdminFileManagerController::class, 'list'])->name('admin.files.list');
+    Route::post('/files/upload', [AdminFileManagerController::class, 'upload'])->name('admin.files.upload');
+    Route::post('/files/crop', [AdminFileManagerController::class, 'crop'])->name('admin.files.crop');
+    Route::delete('/files', [AdminFileManagerController::class, 'destroy'])->name('admin.files.destroy');
 });

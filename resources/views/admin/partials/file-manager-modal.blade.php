@@ -1,0 +1,97 @@
+<!-- Reusable File Manager & Image Cropper Modal -->
+<div class="modal fade" id="globalFileManagerModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content" style="background:#0f1117; color:#f8fafc; border:1px solid rgba(255,255,255,0.12); border-radius:18px;">
+      <div class="modal-header border-bottom py-3 px-4" style="border-color:rgba(255,255,255,0.08)!important;">
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+          <h5 class="modal-title fs-6 fw-bold mb-0"><i class="fa-regular fa-images text-warning me-2"></i>File Manager &amp; Image Cropper</h5>
+          <div class="btn-group btn-group-sm" role="group">
+            <button type="button" class="btn btn-outline-warning active" id="fmTabLibraryBtn">Media Library</button>
+            <button type="button" class="btn btn-outline-warning" id="fmTabUploadBtn">Upload &amp; Crop</button>
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body p-4">
+        <!-- Tab 1: Library -->
+        <div id="fmLibraryPane">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+            <div class="d-flex gap-2 flex-wrap" id="fmFolderFilters">
+              <button type="button" class="btn btn-sm btn-warning text-dark fw-bold fm-folder-btn" data-folder="all">All</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary text-white fm-folder-btn" data-folder="assets/img/press">Press</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary text-white fm-folder-btn" data-folder="assets/img">Site Images</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary text-white fm-folder-btn" data-folder="assets/img/brands">Brands</button>
+            </div>
+            <input type="text" id="fmSearchInput" class="form-control form-control-sm bg-dark text-white border-secondary" style="max-width:240px;" placeholder="Search filename..." />
+          </div>
+
+          <div id="fmFilesGrid" class="row g-3"></div>
+        </div>
+
+        <!-- Tab 2: Upload & Crop -->
+        <div id="fmCropPane" class="d-none">
+          <div class="row g-4">
+            <div class="col-lg-8">
+              <div id="fmDropZone" class="p-4 rounded-3 text-center mb-3" style="border:2px dashed rgba(201,162,39,0.4); background:#18191c; cursor:pointer;">
+                <input type="file" id="fmFileInput" accept=".jpg,.jpeg,.png,.webp" class="d-none" />
+                <i class="fa-solid fa-cloud-arrow-up fs-3 text-warning mb-2"></i>
+                <div class="fw-semibold small">Click to choose an image to upload &amp; crop</div>
+                <div class="text-secondary" style="font-size:11.5px;">JPG, PNG, WebP (Max 8 MB)</div>
+              </div>
+
+              <div id="fmCropCanvasWrap" class="d-none rounded-3 overflow-hidden" style="background:#000; max-height:420px;">
+                <img id="fmCropTarget" src="" alt="Crop preview" style="max-width:100%; display:block;" />
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="p-3 rounded-3" style="background:#18191c; border:1px solid rgba(255,255,255,0.08);">
+                <div class="small fw-bold text-uppercase text-warning mb-3" style="letter-spacing:0.08em;">Crop &amp; Save Options</div>
+
+                <div class="mb-3">
+                  <label class="form-label small text-secondary mb-1">Aspect Ratio</label>
+                  <div class="d-flex flex-wrap gap-1">
+                    <button type="button" class="btn btn-sm btn-outline-light fm-ratio-btn active" data-ratio="NaN">Free</button>
+                    <button type="button" class="btn btn-sm btn-outline-light fm-ratio-btn" data-ratio="1.7777">16:9</button>
+                    <button type="button" class="btn btn-sm btn-outline-light fm-ratio-btn" data-ratio="1.4285">10:7</button>
+                    <button type="button" class="btn btn-sm btn-outline-light fm-ratio-btn" data-ratio="1">1:1</button>
+                    <button type="button" class="btn btn-sm btn-outline-light fm-ratio-btn" data-ratio="1.3333">4:3</button>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label small text-secondary mb-1">Transform</label>
+                  <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary text-white flex-fill" id="fmRotateLeft"><i class="fa-solid fa-rotate-left"></i></button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary text-white flex-fill" id="fmRotateRight"><i class="fa-solid fa-rotate-right"></i></button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary text-white flex-fill" id="fmFlipX"><i class="fa-solid fa-left-right"></i></button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary text-white flex-fill" id="fmResetCrop"><i class="fa-solid fa-arrows-rotate"></i></button>
+                  </div>
+                </div>
+
+                <div class="mb-3" id="fmFolderSelectWrap">
+                  <label class="form-label small text-secondary mb-1">Target Folder</label>
+                  <select id="fmTargetFolder" class="form-select form-select-sm bg-dark text-white border-secondary">
+                    <option value="assets/img/press">assets/img/press</option>
+                    <option value="assets/img">assets/img</option>
+                    <option value="assets/img/brands">assets/img/brands</option>
+                  </select>
+                </div>
+
+                <div class="d-grid gap-2">
+                  <button type="button" id="fmSaveNewBtn" class="adv-btn-gold justify-content-center" disabled>
+                    <i class="fa-solid fa-crop-simple"></i> Crop &amp; Save Image
+                  </button>
+                  <button type="button" id="fmOverwriteBtn" class="adv-btn-ghost justify-content-center d-none">
+                    <i class="fa-solid fa-floppy-disk"></i> Overwrite Original
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css" />
+  <meta name="csrf-token" content="{{ csrf_token() }}" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -329,6 +331,10 @@
         <i class="fa-regular fa-newspaper"></i>
         <span>Media &amp; Press</span>
       </a>
+      <a href="{{ route('admin.files.index') }}" class="adv-nav-link {{ request()->routeIs('admin.files.*') ? 'is-active' : '' }}">
+        <i class="fa-regular fa-images"></i>
+        <span>File Manager</span>
+      </a>
     </nav>
 
     <div class="adv-sidebar-foot">
@@ -377,7 +383,253 @@
     </footer>
   </div>
 
+  @include('admin.partials.file-manager-modal')
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
+  <script>
+    (function () {
+      var modalEl = document.getElementById('globalFileManagerModal');
+      if (!modalEl) return;
+
+      var csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+      var libPane = document.getElementById('fmLibraryPane');
+      var cropPane = document.getElementById('fmCropPane');
+      var tabLibBtn = document.getElementById('fmTabLibraryBtn');
+      var tabUploadBtn = document.getElementById('fmTabUploadBtn');
+      var grid = document.getElementById('fmFilesGrid');
+      var fileInput = document.getElementById('fmFileInput');
+      var dropZone = document.getElementById('fmDropZone');
+      var cropWrap = document.getElementById('fmCropCanvasWrap');
+      var cropImg = document.getElementById('fmCropTarget');
+      var saveNewBtn = document.getElementById('fmSaveNewBtn');
+      var overwriteBtn = document.getElementById('fmOverwriteBtn');
+      var folderWrap = document.getElementById('fmFolderSelectWrap');
+
+      var cropper = null;
+      var activeCallback = null;
+      var editingPath = null;
+      var editingName = 'image';
+      var flipScaleX = 1;
+      var cachedFiles = [];
+
+      function showTab(tab) {
+        if (tab === 'upload') {
+          libPane.classList.add('d-none');
+          cropPane.classList.remove('d-none');
+          tabLibBtn.classList.remove('active');
+          tabUploadBtn.classList.add('active');
+        } else {
+          cropPane.classList.add('d-none');
+          libPane.classList.remove('d-none');
+          tabUploadBtn.classList.remove('active');
+          tabLibBtn.classList.add('active');
+        }
+      }
+
+      function initCropper(src) {
+        if (cropper) { cropper.destroy(); cropper = null; }
+        cropImg.src = src;
+        cropWrap.classList.remove('d-none');
+        saveNewBtn.disabled = false;
+        flipScaleX = 1;
+        cropper = new Cropper(cropImg, {
+          viewMode: 1,
+          autoCropArea: 0.92,
+          responsive: true,
+          background: false
+        });
+      }
+
+      function renderLibrary() {
+        var folder = document.querySelector('.fm-folder-btn.btn-warning')?.getAttribute('data-folder') || 'all';
+        var q = (document.getElementById('fmSearchInput')?.value || '').trim().toLowerCase();
+        var list = cachedFiles.filter(function (f) {
+          return (folder === 'all' || f.folder === folder) && (!q || f.name.toLowerCase().includes(q));
+        });
+        if (!list.length) {
+          grid.innerHTML = '<div class="col-12 text-center text-secondary py-4">No images found in this folder.</div>';
+          return;
+        }
+        grid.innerHTML = list.map(function (f) {
+          var selectBtn = activeCallback
+            ? '<button type="button" class="btn btn-sm btn-warning text-dark fw-bold flex-fill fm-pick-btn" data-path="' + f.path + '" data-url="' + f.url + '">Select</button>'
+            : '<button type="button" class="btn btn-sm btn-outline-light flex-fill" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' + f.path + '\')">Copy Path</button>';
+          return '<div class="col-6 col-md-4 col-lg-3">' +
+            '<div class="p-2 rounded-3 h-100 d-flex flex-column" style="background:#18191c;border:1px solid rgba(255,255,255,0.08);">' +
+              '<div class="rounded-2 overflow-hidden mb-2" style="aspect-ratio:16/10;background:#0b0c10;">' +
+                '<img src="' + f.url + '" alt="' + f.name + '" style="width:100%;height:100%;object-fit:cover;" loading="lazy" />' +
+              '</div>' +
+              '<div class="small fw-semibold text-truncate mb-1" title="' + f.path + '">' + f.name + '</div>' +
+              '<div class="text-secondary mb-2" style="font-size:11px;">' + f.size + '</div>' +
+              '<div class="d-flex gap-1 mt-auto">' +
+                selectBtn +
+                '<button type="button" class="btn btn-sm btn-outline-secondary text-white fm-crop-existing-btn" data-path="' + f.path + '" data-url="' + f.url + '" title="Crop"><i class="fa-solid fa-crop-simple"></i></button>' +
+                '<button type="button" class="btn btn-sm btn-outline-danger fm-del-btn" data-path="' + f.path + '" title="Delete"><i class="fa-regular fa-trash-can"></i></button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        grid.querySelectorAll('.fm-pick-btn').forEach(function (b) {
+          b.addEventListener('click', function () {
+            if (activeCallback) {
+              activeCallback(b.getAttribute('data-path'), b.getAttribute('data-url'));
+            }
+            bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+          });
+        });
+
+        grid.querySelectorAll('.fm-crop-existing-btn').forEach(function (b) {
+          b.addEventListener('click', function () {
+            window.openFileManagerCrop(b.getAttribute('data-path'), b.getAttribute('data-url'));
+          });
+        });
+
+        grid.querySelectorAll('.fm-del-btn').forEach(function (b) {
+          b.addEventListener('click', function () {
+            window.deleteFmFile(b.getAttribute('data-path'), false);
+          });
+        });
+      }
+
+      function loadLibrary() {
+        fetch("{{ route('admin.files.list') }}")
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            cachedFiles = res.files || [];
+            renderLibrary();
+          });
+      }
+
+      window.deleteFmFile = function (path, reloadPageGrid) {
+        if (!confirm('Delete ' + path + '?')) return;
+        fetch("{{ route('admin.files.destroy') }}", {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrf },
+          body: JSON.stringify({ path: path })
+        }).then(function () {
+          loadLibrary();
+          if (reloadPageGrid && typeof window.renderPageFileManager === 'function') window.renderPageFileManager();
+        });
+      };
+
+      window.openFileManager = function (opts) {
+        opts = opts || {};
+        activeCallback = typeof opts.onSelect === 'function' ? opts.onSelect : null;
+        editingPath = null;
+        overwriteBtn.classList.add('d-none');
+        folderWrap.classList.remove('d-none');
+        showTab(opts.tab === 'upload' ? 'upload' : 'library');
+        loadLibrary();
+        bootstrap.Modal.getOrCreateInstance(modalEl).show();
+      };
+
+      window.openFileManagerCrop = function (path, url) {
+        editingPath = path;
+        editingName = path.split('/').pop().replace(/\.[^.]+$/, '');
+        overwriteBtn.classList.remove('d-none');
+        folderWrap.classList.add('d-none');
+        showTab('upload');
+        bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        setTimeout(function () { initCropper(url); }, 220);
+      };
+
+      tabLibBtn.addEventListener('click', function () { showTab('library'); loadLibrary(); });
+      tabUploadBtn.addEventListener('click', function () {
+        editingPath = null;
+        overwriteBtn.classList.add('d-none');
+        folderWrap.classList.remove('d-none');
+        showTab('upload');
+      });
+
+      document.querySelectorAll('.fm-folder-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.fm-folder-btn').forEach(function (b) {
+            b.classList.remove('btn-warning', 'text-dark', 'fw-bold');
+            b.classList.add('btn-outline-secondary', 'text-white');
+          });
+          btn.classList.add('btn-warning', 'text-dark', 'fw-bold');
+          btn.classList.remove('btn-outline-secondary', 'text-white');
+          renderLibrary();
+        });
+      });
+      document.getElementById('fmSearchInput')?.addEventListener('input', renderLibrary);
+
+      dropZone.addEventListener('click', function () { fileInput.click(); });
+      fileInput.addEventListener('change', function () {
+        var f = fileInput.files && fileInput.files[0];
+        if (!f) return;
+        editingPath = null;
+        editingName = f.name.replace(/\.[^.]+$/, '');
+        overwriteBtn.classList.add('d-none');
+        folderWrap.classList.remove('d-none');
+        var reader = new FileReader();
+        reader.onload = function (ev) { initCropper(ev.target.result); };
+        reader.readAsDataURL(f);
+      });
+
+      document.querySelectorAll('.fm-ratio-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('.fm-ratio-btn').forEach(function (x) { x.classList.remove('active'); });
+          b.classList.add('active');
+          if (cropper) cropper.setAspectRatio(parseFloat(b.getAttribute('data-ratio')));
+        });
+      });
+      document.getElementById('fmRotateLeft')?.addEventListener('click', function () { if (cropper) cropper.rotate(-90); });
+      document.getElementById('fmRotateRight')?.addEventListener('click', function () { if (cropper) cropper.rotate(90); });
+      document.getElementById('fmFlipX')?.addEventListener('click', function () {
+        if (!cropper) return;
+        flipScaleX = flipScaleX * -1;
+        cropper.scaleX(flipScaleX);
+      });
+      document.getElementById('fmResetCrop')?.addEventListener('click', function () { if (cropper) cropper.reset(); });
+
+      function submitCropped(mode) {
+        if (!cropper) return;
+        var canvas = cropper.getCroppedCanvas({ maxWidth: 1600, maxHeight: 1600 });
+        if (!canvas) return;
+        saveNewBtn.disabled = true;
+        overwriteBtn.disabled = true;
+        canvas.toBlob(function (blob) {
+          var fd = new FormData();
+          fd.append('file', blob, (editingName || 'cropped') + '.webp');
+          var endpoint = "{{ route('admin.files.upload') }}";
+          if (editingPath) {
+            endpoint = "{{ route('admin.files.crop') }}";
+            fd.append('path', editingPath);
+            fd.append('mode', mode);
+          } else {
+            fd.append('folder', document.getElementById('fmTargetFolder').value);
+            fd.append('filename', editingName);
+          }
+          fetch(endpoint, {
+            method: 'POST',
+            headers: { 'X-CSRF-TOKEN': csrf },
+            body: fd
+          })
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            saveNewBtn.disabled = false;
+            overwriteBtn.disabled = false;
+            if (res.success) {
+              if (typeof window.renderPageFileManager === 'function') window.renderPageFileManager();
+              if (activeCallback) {
+                activeCallback(res.path, res.url);
+                bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+              } else {
+                showTab('library');
+                loadLibrary();
+              }
+            }
+          });
+        }, 'image/webp', 0.88);
+      }
+
+      saveNewBtn.addEventListener('click', function () { submitCropped('copy'); });
+      overwriteBtn.addEventListener('click', function () { submitCropped('overwrite'); });
+    })();
+  </script>
   @stack('scripts')
 </body>
 </html>

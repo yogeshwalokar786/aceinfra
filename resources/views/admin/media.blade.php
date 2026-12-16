@@ -59,6 +59,8 @@
                     data-date="{{ $clip->published_date }}"
                     data-title="{{ $clip->title }}"
                     data-order="{{ $clip->sort_order }}"
+                    data-image="{{ $clip->image }}"
+                    data-image-url="{{ asset($clip->image) }}"
                     data-bs-toggle="modal"
                     data-bs-target="#editClippingModal"
                   >
@@ -114,8 +116,15 @@
               <input type="text" name="title" class="form-control bg-dark text-white border-secondary" placeholder="Headline or publication summary" required />
             </div>
             <div class="mb-0">
-              <label class="form-label small text-secondary">Cutout Image (JPG, PNG, WebP)</label>
-              <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp" class="form-control bg-dark text-white border-secondary" />
+              <label class="form-label small text-secondary">Cutout Image</label>
+              <input type="hidden" name="image_path" id="addImagePath" value="assets/img/press-placeholder.svg" />
+              <div class="d-flex align-items-center gap-3 mb-2">
+                <img id="addImagePreview" src="{{ asset('assets/img/press-placeholder.svg') }}" alt="Preview" style="width:76px;height:52px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.12);" />
+                <button type="button" class="adv-btn-ghost flex-fill justify-content-center" onclick="pickForField('addImagePath', 'addImagePreview')">
+                  <i class="fa-regular fa-images text-warning"></i> Choose / Crop via File Manager
+                </button>
+              </div>
+              <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm bg-dark text-white border-secondary" />
             </div>
           </div>
           <div class="modal-footer border-top" style="border-color:rgba(255,255,255,0.08)!important;">
@@ -158,8 +167,15 @@
               <input type="text" id="editTitle" name="title" class="form-control bg-dark text-white border-secondary" required />
             </div>
             <div class="mb-0">
-              <label class="form-label small text-secondary">Replace Image (Optional)</label>
-              <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp" class="form-control bg-dark text-white border-secondary" />
+              <label class="form-label small text-secondary">Cutout Image</label>
+              <input type="hidden" name="image_path" id="editImagePath" value="" />
+              <div class="d-flex align-items-center gap-3 mb-2">
+                <img id="editImagePreview" src="" alt="Preview" style="width:76px;height:52px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.12);" />
+                <button type="button" class="adv-btn-ghost flex-fill justify-content-center" onclick="pickForField('editImagePath', 'editImagePreview')">
+                  <i class="fa-regular fa-images text-warning"></i> Choose / Crop via File Manager
+                </button>
+              </div>
+              <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm bg-dark text-white border-secondary" />
             </div>
           </div>
           <div class="modal-footer border-top" style="border-color:rgba(255,255,255,0.08)!important;">
@@ -174,6 +190,17 @@
 
 @push('scripts')
 <script>
+  function pickForField(inputId, previewId) {
+    openFileManager({
+      onSelect: function (path, url) {
+        var inp = document.getElementById(inputId);
+        var img = document.getElementById(previewId);
+        if (inp) inp.value = path;
+        if (img) img.src = url;
+      }
+    });
+  }
+
   document.querySelectorAll('.edit-clip-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var id = btn.getAttribute('data-id');
@@ -182,6 +209,8 @@
       document.getElementById('editDate').value = btn.getAttribute('data-date') || '';
       document.getElementById('editTitle').value = btn.getAttribute('data-title') || '';
       document.getElementById('editOrder').value = btn.getAttribute('data-order') || '0';
+      document.getElementById('editImagePath').value = btn.getAttribute('data-image') || '';
+      document.getElementById('editImagePreview').src = btn.getAttribute('data-image-url') || '';
     });
   });
 </script>
