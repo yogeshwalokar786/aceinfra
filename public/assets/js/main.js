@@ -204,7 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const pressCountLabel = document.getElementById("pressCountLabel");
   if (pressBar) {
     const pressBtns = pressBar.querySelectorAll(".filter-btn");
-    const pressCards = document.querySelectorAll("#pressClippingsGrid .media-clipping-card");
+    const pressCards = document.querySelectorAll("#pressClippingsGrid .press-item, #pressClippingsGrid .media-clipping-card");
     pressBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         const pub = btn.getAttribute("data-pub");
@@ -225,12 +225,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const lightboxModalEl = document.getElementById("mediaLightboxModal");
   const lightboxImg = document.getElementById("lightboxImg");
-  const lightboxTitle = document.getElementById("lightboxTitle");
-  document.querySelectorAll(".media-card").forEach((card) => {
+  const lightboxMeta = document.getElementById("lightboxMeta");
+  const lightboxCaption = document.getElementById("lightboxCaption") || document.getElementById("lightboxTitle");
+  document.querySelectorAll(".press-card, .media-card").forEach((card) => {
     card.addEventListener("click", () => {
       if (!lightboxModalEl || typeof bootstrap === "undefined") return;
       if (lightboxImg) lightboxImg.src = card.getAttribute("data-img") || "";
-      if (lightboxTitle) lightboxTitle.textContent = card.getAttribute("data-title") || "Preview";
+      if (lightboxMeta) {
+        const pub = card.getAttribute("data-pub") || "";
+        const dt = card.getAttribute("data-date") || "";
+        lightboxMeta.textContent = dt ? `${pub} · ${dt}` : pub;
+      }
+      if (lightboxCaption) lightboxCaption.textContent = card.getAttribute("data-title") || "Preview";
       bootstrap.Modal.getOrCreateInstance(lightboxModalEl).show();
     });
   });
