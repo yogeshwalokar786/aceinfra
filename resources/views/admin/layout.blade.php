@@ -23,6 +23,10 @@
     }
     .adv-sidebar {
       width: 264px;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      overflow-y: auto;
       background: #0f1117;
       border-right: 1px solid rgba(255, 255, 255, 0.07);
       display: flex;
