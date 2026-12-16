@@ -332,7 +332,11 @@
       </a>
       <a href="{{ route('admin.careers.index') }}" class="adv-nav-link {{ request()->routeIs('admin.careers.*') ? 'is-active' : '' }}">
         <i class="fa-solid fa-briefcase"></i>
-        <span>Careers &amp; Jobs</span>
+        <span>Job Postings</span>
+      </a>
+      <a href="{{ route('admin.applications.index') }}" class="adv-nav-link {{ request()->routeIs('admin.applications.*') ? 'is-active' : '' }}">
+        <i class="fa-solid fa-file-signature"></i>
+        <span>Applications</span>
       </a>
       <a href="{{ route('admin.files.index') }}" class="adv-nav-link {{ request()->routeIs('admin.files.*') ? 'is-active' : '' }}">
         <i class="fa-regular fa-images"></i>

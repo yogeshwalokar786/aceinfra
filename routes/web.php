@@ -35,6 +35,8 @@ Route::prefix('admin')->group(function () {
     Route::post('/careers', [AdminCareerController::class, 'store'])->name('admin.careers.store');
     Route::put('/careers/{career}', [AdminCareerController::class, 'update'])->name('admin.careers.update');
     Route::delete('/careers/{career}', [AdminCareerController::class, 'destroy'])->name('admin.careers.destroy');
+
+    Route::get('/applications', [AdminCareerController::class, 'applications'])->name('admin.applications.index');
     Route::put('/applications/{application}/status', [AdminCareerController::class, 'updateApplicationStatus'])->name('admin.applications.status');
     Route::delete('/applications/{application}', [AdminCareerController::class, 'destroyApplication'])->name('admin.applications.destroy');
 

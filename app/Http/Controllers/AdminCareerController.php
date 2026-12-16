@@ -24,12 +24,23 @@ class AdminCareerController extends Controller
         }
 
         $careers = Career::orderBy('sort_order')->orderByDesc('id')->get();
-        $applications = CareerApplication::orderByDesc('id')->get();
 
         return view('admin.careers', [
             'careers' => $careers,
-            'applications' => $applications,
             'departments' => $this->departments,
+        ]);
+    }
+
+    public function applications(Request $request)
+    {
+        if (! $request->session()->has('admin_id')) {
+            return redirect()->route('admin.login');
+        }
+
+        $applications = CareerApplication::orderByDesc('id')->get();
+
+        return view('admin.applications', [
+            'applications' => $applications,
         ]);
     }
 
@@ -126,7 +137,7 @@ class AdminCareerController extends Controller
 
         $application->update(['status' => $data['status']]);
 
-        return redirect()->route('admin.careers.index')->with('success', 'Application status updated.');
+        return redirect()->route('admin.applications.index')->with('success', 'Application status updated.');
     }
 
     public function destroyApplication(Request $request, CareerApplication $application)
@@ -143,6 +154,6 @@ class AdminCareerController extends Controller
         }
         $application->delete();
 
-        return redirect()->route('admin.careers.index')->with('success', 'Application deleted.');
+        return redirect()->route('admin.applications.index')->with('success', 'Application deleted.');
     }
 }
