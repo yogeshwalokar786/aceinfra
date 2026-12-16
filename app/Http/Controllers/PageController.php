@@ -46,15 +46,7 @@ class PageController extends Controller
 
     public function media()
     {
-        try {
-            $clippings = PressClipping::orderBy('sort_order')->orderByDesc('id')->get();
-            if ($clippings->isEmpty()) {
-                $clippings = $this->staticPressClippings();
-            }
-        } catch (\Throwable $e) {
-            $clippings = $this->staticPressClippings();
-        }
-
+        $clippings = PressClipping::orderBy('sort_order')->orderByDesc('id')->get();
         $publications = $clippings->groupBy('publication')->map->count();
 
         return view('pages.media', [
