@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminAuthController;
+use App\Http\Controllers\AdminMediaController;
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,4 +19,9 @@ Route::prefix('admin')->group(function () {
     Route::post('/login', [AdminAuthController::class, 'login'])->name('admin.login.submit');
     Route::get('/dashboard', [AdminAuthController::class, 'dashboard'])->name('admin.dashboard');
     Route::post('/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
+
+    Route::get('/media', [AdminMediaController::class, 'index'])->name('admin.media.index');
+    Route::post('/media', [AdminMediaController::class, 'store'])->name('admin.media.store');
+    Route::put('/media/{clipping}', [AdminMediaController::class, 'update'])->name('admin.media.update');
+    Route::delete('/media/{clipping}', [AdminMediaController::class, 'destroy'])->name('admin.media.destroy');
 });

@@ -220,13 +220,13 @@ INSERT INTO `testimonials` (`id`, `name`, `role`, `project_name`, `initials`, `q
 ON DUPLICATE KEY UPDATE `role` = VALUES(`role`), `quote` = VALUES(`quote`), `rating` = VALUES(`rating`), `sort_order` = VALUES(`sort_order`), `updated_at` = NOW();
 
 INSERT INTO `press_clippings` (`id`, `publication`, `published_date`, `title`, `image`, `sort_order`, `created_at`, `updated_at`) VALUES
-(1, 'The Times of India', '14 October 2025', 'The Times of India — 14 October 2025', 'assets/img/press/press-1.svg', 1, NOW(), NOW()),
-(2, 'The Economic Times', '02 August 2025', 'The Economic Times — 02 August 2025', 'assets/img/press/press-2.svg', 2, NOW(), NOW()),
-(3, 'Dainik Bhaskar', '19 May 2025', 'Dainik Bhaskar — 19 May 2025', 'assets/img/press/press-3.svg', 3, NOW(), NOW()),
-(4, 'Deccan Herald', '11 February 2025', 'Deccan Herald — 11 February 2025', 'assets/img/press/press-4.svg', 4, NOW(), NOW()),
-(5, 'Lokmat', '26 November 2024', 'Lokmat — 26 November 2024', 'assets/img/press/press-5.svg', 5, NOW(), NOW()),
-(6, 'The Times of India', '08 August 2024', 'The Times of India — 08 August 2024', 'assets/img/press/press-6.svg', 6, NOW(), NOW())
-ON DUPLICATE KEY UPDATE `publication` = VALUES(`publication`), `published_date` = VALUES(`published_date`), `title` = VALUES(`title`), `sort_order` = VALUES(`sort_order`), `updated_at` = NOW();
+(1, 'The Times of India', '14 October 2025', 'The Times of India — 14 October 2025', 'assets/img/press-placeholder.svg', 1, NOW(), NOW()),
+(2, 'The Economic Times', '02 August 2025', 'The Economic Times — 02 August 2025', 'assets/img/press-placeholder.svg', 2, NOW(), NOW()),
+(3, 'Dainik Bhaskar', '19 May 2025', 'Dainik Bhaskar — 19 May 2025', 'assets/img/press-placeholder.svg', 3, NOW(), NOW()),
+(4, 'Deccan Herald', '11 February 2025', 'Deccan Herald — 11 February 2025', 'assets/img/press-placeholder.svg', 4, NOW(), NOW()),
+(5, 'Lokmat', '26 November 2024', 'Lokmat — 26 November 2024', 'assets/img/press-placeholder.svg', 5, NOW(), NOW()),
+(6, 'The Times of India', '08 August 2024', 'The Times of India — 08 August 2024', 'assets/img/press-placeholder.svg', 6, NOW(), NOW())
+ON DUPLICATE KEY UPDATE `publication` = VALUES(`publication`), `published_date` = VALUES(`published_date`), `title` = VALUES(`title`), `image` = VALUES(`image`), `sort_order` = VALUES(`sort_order`), `updated_at` = NOW();
 
 INSERT INTO `careers` (`id`, `title`, `department`, `department_label`, `description`, `employment_type`, `location`, `experience`, `search_keywords`, `is_active`, `sort_order`, `created_at`, `updated_at`) VALUES
 (1, 'Senior Civil Site Engineer', 'engineering', 'Engineering', 'Lead layout road execution, stormwater drainage, underground utility trenches, and quality audits.', 'Full-Time', 'Nagpur', '5+ Years Exp', 'senior civil site engineer nagpur roads', 1, 1, NOW(), NOW()),
