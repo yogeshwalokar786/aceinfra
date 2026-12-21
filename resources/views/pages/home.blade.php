@@ -334,7 +334,6 @@
                       <i class="fa-solid fa-star"></i>
                     @endfor
                   </div>
-                  <span class="testi-project-tag">{{ $t->project_name }}</span>
                 </div>
                 <p class="testi-quote">{{ $t->quote }}</p>
                 <div class="testi-person">

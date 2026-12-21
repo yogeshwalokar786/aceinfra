@@ -32,7 +32,7 @@
         <thead>
           <tr>
             <th>Client</th>
-            <th>Project &amp; Role</th>
+            <th>Role</th>
             <th>Quote</th>
             <th>Rating</th>
             <th class="text-end">Actions</th>
@@ -47,12 +47,9 @@
                   <strong>{{ $t->name }}</strong>
                 </div>
               </td>
+              <td>{{ $t->role }}</td>
               <td>
-                <div class="fw-semibold">{{ $t->project_name }}</div>
-                <div class="small text-secondary">{{ $t->role }}</div>
-              </td>
-              <td>
-                <div class="small text-secondary text-truncate" style="max-width:340px;" title="{{ $t->quote }}">{{ $t->quote }}</div>
+                <div class="small text-secondary text-truncate" style="max-width:360px;" title="{{ $t->quote }}">{{ $t->quote }}</div>
               </td>
               <td>
                 <span class="text-warning fw-bold">{{ $t->rating }} <i class="fa-solid fa-star small"></i></span>
@@ -65,11 +62,8 @@
                     data-id="{{ $t->id }}"
                     data-name="{{ $t->name }}"
                     data-role="{{ $t->role }}"
-                    data-project="{{ $t->project_name }}"
-                    data-initials="{{ $t->initials }}"
                     data-quote="{{ $t->quote }}"
                     data-rating="{{ $t->rating }}"
-                    data-order="{{ $t->sort_order }}"
                     data-bs-toggle="modal"
                     data-bs-target="#editTestimonialModal"
                   >
@@ -102,32 +96,16 @@
         <form method="POST" action="{{ route('admin.testimonials.store') }}">
           @csrf
           <div class="modal-body p-4">
-            <div class="row g-3 mb-3">
-              <div class="col-sm-8">
-                <label class="form-label">Client Name *</label>
-                <input type="text" name="name" class="form-control" placeholder="e.g. Rajesh Kulkarni" required />
-              </div>
-              <div class="col-sm-4">
-                <label class="form-label">Initials</label>
-                <input type="text" name="initials" class="form-control" maxlength="4" placeholder="Auto" />
-              </div>
+            <div class="mb-3">
+              <label class="form-label">Client Name *</label>
+              <input type="text" name="name" class="form-control" placeholder="e.g. Rajesh Kulkarni" required />
             </div>
             <div class="row g-3 mb-3">
-              <div class="col-sm-6">
+              <div class="col-sm-7">
                 <label class="form-label">Role / Title *</label>
                 <input type="text" name="role" class="form-control" placeholder="Plot Owner" required />
               </div>
-              <div class="col-sm-6">
-                <label class="form-label">Project Name *</label>
-                <input type="text" name="project_name" class="form-control" value="Amrutsiddhi" required />
-              </div>
-            </div>
-            <div class="mb-3">
-              <label class="form-label">Quote *</label>
-              <textarea name="quote" class="form-control" rows="3" placeholder="Share client review..." required></textarea>
-            </div>
-            <div class="row g-3">
-              <div class="col-sm-6">
+              <div class="col-sm-5">
                 <label class="form-label">Rating (1–5)</label>
                 <select name="rating" class="form-select">
                   <option value="5" selected>5 Stars</option>
@@ -135,10 +113,10 @@
                   <option value="3">3 Stars</option>
                 </select>
               </div>
-              <div class="col-sm-6">
-                <label class="form-label">Sort Order</label>
-                <input type="number" name="sort_order" value="0" min="0" class="form-control" />
-              </div>
+            </div>
+            <div class="mb-0">
+              <label class="form-label">Quote *</label>
+              <textarea name="quote" class="form-control" rows="3" placeholder="Share client review..." required></textarea>
             </div>
           </div>
           <div class="modal-footer border-top">
@@ -162,32 +140,16 @@
           @csrf
           @method('PUT')
           <div class="modal-body p-4">
-            <div class="row g-3 mb-3">
-              <div class="col-sm-8">
-                <label class="form-label">Client Name *</label>
-                <input type="text" id="etName" name="name" class="form-control" required />
-              </div>
-              <div class="col-sm-4">
-                <label class="form-label">Initials</label>
-                <input type="text" id="etInitials" name="initials" class="form-control" maxlength="4" />
-              </div>
+            <div class="mb-3">
+              <label class="form-label">Client Name *</label>
+              <input type="text" id="etName" name="name" class="form-control" required />
             </div>
             <div class="row g-3 mb-3">
-              <div class="col-sm-6">
+              <div class="col-sm-7">
                 <label class="form-label">Role / Title *</label>
                 <input type="text" id="etRole" name="role" class="form-control" required />
               </div>
-              <div class="col-sm-6">
-                <label class="form-label">Project Name *</label>
-                <input type="text" id="etProject" name="project_name" class="form-control" required />
-              </div>
-            </div>
-            <div class="mb-3">
-              <label class="form-label">Quote *</label>
-              <textarea id="etQuote" name="quote" class="form-control" rows="3" required></textarea>
-            </div>
-            <div class="row g-3">
-              <div class="col-sm-6">
+              <div class="col-sm-5">
                 <label class="form-label">Rating (1–5)</label>
                 <select id="etRating" name="rating" class="form-select">
                   <option value="5">5 Stars</option>
@@ -195,10 +157,10 @@
                   <option value="3">3 Stars</option>
                 </select>
               </div>
-              <div class="col-sm-6">
-                <label class="form-label">Sort Order</label>
-                <input type="number" id="etOrder" name="sort_order" min="0" class="form-control" />
-              </div>
+            </div>
+            <div class="mb-0">
+              <label class="form-label">Quote *</label>
+              <textarea id="etQuote" name="quote" class="form-control" rows="3" required></textarea>
             </div>
           </div>
           <div class="modal-footer border-top">
@@ -218,12 +180,9 @@
       var id = btn.getAttribute('data-id');
       document.getElementById('editTestimonialForm').action = "{{ url('/admin/testimonials') }}/" + id;
       document.getElementById('etName').value = btn.getAttribute('data-name') || '';
-      document.getElementById('etInitials').value = btn.getAttribute('data-initials') || '';
       document.getElementById('etRole').value = btn.getAttribute('data-role') || '';
-      document.getElementById('etProject').value = btn.getAttribute('data-project') || '';
       document.getElementById('etQuote').value = btn.getAttribute('data-quote') || '';
       document.getElementById('etRating').value = btn.getAttribute('data-rating') || '5';
-      document.getElementById('etOrder').value = btn.getAttribute('data-order') || '0';
     });
   });
 </script>

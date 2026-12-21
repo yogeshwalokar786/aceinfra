@@ -56,28 +56,22 @@ class AdminTestimonialController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'role' => ['required', 'string', 'max:120'],
-            'project_name' => ['required', 'string', 'max:120'],
-            'initials' => ['nullable', 'string', 'max:4'],
             'quote' => ['required', 'string', 'max:1000'],
             'rating' => ['nullable', 'integer', 'min:1', 'max:5'],
-            'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
 
         $name = trim($data['name']);
-        $initials = trim((string) ($data['initials'] ?? ''));
-        if ($initials === '') {
-            $parts = preg_split('/\s+/', $name) ?: [];
-            $initials = strtoupper(substr($parts[0] ?? 'A', 0, 1) . substr($parts[1] ?? '', 0, 1));
-        }
+        $parts = preg_split('/\s+/', $name) ?: [];
+        $initials = strtoupper(substr($parts[0] ?? 'A', 0, 1) . substr($parts[1] ?? '', 0, 1));
 
         return [
             'name' => $name,
             'role' => trim($data['role']),
-            'project_name' => trim($data['project_name']),
-            'initials' => strtoupper($initials),
+            'project_name' => 'Verified Client',
+            'initials' => $initials,
             'quote' => trim($data['quote']),
             'rating' => (int) ($data['rating'] ?? 5),
-            'sort_order' => (int) ($data['sort_order'] ?? 0),
+            'sort_order' => 0,
         ];
     }
 }
