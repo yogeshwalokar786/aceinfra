@@ -422,6 +422,10 @@
         <i class="fa-solid fa-film"></i>
         <span>Hero Slider</span>
       </a>
+      <a href="{{ route('admin.testimonials.index') }}" class="adv-nav-link {{ request()->routeIs('admin.testimonials.*') ? 'is-active' : '' }}">
+        <i class="fa-solid fa-quote-left"></i>
+        <span>Testimonials</span>
+      </a>
       <a href="{{ route('admin.profile') }}" class="adv-nav-link {{ request()->routeIs('admin.profile*') ? 'is-active' : '' }}">
         <i class="fa-solid fa-user-gear"></i>
         <span>Profile &amp; Password</span>

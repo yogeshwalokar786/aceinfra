@@ -6,6 +6,7 @@ use App\Models\Career;
 use App\Models\CareerApplication;
 use App\Models\HeroSlide;
 use App\Models\PressClipping;
+use App\Models\Testimonial;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
@@ -45,10 +46,16 @@ class PageController extends Controller
             ]);
         }
 
+        try {
+            $testimonials = Testimonial::orderBy('sort_order')->orderByDesc('id')->get();
+        } catch (\Throwable $e) {
+            $testimonials = $this->staticTestimonials();
+        }
+
         return view('pages.home', [
             'heroSlides' => $heroSlides,
             'projects' => $this->staticProjects(),
-            'testimonials' => $this->staticTestimonials(),
+            'testimonials' => $testimonials,
         ]);
     }
 

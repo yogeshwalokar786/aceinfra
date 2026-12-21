@@ -6,6 +6,7 @@ use App\Http\Controllers\AdminFileManagerController;
 use App\Http\Controllers\AdminHeroSlideController;
 use App\Http\Controllers\AdminMediaController;
 use App\Http\Controllers\AdminPageHeaderController;
+use App\Http\Controllers\AdminTestimonialController;
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
 
@@ -50,6 +51,11 @@ Route::prefix('admin')->group(function () {
     Route::post('/hero-slides', [AdminHeroSlideController::class, 'store'])->name('admin.hero.store');
     Route::put('/hero-slides/{slide}', [AdminHeroSlideController::class, 'update'])->name('admin.hero.update');
     Route::delete('/hero-slides/{slide}', [AdminHeroSlideController::class, 'destroy'])->name('admin.hero.destroy');
+
+    Route::get('/testimonials', [AdminTestimonialController::class, 'index'])->name('admin.testimonials.index');
+    Route::post('/testimonials', [AdminTestimonialController::class, 'store'])->name('admin.testimonials.store');
+    Route::put('/testimonials/{testimonial}', [AdminTestimonialController::class, 'update'])->name('admin.testimonials.update');
+    Route::delete('/testimonials/{testimonial}', [AdminTestimonialController::class, 'destroy'])->name('admin.testimonials.destroy');
 
     Route::get('/files', [AdminFileManagerController::class, 'index'])->name('admin.files.index');
     Route::get('/files/list', [AdminFileManagerController::class, 'list'])->name('admin.files.list');
