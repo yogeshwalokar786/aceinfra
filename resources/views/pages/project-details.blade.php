@@ -135,42 +135,72 @@
       </div>
 
       <!-- Full-Width Infrastructure Highlights -->
-      <div class="mt-5 pt-3">
+      <div class="mt-5 pt-4">
         <div class="eyebrow">Civil &amp; Amenity Standards</div>
-        <h3 class="fs-4 mb-3">Ready-to-Build Infrastructure</h3>
-        @if ($project->slug === 'amrutsiddhi')
-          <div class="row g-2 g-md-3">
-            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-expand"></i> Covering 47 Acres · 463 Premium Plots</div></div>
-            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-road"></i> 12.00 M &amp; 15.00 M Well Laid Tar Roads</div></div>
-            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-droplet"></i> Electricity &amp; Common Water Well Supply</div></div>
-            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-tree"></i> Landscaped, Well-Fenced &amp; 20% Open Space</div></div>
-            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-border-all"></i> Precisely Demarcated Plots &amp; Inbuilt Roads</div></div>
-            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-file-shield"></i> Well Equipped with Town Planning Sanction</div></div>
-          </div>
-        @else
-          <div class="row g-2 g-md-3">
-            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-road"></i> 40ft &amp; 60ft RCC Internal Roads</div></div>
-            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-bolt"></i> Underground Power &amp; Optical Fiber</div></div>
-            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-droplet"></i> Individual Water &amp; Rainwater Pits</div></div>
-            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-shield-halved"></i> 24/7 Gated Security &amp; CCTV</div></div>
-            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-tree"></i> Landscaped Civic Parks &amp; Tracks</div></div>
-            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-file-shield"></i> 30-Year Vetted Clear Titles</div></div>
-          </div>
-        @endif
+        <h3 class="fs-4 mb-4">Ready-to-Build Infrastructure</h3>
+        @php
+          $amenities = $project->slug === 'amrutsiddhi'
+            ? [
+                ['icon' => 'fa-expand', 'title' => '47 Acres Township', 'sub' => '463 well-planned residential plots'],
+                ['icon' => 'fa-road', 'title' => '12m & 15m Tar Roads', 'sub' => 'Wide paved internal road network'],
+                ['icon' => 'fa-bolt', 'title' => 'Power & Water Supply', 'sub' => 'Electricity lines & common water well'],
+                ['icon' => 'fa-tree', 'title' => '20% Open Greens', 'sub' => 'Landscaped parks & fenced perimeter'],
+                ['icon' => 'fa-border-all', 'title' => 'Plot Demarcation', 'sub' => 'Precisely marked boundaries & access'],
+                ['icon' => 'fa-file-shield', 'title' => 'TP Sanctioned', 'sub' => 'Town Planning approved layout'],
+              ]
+            : [
+                ['icon' => 'fa-road', 'title' => '40ft & 60ft RCC Roads', 'sub' => 'Heavy-duty concrete internal avenues'],
+                ['icon' => 'fa-bolt', 'title' => 'Underground Power', 'sub' => 'Concealed cabling & optical fiber'],
+                ['icon' => 'fa-droplet', 'title' => 'Water & Drainage', 'sub' => 'Individual water & rainwater pits'],
+                ['icon' => 'fa-shield-halved', 'title' => '24/7 Gated Security', 'sub' => 'Entry gate & CCTV surveillance'],
+                ['icon' => 'fa-tree', 'title' => 'Civic Parks', 'sub' => 'Landscaped greens & walking tracks'],
+                ['icon' => 'fa-file-shield', 'title' => '30-Yr Clear Titles', 'sub' => 'Vetted deeds & bank pre-approvals'],
+              ];
+        @endphp
+        <div class="row g-2 g-md-3">
+          @foreach ($amenities as $idx => $am)
+            <div class="col-6 col-lg-4">
+              <div class="pd-amenity-card">
+                <div class="pd-amenity-top">
+                  <span class="pd-amenity-icon"><i class="fa-solid {{ $am['icon'] }}"></i></span>
+                  <span class="pd-amenity-num">0{{ $idx + 1 }}</span>
+                </div>
+                <h4>{{ $am['title'] }}</h4>
+                <p>{{ $am['sub'] }}</p>
+              </div>
+            </div>
+          @endforeach
+        </div>
       </div>
 
       @if ($project->slug === 'amrutsiddhi')
         <!-- Full-Width Key Industrial & Infrastructure Growth Drivers -->
-        <div class="mt-5">
+        <div class="mt-5 pt-2">
           <div class="eyebrow">Growth Corridor</div>
-          <h3 class="fs-4 mb-3">Key Industrial &amp; Infrastructure Drivers</h3>
+          <h3 class="fs-4 mb-4">Key Industrial &amp; Infrastructure Drivers</h3>
+          @php
+            $drivers = [
+              ['icon' => 'fa-city', 'title' => 'New Nagpur IBFC', 'sub' => '1,710 Acres · ₹6,500 Cr NMRDA'],
+              ['icon' => 'fa-industry', 'title' => 'Butibori MIDC-II', 'sub' => '3,846 Acres Automobile Zone'],
+              ['icon' => 'fa-battery-full', 'title' => 'Vardhaan Lithium', 'sub' => '₹42,535 Cr Refinery & Battery'],
+              ['icon' => 'fa-solar-panel', 'title' => 'Solar Mega Parks', 'sub' => 'Avaada, Jupiter & JSW Solar'],
+              ['icon' => 'fa-train-subway', 'title' => 'Nagpur Metro Ext.', 'sub' => 'Proposed corridor to Butibori'],
+              ['icon' => 'fa-road', 'title' => 'Golden Arch Highway', 'sub' => 'New 3rd Ring Road connectivity'],
+            ];
+          @endphp
           <div class="row g-2 g-md-3">
-            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-city"></i> New Nagpur IBFC (1,710 Acres · ₹6,500 Cr NMRDA)</div></div>
-            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-industry"></i> Butibori MIDC-II (3,846 Acres Automobile Zone)</div></div>
-            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-battery-full"></i> Vardhaan Lithium (₹42,535 Cr Refinery &amp; Battery)</div></div>
-            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-solar-panel"></i> Avaada (₹13,650 Cr), Jupiter (₹10,900 Cr) &amp; JSW Solar</div></div>
-            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-train-subway"></i> Proposed Nagpur Metro Extension to Butibori</div></div>
-            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-road"></i> Golden Arch Highway (New 3rd Ring Road)</div></div>
+            @foreach ($drivers as $idx => $dr)
+              <div class="col-6 col-lg-4">
+                <div class="pd-amenity-card">
+                  <div class="pd-amenity-top">
+                    <span class="pd-amenity-icon"><i class="fa-solid {{ $dr['icon'] }}"></i></span>
+                    <span class="pd-amenity-num">0{{ $idx + 1 }}</span>
+                  </div>
+                  <h4>{{ $dr['title'] }}</h4>
+                  <p>{{ $dr['sub'] }}</p>
+                </div>
+              </div>
+            @endforeach
           </div>
         </div>
       @endif
