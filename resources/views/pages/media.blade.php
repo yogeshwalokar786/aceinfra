@@ -10,33 +10,54 @@
     'defaultSubtitle' => 'Inspect real site progress, completed entrance boulevards, road infrastructure, and aerial walkthroughs across our active layouts.',
   ])
 
-  @if ($featured && $featured->is_active && !empty($featured->video_path))
-    <!-- Featured Drone Video -->
+  @php
+    $videos = [];
+    if ($featured && $featured->is_active) {
+      if (is_array($featured->videos) && count($featured->videos)) {
+        $videos = array_values(array_filter($featured->videos, fn ($v) => !empty($v['video_path'])));
+      } elseif (!empty($featured->video_path)) {
+        $videos = [[
+          'video_path' => $featured->video_path,
+          'poster_path' => $featured->poster_path,
+          'eyebrow' => $featured->eyebrow,
+          'title' => $featured->title,
+          'description' => $featured->description,
+          'btn_text' => $featured->btn_text,
+          'btn_url' => $featured->btn_url,
+        ]];
+      }
+    }
+  @endphp
+
+  @if (count($videos))
+    <!-- Featured Drone Videos -->
     <section class="sec-pad">
-      <div class="container">
-        <div class="row align-items-center gy-4">
-          <div class="col-lg-7">
-            <div class="rounded-4 overflow-hidden border" style="border-color: rgba(11,17,30,0.12) !important;">
-              <video class="w-100 d-block" controls muted loop playsinline @if(!empty($featured->poster_path)) poster="{{ asset($featured->poster_path) }}" @endif style="max-height: 400px; object-fit: cover;">
-                <source src="{{ asset($featured->video_path) }}" type="video/mp4" />
-              </video>
+      <div class="container d-grid gap-5">
+        @foreach ($videos as $idx => $vid)
+          <div class="row align-items-center gy-4">
+            <div class="col-lg-7 {{ $idx % 2 === 1 ? 'order-lg-2' : '' }}">
+              <div class="rounded-4 overflow-hidden border" style="border-color: rgba(11,17,30,0.12) !important;">
+                <video class="w-100 d-block" controls muted loop playsinline @if(!empty($vid['poster_path'])) poster="{{ asset($vid['poster_path']) }}" @endif style="max-height: 400px; object-fit: cover;">
+                  <source src="{{ asset($vid['video_path']) }}" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+            <div class="col-lg-5 {{ $idx % 2 === 1 ? 'order-lg-1 pe-lg-4' : 'ps-lg-4' }}">
+              @if (!empty($vid['eyebrow']))
+                <div class="eyebrow">{{ $vid['eyebrow'] }}</div>
+              @endif
+              @if (!empty($vid['title']))
+                <h2 class="sec-title">{!! $vid['title'] !!}</h2>
+              @endif
+              @if (!empty($vid['description']))
+                <p>{{ $vid['description'] }}</p>
+              @endif
+              @if (!empty($vid['btn_text']) && !empty($vid['btn_url']))
+                <a href="{{ url($vid['btn_url']) }}" class="slick-btn gold mt-2">{{ $vid['btn_text'] }} <i class="fa-solid fa-arrow-right"></i></a>
+              @endif
             </div>
           </div>
-          <div class="col-lg-5 ps-lg-4">
-            @if (!empty($featured->eyebrow))
-              <div class="eyebrow">{{ $featured->eyebrow }}</div>
-            @endif
-            @if (!empty($featured->title))
-              <h2 class="sec-title">{!! $featured->title !!}</h2>
-            @endif
-            @if (!empty($featured->description))
-              <p>{{ $featured->description }}</p>
-            @endif
-            @if (!empty($featured->btn_text) && !empty($featured->btn_url))
-              <a href="{{ url($featured->btn_url) }}" class="slick-btn gold mt-2">{{ $featured->btn_text }} <i class="fa-solid fa-arrow-right"></i></a>
-            @endif
-          </div>
-        </div>
+        @endforeach
       </div>
     </section>
   @endif

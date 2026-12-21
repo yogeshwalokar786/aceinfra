@@ -404,13 +404,27 @@ CREATE TABLE IF NOT EXISTS `media_featured` (
   `description` text COLLATE utf8mb4_unicode_ci,
   `btn_text` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `btn_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `videos` longtext COLLATE utf8mb4_unicode_ci,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO `media_featured` (`id`, `is_active`, `video_path`, `poster_path`, `eyebrow`, `title`, `description`, `btn_text`, `btn_url`, `created_at`, `updated_at`) VALUES
-(1, 1, 'assets/video/amrutsiddhi-v1.mp4', 'assets/img/hero-poster.webp', 'Aerial Walkthrough', 'On-site <span>drone verification</span>', 'See our completed 40ft & 60ft wide paved concrete roads, avenue plantation, underground utility corridors, and perimeter boundary walls captured directly over our plotted townships.', 'Schedule Live Site Tour', '/contact', NOW(), NOW())
-ON DUPLICATE KEY UPDATE `video_path` = VALUES(`video_path`), `updated_at` = NOW();
+SET @has_mf_videos = (
+  SELECT COUNT(*) FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'media_featured' AND COLUMN_NAME = 'videos'
+);
+SET @alter_mf_sql = IF(
+  @has_mf_videos = 0,
+  'ALTER TABLE `media_featured` ADD COLUMN `videos` longtext COLLATE utf8mb4_unicode_ci AFTER `btn_url`',
+  'SELECT 1'
+);
+PREPARE stmt_mf FROM @alter_mf_sql;
+EXECUTE stmt_mf;
+DEALLOCATE PREPARE stmt_mf;
+
+INSERT INTO `media_featured` (`id`, `is_active`, `video_path`, `poster_path`, `eyebrow`, `title`, `description`, `btn_text`, `btn_url`, `videos`, `created_at`, `updated_at`) VALUES
+(1, 1, 'assets/video/amrutsiddhi-v1.mp4', 'assets/img/hero-poster.webp', 'Aerial Walkthrough', 'On-site <span>drone verification</span>', 'See our completed 40ft & 60ft wide paved concrete roads, avenue plantation, underground utility corridors, and perimeter boundary walls captured directly over our plotted townships.', 'Schedule Live Site Tour', '/contact', '[{"video_path":"assets/video/amrutsiddhi-v1.mp4","poster_path":"assets/img/hero-poster.webp","eyebrow":"Aerial Walkthrough","title":"On-site <span>drone verification</span>","description":"See our completed 40ft & 60ft wide paved concrete roads, avenue plantation, underground utility corridors, and perimeter boundary walls captured directly over our plotted townships.","btn_text":"Schedule Live Site Tour","btn_url":"/contact"}]', NOW(), NOW())
+ON DUPLICATE KEY UPDATE `video_path` = VALUES(`video_path`), `videos` = COALESCE(`videos`, VALUES(`videos`)), `updated_at` = NOW();
 
 SET FOREIGN_KEY_CHECKS = 1;

@@ -45,29 +45,44 @@ class AdminMediaController extends Controller
             return redirect()->route('admin.login');
         }
 
-        $data = $request->validate([
-            'is_active' => ['nullable', 'boolean'],
-            'video_path' => ['nullable', 'string', 'max:255'],
-            'poster_path' => ['nullable', 'string', 'max:255'],
-            'eyebrow' => ['nullable', 'string', 'max:120'],
-            'title' => ['nullable', 'string', 'max:255'],
-            'description' => ['nullable', 'string'],
-            'btn_text' => ['nullable', 'string', 'max:120'],
-            'btn_url' => ['nullable', 'string', 'max:255'],
-        ]);
+        $rawVideos = $request->input('videos', []);
+        $videos = [];
+        if (is_array($rawVideos)) {
+            foreach ($rawVideos as $v) {
+                if (! is_array($v)) {
+                    continue;
+                }
+                $vp = trim((string) ($v['video_path'] ?? ''));
+                if ($vp === '') {
+                    continue;
+                }
+                $videos[] = [
+                    'video_path' => $vp,
+                    'poster_path' => trim((string) ($v['poster_path'] ?? '')) ?: null,
+                    'eyebrow' => trim((string) ($v['eyebrow'] ?? '')) ?: null,
+                    'title' => trim((string) ($v['title'] ?? '')) ?: null,
+                    'description' => trim((string) ($v['description'] ?? '')) ?: null,
+                    'btn_text' => trim((string) ($v['btn_text'] ?? '')) ?: null,
+                    'btn_url' => trim((string) ($v['btn_url'] ?? '')) ?: null,
+                ];
+            }
+        }
+
+        $first = $videos[0] ?? [];
 
         MediaFeatured::updateOrCreate(['id' => 1], [
             'is_active' => $request->boolean('is_active'),
-            'video_path' => trim((string) ($data['video_path'] ?? '')) ?: null,
-            'poster_path' => trim((string) ($data['poster_path'] ?? '')) ?: null,
-            'eyebrow' => trim((string) ($data['eyebrow'] ?? '')) ?: null,
-            'title' => trim((string) ($data['title'] ?? '')) ?: null,
-            'description' => trim((string) ($data['description'] ?? '')) ?: null,
-            'btn_text' => trim((string) ($data['btn_text'] ?? '')) ?: null,
-            'btn_url' => trim((string) ($data['btn_url'] ?? '')) ?: null,
+            'video_path' => $first['video_path'] ?? null,
+            'poster_path' => $first['poster_path'] ?? null,
+            'eyebrow' => $first['eyebrow'] ?? null,
+            'title' => $first['title'] ?? null,
+            'description' => $first['description'] ?? null,
+            'btn_text' => $first['btn_text'] ?? null,
+            'btn_url' => $first['btn_url'] ?? null,
+            'videos' => $videos,
         ]);
 
-        return redirect()->route('admin.media.index')->with('success', 'Featured drone video section updated.');
+        return redirect()->route('admin.media.index')->with('success', 'Media videos updated successfully.');
     }
 
     public function store(Request $request)

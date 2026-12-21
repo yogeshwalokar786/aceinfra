@@ -17,9 +17,11 @@ class MediaFeatured extends Model
         'description',
         'btn_text',
         'btn_url',
+        'videos',
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
+        'videos' => 'array',
     ];
 }
