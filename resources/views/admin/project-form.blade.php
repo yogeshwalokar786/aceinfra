@@ -382,7 +382,7 @@
             </div>
             <div class="col-12">
               <label class="pf-label">Custom JSON-LD Schema (Optional — auto-generated if blank)</label>
-              <textarea name="schema_json" class="form-control form-control-sm" rows="3" style="font-family:monospace;font-size:12px;" placeholder='{"@context":"https://schema.org","@type":"RealEstateListing",...}'>{{ old('schema_json', $project->schema_json ?? '') }}</textarea>
+              <textarea name="schema_json" class="form-control form-control-sm" rows="3" style="font-family:monospace;font-size:12px;" placeholder='{"&#64;context":"https://schema.org","&#64;type":"RealEstateListing",...}'>{{ old('schema_json', $project->schema_json ?? '') }}</textarea>
             </div>
           </div>
         </div>
