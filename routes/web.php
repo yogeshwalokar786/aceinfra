@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminCareerController;
 use App\Http\Controllers\AdminFileManagerController;
+use App\Http\Controllers\AdminHeroSlideController;
 use App\Http\Controllers\AdminMediaController;
 use App\Http\Controllers\AdminPageHeaderController;
 use App\Http\Controllers\PageController;
@@ -44,6 +45,11 @@ Route::prefix('admin')->group(function () {
 
     Route::get('/page-headers', [AdminPageHeaderController::class, 'index'])->name('admin.headers.index');
     Route::put('/page-headers/{pageKey}', [AdminPageHeaderController::class, 'update'])->name('admin.headers.update');
+
+    Route::get('/hero-slides', [AdminHeroSlideController::class, 'index'])->name('admin.hero.index');
+    Route::post('/hero-slides', [AdminHeroSlideController::class, 'store'])->name('admin.hero.store');
+    Route::put('/hero-slides/{slide}', [AdminHeroSlideController::class, 'update'])->name('admin.hero.update');
+    Route::delete('/hero-slides/{slide}', [AdminHeroSlideController::class, 'destroy'])->name('admin.hero.destroy');
 
     Route::get('/files', [AdminFileManagerController::class, 'index'])->name('admin.files.index');
     Route::get('/files/list', [AdminFileManagerController::class, 'list'])->name('admin.files.list');

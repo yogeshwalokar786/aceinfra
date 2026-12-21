@@ -301,6 +301,24 @@ CREATE TABLE IF NOT EXISTS `page_headers` (
   UNIQUE KEY `page_headers_page_key_unique` (`page_key`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS `hero_slides` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `media_type` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'video',
+  `media_path` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `eyebrow` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `title` varchar(400) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `subtitle` text COLLATE utf8mb4_unicode_ci,
+  `sort_order` int unsigned NOT NULL DEFAULT 0,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `hero_slides` (`id`, `media_type`, `media_path`, `eyebrow`, `title`, `subtitle`, `sort_order`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, 'video', 'assets/video/amrutsiddhi-v1.mp4', 'Residential Land Developer · Nagpur', 'Sanctioned Residential <br> <span>Plotted Layouts</span>', 'NMRDA & Town Planning sanctioned residential plots in Nagpur with clear 7/12 titles, ready paved roads, boundary demarcation, and bank loan approvals.', 1, 1, NOW(), NOW())
+ON DUPLICATE KEY UPDATE `media_type` = VALUES(`media_type`), `media_path` = VALUES(`media_path`), `updated_at` = NOW();
+
 -- Default login: aceeinfrapvtltd@gmail.com / Admin@123 (change after first login)
 INSERT INTO `admins` (`id`, `name`, `email`, `password`, `role`, `is_active`, `created_at`, `updated_at`) VALUES
 (1, 'Ace Infra Admin', 'aceeinfrapvtltd@gmail.com', '$2y$10$nzGTvmd2EFshA/YptTepP.f8czYuGsszfVErpQwpYLsxicr3/COzm', 'super_admin', 1, NOW(), NOW())

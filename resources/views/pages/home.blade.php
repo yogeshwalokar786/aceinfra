@@ -7,45 +7,94 @@
 @endpush
 
 @section('content')
-  <!-- 1. Hero Video Section -->
+  @php
+    $firstSlide = $heroSlides->first();
+    $isMultiSlide = $heroSlides->count() > 1;
+  @endphp
+
+  <!-- 1. Dynamic Hero Section (Single Video/Image OR Multi-Slide Scroller) -->
   <section class="hero-section" id="home">
-    <video
-      id="heroBgVideo"
-      class="hero-video-bg"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="metadata"
-      poster="{{ asset('assets/img/hero-poster.webp') }}"
-    >
-      <source src="{{ asset('assets/video/amrutsiddhi-v1.mp4') }}" type="video/mp4" />
-    </video>
-
-    <div class="container hero-container">
-      <div class="hero-top">
-        <div class="eyebrow">Residential Land Developer · Nagpur</div>
-        <h1 class="hero-title">Sanctioned Residential <br> <span>Plotted Layouts</span></h1>
-        <p class="hero-sub">NMRDA &amp; Town Planning sanctioned residential plots in Nagpur with clear 7/12 titles, ready paved roads, boundary demarcation, and bank loan approvals.</p>
+    @if ($isMultiSlide)
+      <div class="swiper hero-swiper" id="heroSwiper">
+        <div class="swiper-wrapper">
+          @foreach ($heroSlides as $slide)
+            <div class="swiper-slide hero-swiper-slide">
+              @if ($slide->media_type === 'video')
+                <video class="hero-video-bg" autoplay muted loop playsinline preload="metadata" poster="{{ asset('assets/img/hero-poster.webp') }}">
+                  <source src="{{ asset($slide->media_path) }}" type="video/mp4" />
+                </video>
+              @else
+                <img src="{{ asset($slide->media_path) }}" alt="{{ strip_tags($slide->title) }}" class="hero-video-bg" loading="eager" decoding="async" />
+              @endif
+              <div class="hero-slide-overlay"></div>
+              <div class="container hero-container">
+                <div class="hero-top">
+                  <div class="eyebrow">{{ $slide->eyebrow }}</div>
+                  <h1 class="hero-title">{!! $slide->title !!}</h1>
+                  <p class="hero-sub">{{ $slide->subtitle }}</p>
+                </div>
+                <div class="hero-bottom">
+                  <div class="hero-cta-row">
+                    <a href="{{ route('projects') }}" class="slick-btn gold">Explore Layouts <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="{{ route('about') }}" class="slick-btn white">18+ Years of Legacy</a>
+                  </div>
+                  <div class="hero-meta-strip">
+                    <div><strong>24+</strong><span>Delivered Layouts</span></div>
+                    <div><strong>650+</strong><span>Acres Planned</span></div>
+                    <div><strong>100%</strong><span>Clear Titles</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          @endforeach
+        </div>
+        <button type="button" class="hero-nav-btn hero-prev" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button>
+        <button type="button" class="hero-nav-btn hero-next" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button>
+        <div class="swiper-pagination hero-pagination"></div>
       </div>
+    @else
+      @if ($firstSlide->media_type === 'video')
+        <video
+          id="heroBgVideo"
+          class="hero-video-bg"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="{{ asset('assets/img/hero-poster.webp') }}"
+        >
+          <source src="{{ asset($firstSlide->media_path) }}" type="video/mp4" />
+        </video>
+      @else
+        <img src="{{ asset($firstSlide->media_path) }}" alt="{{ strip_tags($firstSlide->title) }}" class="hero-video-bg" fetchpriority="high" decoding="async" />
+      @endif
 
-      <div class="hero-bottom">
-        <div class="hero-cta-row">
-          <a href="{{ route('projects') }}" class="slick-btn gold">
-            Explore Layouts <i class="fa-solid fa-arrow-right"></i>
-          </a>
-          <a href="{{ route('about') }}" class="slick-btn white">
-            18+ Years of Legacy
-          </a>
+      <div class="container hero-container">
+        <div class="hero-top">
+          <div class="eyebrow">{{ $firstSlide->eyebrow }}</div>
+          <h1 class="hero-title">{!! $firstSlide->title !!}</h1>
+          <p class="hero-sub">{{ $firstSlide->subtitle }}</p>
         </div>
 
-        <div class="hero-meta-strip">
-          <div><strong>24+</strong><span>Delivered Layouts</span></div>
-          <div><strong>650+</strong><span>Acres Planned</span></div>
-          <div><strong>100%</strong><span>Clear Titles</span></div>
+        <div class="hero-bottom">
+          <div class="hero-cta-row">
+            <a href="{{ route('projects') }}" class="slick-btn gold">
+              Explore Layouts <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="{{ route('about') }}" class="slick-btn white">
+              18+ Years of Legacy
+            </a>
+          </div>
+
+          <div class="hero-meta-strip">
+            <div><strong>24+</strong><span>Delivered Layouts</span></div>
+            <div><strong>650+</strong><span>Acres Planned</span></div>
+            <div><strong>100%</strong><span>Clear Titles</span></div>
+          </div>
         </div>
       </div>
-    </div>
+    @endif
 
     <div class="hero-wave" aria-hidden="true">
       <svg class="wave-layer wave-back" viewBox="0 0 2880 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">

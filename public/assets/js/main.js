@@ -154,6 +154,27 @@ document.addEventListener("DOMContentLoaded", () => {
     counters.forEach((c) => observer.observe(c));
   }
 
+  // 6b. Dynamic Multi-Slide Hero Scroller (active only when 2+ slides exist)
+  const heroSwiperEl = document.getElementById("heroSwiper");
+  if (heroSwiperEl && typeof Swiper !== "undefined") {
+    new Swiper(heroSwiperEl, {
+      loop: true,
+      speed: 750,
+      autoplay: {
+        delay: 5200,
+        disableOnInteraction: false,
+      },
+      navigation: {
+        nextEl: ".hero-next",
+        prevEl: ".hero-prev",
+      },
+      pagination: {
+        el: ".hero-pagination",
+        clickable: true,
+      },
+    });
+  }
+
   // 7. Toast Helper
   const toast = document.getElementById("toastBanner");
   const showToast = (msg) => {

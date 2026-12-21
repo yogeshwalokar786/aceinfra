@@ -418,6 +418,10 @@
         <i class="fa-solid fa-panorama"></i>
         <span>Page Headers</span>
       </a>
+      <a href="{{ route('admin.hero.index') }}" class="adv-nav-link {{ request()->routeIs('admin.hero.*') ? 'is-active' : '' }}">
+        <i class="fa-solid fa-film"></i>
+        <span>Hero Slider</span>
+      </a>
       <a href="{{ route('admin.profile') }}" class="adv-nav-link {{ request()->routeIs('admin.profile*') ? 'is-active' : '' }}">
         <i class="fa-solid fa-user-gear"></i>
         <span>Profile &amp; Password</span>

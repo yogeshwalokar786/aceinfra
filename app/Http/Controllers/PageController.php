@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Career;
 use App\Models\CareerApplication;
+use App\Models\HeroSlide;
 use App\Models\PressClipping;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -14,7 +15,26 @@ class PageController extends Controller
 {
     public function home()
     {
+        try {
+            $heroSlides = HeroSlide::where('is_active', 1)->orderBy('sort_order')->orderByDesc('id')->get();
+        } catch (\Throwable $e) {
+            $heroSlides = collect();
+        }
+
+        if ($heroSlides->isEmpty()) {
+            $heroSlides = collect([
+                new Fluent([
+                    'media_type' => 'video',
+                    'media_path' => 'assets/video/amrutsiddhi-v1.mp4',
+                    'eyebrow' => 'Residential Land Developer · Nagpur',
+                    'title' => 'Sanctioned Residential <br> <span>Plotted Layouts</span>',
+                    'subtitle' => 'NMRDA & Town Planning sanctioned residential plots in Nagpur with clear 7/12 titles, ready paved roads, boundary demarcation, and bank loan approvals.',
+                ]),
+            ]);
+        }
+
         return view('pages.home', [
+            'heroSlides' => $heroSlides,
             'projects' => $this->staticProjects(),
             'testimonials' => $this->staticTestimonials(),
         ]);
