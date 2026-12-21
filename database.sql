@@ -334,4 +334,24 @@ INSERT INTO `admins` (`id`, `name`, `email`, `password`, `role`, `is_active`, `c
 (1, 'Ace Infra Admin', 'aceeinfrapvtltd@gmail.com', '$2y$10$nzGTvmd2EFshA/YptTepP.f8czYuGsszfVErpQwpYLsxicr3/COzm', 'super_admin', 1, NOW(), NOW())
 ON DUPLICATE KEY UPDATE `name` = VALUES(`name`), `password` = VALUES(`password`), `role` = VALUES(`role`), `is_active` = VALUES(`is_active`), `updated_at` = NOW();
 
+CREATE TABLE IF NOT EXISTS `brand_logos` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `image` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `brand_logos` (`id`, `name`, `image`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, 'State Bank of India', 'assets/img/brands/sbi.svg', 1, NOW(), NOW()),
+(2, 'HDFC Bank', 'assets/img/brands/hdfc.svg', 1, NOW(), NOW()),
+(3, 'ICICI Bank', 'assets/img/brands/icici.svg', 1, NOW(), NOW()),
+(4, 'Axis Bank', 'assets/img/brands/axis.svg', 1, NOW(), NOW()),
+(5, 'UltraTech Cement', 'assets/img/brands/ultratech.svg', 1, NOW(), NOW()),
+(6, 'Tata Steel', 'assets/img/brands/tata-steel.svg', 1, NOW(), NOW()),
+(7, 'L&T Infra', 'assets/img/brands/lt.svg', 1, NOW(), NOW())
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`), `image` = VALUES(`image`), `updated_at` = NOW();
+
 SET FOREIGN_KEY_CHECKS = 1;

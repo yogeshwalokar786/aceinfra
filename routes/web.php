@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminAuthController;
+use App\Http\Controllers\AdminBrandLogoController;
 use App\Http\Controllers\AdminCareerController;
 use App\Http\Controllers\AdminFileManagerController;
 use App\Http\Controllers\AdminHeroSlideController;
@@ -56,6 +57,11 @@ Route::prefix('admin')->group(function () {
     Route::post('/testimonials', [AdminTestimonialController::class, 'store'])->name('admin.testimonials.store');
     Route::put('/testimonials/{testimonial}', [AdminTestimonialController::class, 'update'])->name('admin.testimonials.update');
     Route::delete('/testimonials/{testimonial}', [AdminTestimonialController::class, 'destroy'])->name('admin.testimonials.destroy');
+
+    Route::get('/brands', [AdminBrandLogoController::class, 'index'])->name('admin.brands.index');
+    Route::post('/brands', [AdminBrandLogoController::class, 'store'])->name('admin.brands.store');
+    Route::put('/brands/{brand}', [AdminBrandLogoController::class, 'update'])->name('admin.brands.update');
+    Route::delete('/brands/{brand}', [AdminBrandLogoController::class, 'destroy'])->name('admin.brands.destroy');
 
     Route::get('/files', [AdminFileManagerController::class, 'index'])->name('admin.files.index');
     Route::get('/files/list', [AdminFileManagerController::class, 'list'])->name('admin.files.list');

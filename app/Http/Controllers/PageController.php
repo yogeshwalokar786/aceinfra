@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BrandLogo;
 use App\Models\Career;
 use App\Models\CareerApplication;
 use App\Models\HeroSlide;
@@ -52,10 +53,30 @@ class PageController extends Controller
             $testimonials = $this->staticTestimonials();
         }
 
+        try {
+            $totalBrands = BrandLogo::count();
+            $brands = BrandLogo::where('is_active', 1)->orderBy('id')->get();
+        } catch (\Throwable $e) {
+            $totalBrands = 0;
+            $brands = collect();
+        }
+        if ($totalBrands === 0) {
+            $brands = collect([
+                ['name' => 'State Bank of India', 'image' => 'assets/img/brands/sbi.svg'],
+                ['name' => 'HDFC Bank', 'image' => 'assets/img/brands/hdfc.svg'],
+                ['name' => 'ICICI Bank', 'image' => 'assets/img/brands/icici.svg'],
+                ['name' => 'Axis Bank', 'image' => 'assets/img/brands/axis.svg'],
+                ['name' => 'UltraTech Cement', 'image' => 'assets/img/brands/ultratech.svg'],
+                ['name' => 'Tata Steel', 'image' => 'assets/img/brands/tata-steel.svg'],
+                ['name' => 'L&T Infra', 'image' => 'assets/img/brands/lt.svg'],
+            ])->mapInto(Fluent::class);
+        }
+
         return view('pages.home', [
             'heroSlides' => $heroSlides,
             'projects' => $this->staticProjects(),
             'testimonials' => $testimonials,
+            'brands' => $brands,
         ]);
     }
 

@@ -426,6 +426,10 @@
         <i class="fa-solid fa-quote-left"></i>
         <span>Testimonials</span>
       </a>
+      <a href="{{ route('admin.brands.index') }}" class="adv-nav-link {{ request()->routeIs('admin.brands.*') ? 'is-active' : '' }}">
+        <i class="fa-solid fa-award"></i>
+        <span>Brand Logos</span>
+      </a>
       <a href="{{ route('admin.profile') }}" class="adv-nav-link {{ request()->routeIs('admin.profile*') ? 'is-active' : '' }}">
         <i class="fa-solid fa-user-gear"></i>
         <span>Profile &amp; Password</span>

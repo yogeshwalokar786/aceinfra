@@ -372,19 +372,21 @@
   </section>
 
   <!-- 10. Brands Marquee -->
+  @if ($brands->isNotEmpty())
   <section class="brands-marquee-section" aria-label="Our Brands">
     <div class="container mb-4">
       <div class="marquee-label">Our Group &amp; Developments</div>
     </div>
     <div class="marquee-track-wrap">
       <div class="marquee-track">
-        @foreach (['sbi' => 'State Bank of India', 'hdfc' => 'HDFC Bank', 'icici' => 'ICICI Bank', 'axis' => 'Axis Bank', 'ultratech' => 'UltraTech Cement', 'tata-steel' => 'Tata Steel', 'lt' => 'L&T Infra'] as $file => $alt)
-          <div class="marquee-item"><img src="{{ asset('assets/img/brands/' . $file . '.svg') }}" alt="{{ $alt }}" width="140" height="56" loading="lazy" decoding="async" /></div>
+        @foreach ($brands as $brand)
+          <div class="marquee-item"><img src="{{ asset($brand->image) }}" alt="{{ $brand->name }}" width="140" height="56" loading="lazy" decoding="async" /></div>
         @endforeach
-        @foreach (['sbi', 'hdfc', 'icici', 'axis', 'ultratech', 'tata-steel', 'lt'] as $file)
-          <div class="marquee-item" aria-hidden="true"><img src="{{ asset('assets/img/brands/' . $file . '.svg') }}" alt="" width="140" height="56" loading="lazy" decoding="async" /></div>
+        @foreach ($brands as $brand)
+          <div class="marquee-item" aria-hidden="true"><img src="{{ asset($brand->image) }}" alt="" width="140" height="56" loading="lazy" decoding="async" /></div>
         @endforeach
       </div>
     </div>
   </section>
+  @endif
 @endsection
