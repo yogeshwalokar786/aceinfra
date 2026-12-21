@@ -272,13 +272,30 @@ CREATE TABLE IF NOT EXISTS `team_members` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `role` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `education` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `bio` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `photo` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'assets/img/director-placeholder.svg',
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
   `sort_order` int unsigned NOT NULL DEFAULT '0',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+SET @has_tm_edu = (
+  SELECT COUNT(*) FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'team_members' AND COLUMN_NAME = 'education'
+);
+SET @alter_tm_sql = IF(
+  @has_tm_edu = 0,
+  'ALTER TABLE `team_members`
+    ADD COLUMN `education` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL AFTER `role`,
+    ADD COLUMN `is_active` tinyint(1) NOT NULL DEFAULT 1 AFTER `photo`',
+  'SELECT 1'
+);
+PREPARE stmt_tm FROM @alter_tm_sql;
+EXECUTE stmt_tm;
+DEALLOCATE PREPARE stmt_tm;
 
 CREATE TABLE IF NOT EXISTS `faqs` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,

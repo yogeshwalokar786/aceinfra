@@ -8,6 +8,7 @@ use App\Http\Controllers\AdminHeroSlideController;
 use App\Http\Controllers\AdminMediaController;
 use App\Http\Controllers\AdminPageHeaderController;
 use App\Http\Controllers\AdminProjectController;
+use App\Http\Controllers\AdminTeamController;
 use App\Http\Controllers\AdminTestimonialController;
 use App\Http\Controllers\AdminTrackingController;
 use App\Http\Controllers\PageController;
@@ -76,6 +77,13 @@ Route::prefix('admin')->group(function () {
 
     Route::get('/tracking', [AdminTrackingController::class, 'index'])->name('admin.tracking.index');
     Route::put('/tracking', [AdminTrackingController::class, 'update'])->name('admin.tracking.update');
+
+    Route::get('/team', [AdminTeamController::class, 'index'])->name('admin.team.index');
+    Route::get('/team/create', [AdminTeamController::class, 'create'])->name('admin.team.create');
+    Route::post('/team', [AdminTeamController::class, 'store'])->name('admin.team.store');
+    Route::get('/team/{member}/edit', [AdminTeamController::class, 'edit'])->name('admin.team.edit');
+    Route::put('/team/{member}', [AdminTeamController::class, 'update'])->name('admin.team.update');
+    Route::delete('/team/{member}', [AdminTeamController::class, 'destroy'])->name('admin.team.destroy');
 
     Route::get('/files', [AdminFileManagerController::class, 'index'])->name('admin.files.index');
     Route::get('/files/list', [AdminFileManagerController::class, 'list'])->name('admin.files.list');

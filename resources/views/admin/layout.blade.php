@@ -434,6 +434,10 @@
         <i class="fa-solid fa-award"></i>
         <span>Brand Logos</span>
       </a>
+      <a href="{{ route('admin.team.index') }}" class="adv-nav-link {{ request()->routeIs('admin.team.*') ? 'is-active' : '' }}">
+        <i class="fa-solid fa-users"></i>
+        <span>Team Members</span>
+      </a>
 
       <div class="adv-nav-label mt-3">Marketing &amp; Tracking</div>
       <a href="{{ route('admin.tracking.index') }}" class="adv-nav-link {{ request()->routeIs('admin.tracking.*') ? 'is-active' : '' }}">

@@ -114,35 +114,44 @@
     </div>
   </section>
 
-  <!-- Leadership & Core Team (From MySQL) -->
-  <section class="sec-pad team-section-clean" id="team">
-    <div class="container">
-      <div class="row align-items-end mb-5">
-        <div class="col-lg-6">
-          <div class="eyebrow">Leadership &amp; Experts</div>
-          <h2 class="sec-title mb-0">Meet our <span>core team</span></h2>
+  @if ($teamMembers->count())
+    <!-- Leadership & Core Team -->
+    <section class="sec-pad team-section-clean" id="team">
+      <div class="container">
+        <div class="row align-items-end mb-5">
+          <div class="col-lg-6">
+            <div class="eyebrow">Leadership &amp; Experts</div>
+            <h2 class="sec-title mb-0">Meet our <span>core team</span></h2>
+          </div>
+          <div class="col-lg-5 offset-lg-1">
+            <p class="mb-0">Civil engineers, legal specialists, and land advisors dedicated to delivering zero-dispute plotted developments.</p>
+          </div>
         </div>
-        <div class="col-lg-5 offset-lg-1">
-          <p class="mb-0">Civil engineers, legal specialists, and land advisors dedicated to delivering zero-dispute plotted developments.</p>
-        </div>
-      </div>
 
-      <div class="row gy-4">
-        @foreach ($teamMembers as $member)
-          <div class="col-lg-3 col-sm-6">
-            <div class="team-card">
-              <div class="team-photo"><img src="{{ asset($member->photo) }}" alt="{{ $member->name }}" width="320" height="320" loading="lazy" decoding="async" /></div>
-              <div class="team-body">
-                <span class="team-role">{{ $member->role }}</span>
-                <h3>{{ $member->name }}</h3>
-                <p>{{ $member->bio }}</p>
+        <div class="row gy-4">
+          @foreach ($teamMembers as $member)
+            <div class="col-lg-3 col-sm-6">
+              <div class="team-card">
+                <div class="team-photo"><img src="{{ asset($member->photo ?: 'assets/img/director-placeholder.svg') }}" alt="{{ $member->name }}" width="320" height="320" loading="lazy" decoding="async" /></div>
+                <div class="team-body">
+                  <span class="team-role">{{ $member->role }}</span>
+                  <h3>{{ $member->name }}</h3>
+                  @if (!empty($member->education))
+                    <div class="small fw-semibold mb-2" style="color: #64748b;">
+                      <i class="fa-solid fa-graduation-cap text-warning me-1"></i> {{ $member->education }}
+                    </div>
+                  @endif
+                  @if (!empty($member->bio))
+                    <p>{{ $member->bio }}</p>
+                  @endif
+                </div>
               </div>
             </div>
-          </div>
-        @endforeach
+          @endforeach
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  @endif
 
   <!-- FAQ (From MySQL) -->
   <section class="sec-pad faq-section" id="faq">

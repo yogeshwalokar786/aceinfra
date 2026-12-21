@@ -93,8 +93,20 @@ class PageController extends Controller
 
     public function about()
     {
+        try {
+            $teamMembers = TeamMember::where('is_active', 1)
+                ->orderBy('sort_order')
+                ->orderByDesc('id')
+                ->get();
+            if ($teamMembers->isEmpty() && TeamMember::count() === 0) {
+                $teamMembers = $this->staticTeamMembers();
+            }
+        } catch (\Throwable $e) {
+            $teamMembers = $this->staticTeamMembers();
+        }
+
         return view('pages.about', [
-            'teamMembers' => $this->staticTeamMembers(),
+            'teamMembers' => $teamMembers,
             'faqs' => $this->staticFaqs(),
         ]);
     }
