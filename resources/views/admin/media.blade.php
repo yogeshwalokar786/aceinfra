@@ -44,7 +44,7 @@
   @endphp
 
   <!-- Featured Drone Videos Section -->
-  <div class="adv-panel p-4 mb-4">
+  <div class="adv-panel p-4 mb-4" style="border-radius:14px;">
     <form method="POST" action="{{ route('admin.media.featured.update') }}">
       @csrf
       @method('PUT')
@@ -58,12 +58,8 @@
             <input class="form-check-input" type="checkbox" id="featActive" name="is_active" value="1" @checked(($featured->is_active ?? true)) />
             <label class="form-check-label small fw-semibold" for="featActive">Active</label>
           </div>
-          <button type="button" class="btn btn-sm btn-outline-dark" onclick="addVideoRow()">
-            <i class="fa-solid fa-plus"></i> Add Video
-          </button>
-          <button type="submit" class="adv-btn-gold btn-sm">
-            <i class="fa-solid fa-floppy-disk"></i> Save Videos
-          </button>
+          <button type="button" class="btn btn-sm btn-outline-dark" onclick="addVideoRow()">+ Add Video</button>
+          <button type="submit" class="adv-btn-gold btn-sm">Save Videos</button>
         </div>
       </div>
 
@@ -155,9 +151,9 @@
     var i = ++vidSeq;
     var vidId = 'vidPath_' + i;
     var posId = 'posPath_' + i;
-    var html = '<div class="vid-subcard border rounded-3 p-3 bg-light">' +
+    var html = '<div class="vid-subcard border rounded-3 p-3 bg-white">' +
       '<div class="d-flex align-items-center justify-content-between mb-2">' +
-        '<span class="vid-card-title small fw-bold">Video #</span>' +
+        '<span class="vid-card-title small fw-bold text-dark">Video #</span>' +
         '<button type="button" class="btn btn-link btn-sm text-secondary p-0 text-decoration-none" onclick="removeVideoRow(this)">- Remove</button>' +
       '</div>' +
       '<div class="row g-2">' +
