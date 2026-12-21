@@ -215,6 +215,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (4, '2026_12_12_000001_create_ace_infra_tables', 1)
 ON DUPLICATE KEY UPDATE `batch` = VALUES(`batch`);
 
+DELETE FROM `projects` WHERE `slug` <> 'amrutsiddhi';
+
 INSERT INTO `projects` (`id`, `slug`, `name`, `category`, `status`, `location`, `price`, `acres`, `sizes`, `approval`, `rera`, `image`, `overview`, `sort_order`, `created_at`, `updated_at`) VALUES
 (1, 'amrutsiddhi', 'Amrutsiddhi', 'ready', 'Flagship Township', 'Mouza Deoli (Nistane), Kh. No. 21/1,4,5 · Butibori / MIHAN, Nagpur', 'On Request', '47 Acres · 463 Premium Plots', '1,440 – 6,000+ Sq.Ft', 'Town Planning Sanctioned · CREDAI Nagpur Metro', 'Mouza Deoli (Nistane) Kh. No. 21/1, 21/4, 21/5', 'assets/img/hero-layout-1.webp', 'Welcome to Amrutsiddhi, a sprawling 47-acre gated community of 463 premium plots at Mouza Deoli (Nistane), Kh. No. 21/1,4,5. Positioned 5 mins from Butibori Metro Station and 15 mins from Samruddhi Circle near the 1,710-acre New Nagpur IBFC and 3,846-acre Butibori MIDC-II, Amrutsiddhi offers 12m & 15m wide tar roads, electricity, common water well supply, 20% open space & public utility land, and Town Planning sanction.', 1, NOW(), NOW())
 ON DUPLICATE KEY UPDATE `name` = VALUES(`name`), `category` = VALUES(`category`), `status` = VALUES(`status`), `location` = VALUES(`location`), `price` = VALUES(`price`), `acres` = VALUES(`acres`), `sizes` = VALUES(`sizes`), `approval` = VALUES(`approval`), `rera` = VALUES(`rera`), `image` = VALUES(`image`), `overview` = VALUES(`overview`), `sort_order` = VALUES(`sort_order`), `updated_at` = NOW();
