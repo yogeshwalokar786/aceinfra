@@ -40,7 +40,8 @@
                   <span class="badge bg-dark text-warning px-3 py-2">Zero Brokerage · Direct Sale</span>
                 </div>
 
-                <div class="catalog-loc mb-3"><i class="fa-solid fa-location-dot me-1 text-warning"></i> {{ $project->location }}</div>
+                <div class="catalog-loc mb-2"><i class="fa-solid fa-location-dot me-1 text-warning"></i> {{ $project->location }}</div>
+                <p class="text-muted small mb-3">{{ \Illuminate\Support\Str::limit($project->overview, 165) }}</p>
 
                 <div class="catalog-specs mb-4">
                   <div><span>Total Scale</span><strong>{{ $project->acres }}</strong></div>

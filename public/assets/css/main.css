@@ -1407,6 +1407,25 @@ button {
   gap: 28px;
 }
 
+@media (min-width: 992px) {
+  .home-projects-grid.is-single {
+    grid-template-columns: 1fr;
+  }
+  .home-projects-grid.is-single .home-project-card {
+    display: grid;
+    grid-template-columns: 46% 54%;
+    align-items: stretch;
+  }
+  .home-projects-grid.is-single .home-project-media {
+    aspect-ratio: auto;
+    min-height: 320px;
+  }
+  .home-projects-grid.is-single .home-project-body {
+    padding: 32px;
+    justify-content: center;
+  }
+}
+
 .home-project-card {
   background: var(--c-white);
   border: none;
