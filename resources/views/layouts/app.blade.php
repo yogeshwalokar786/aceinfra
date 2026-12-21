@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="@yield('meta_description', 'Ace Infra Private Limited — MahaRERA-approved plotted developments and land infrastructure in Nagpur.')" />
   <title>@yield('title', 'Ace Infra Private Limited — Plotted Layouts & Land Development')</title>
+  @stack('head_seo')
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />

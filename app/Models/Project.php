@@ -13,6 +13,8 @@ class Project extends Model
         'map_lat', 'map_lng', 'zoning_map_image',
         'plot_configs', 'amenities', 'growth_drivers',
         'connectivity', 'gallery_images',
+        'meta_title', 'meta_description', 'meta_keywords', 'meta_robots',
+        'canonical_url', 'og_title', 'og_description', 'og_image', 'schema_json',
         'overview', 'sort_order',
     ];
 

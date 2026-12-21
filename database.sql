@@ -131,6 +131,15 @@ CREATE TABLE IF NOT EXISTS `projects` (
   `growth_drivers` longtext COLLATE utf8mb4_unicode_ci,
   `connectivity` longtext COLLATE utf8mb4_unicode_ci,
   `gallery_images` longtext COLLATE utf8mb4_unicode_ci,
+  `meta_title` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `meta_description` text COLLATE utf8mb4_unicode_ci,
+  `meta_keywords` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `meta_robots` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT 'index, follow',
+  `canonical_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `og_title` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `og_description` text COLLATE utf8mb4_unicode_ci,
+  `og_image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `schema_json` longtext COLLATE utf8mb4_unicode_ci,
   `overview` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `sort_order` int unsigned NOT NULL DEFAULT '0',
   `created_at` timestamp NULL DEFAULT NULL,
@@ -163,6 +172,28 @@ SET @alter_proj_sql = IF(
 PREPARE stmt_proj FROM @alter_proj_sql;
 EXECUTE stmt_proj;
 DEALLOCATE PREPARE stmt_proj;
+
+SET @has_proj_seo = (
+  SELECT COUNT(*) FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'projects' AND COLUMN_NAME = 'meta_title'
+);
+SET @alter_proj_seo = IF(
+  @has_proj_seo = 0,
+  'ALTER TABLE `projects`
+    ADD COLUMN `meta_title` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL AFTER `gallery_images`,
+    ADD COLUMN `meta_description` text COLLATE utf8mb4_unicode_ci AFTER `meta_title`,
+    ADD COLUMN `meta_keywords` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL AFTER `meta_description`,
+    ADD COLUMN `meta_robots` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT ''index, follow'' AFTER `meta_keywords`,
+    ADD COLUMN `canonical_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL AFTER `meta_robots`,
+    ADD COLUMN `og_title` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL AFTER `canonical_url`,
+    ADD COLUMN `og_description` text COLLATE utf8mb4_unicode_ci AFTER `og_title`,
+    ADD COLUMN `og_image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL AFTER `og_description`,
+    ADD COLUMN `schema_json` longtext COLLATE utf8mb4_unicode_ci AFTER `og_image`',
+  'SELECT 1'
+);
+PREPARE stmt_proj_seo FROM @alter_proj_seo;
+EXECUTE stmt_proj_seo;
+DEALLOCATE PREPARE stmt_proj_seo;
 
 CREATE TABLE IF NOT EXISTS `testimonials` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,

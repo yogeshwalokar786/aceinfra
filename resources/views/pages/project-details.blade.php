@@ -1,6 +1,49 @@
 @extends('layouts.app')
 
-@section('title', $project->name . ' — Ace Infra Private Limited')
+@php
+  $seoTitle = $project->meta_title ?: ($project->name . ' — Ace Infra Private Limited');
+  $seoDesc = $project->meta_description ?: \Illuminate\Support\Str::limit(strip_tags($project->overview ?: $project->name), 155);
+  $seoRobots = $project->meta_robots ?: 'index, follow';
+  $seoCanonical = $project->canonical_url ?: url()->current();
+  $ogTitle = $project->og_title ?: $seoTitle;
+  $ogDesc = $project->og_description ?: $seoDesc;
+  $ogImg = asset(str_replace('.jpg', '.webp', $project->og_image ?: ($project->image ?: 'assets/img/hero-layout-1.webp')));
+@endphp
+
+@section('title', $seoTitle)
+@section('meta_description', $seoDesc)
+
+@push('head_seo')
+  <meta name="robots" content="{{ $seoRobots }}" />
+  @if (!empty($project->meta_keywords))
+    <meta name="keywords" content="{{ $project->meta_keywords }}" />
+  @endif
+  <link rel="canonical" href="{{ $seoCanonical }}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{ $seoCanonical }}" />
+  <meta property="og:title" content="{{ $ogTitle }}" />
+  <meta property="og:description" content="{{ $ogDesc }}" />
+  <meta property="og:image" content="{{ $ogImg }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ $ogTitle }}" />
+  <meta name="twitter:description" content="{{ $ogDesc }}" />
+  <meta name="twitter:image" content="{{ $ogImg }}" />
+  @if (!empty($project->schema_json))
+    <script type="application/ld+json">{!! $project->schema_json !!}</script>
+  @else
+    <script type="application/ld+json">
+      {!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'RealEstateListing',
+        'name' => $project->name,
+        'description' => $seoDesc,
+        'url' => $seoCanonical,
+        'image' => $ogImg,
+        'address' => $project->location ?: 'Nagpur, Maharashtra',
+      ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
+  @endif
+@endpush
 
 @section('content')
   @php

@@ -316,6 +316,76 @@
           </div>
           <div id="pfGalleryWrap" class="d-grid gap-3"></div>
         </div>
+
+        <!-- SEO & Open Graph -->
+        <div class="pf-card">
+          <div class="pf-card-head">
+            <h2 class="pf-card-title">SEO &amp; Open Graph</h2>
+            <span class="badge bg-success-subtle text-success border border-success-subtle" style="font-size:11px;">SERP Preview</span>
+          </div>
+
+          <!-- Google SERP Preview -->
+          <div class="p-3 rounded-3 border bg-light mb-3">
+            <div class="text-uppercase text-secondary fw-bold mb-1" style="font-size:10px;letter-spacing:0.06em;">Google Search Preview</div>
+            <div class="text-success small mb-1" id="serpUrl">{{ url('/projects') }}/{{ $isEdit ? $project->slug : 'your-slug' }}</div>
+            <div class="fw-bold mb-1" style="color:#1a0dab;font-size:15px;" id="serpTitle">{{ old('meta_title', $project->meta_title ?? '') ?: (($project->name ?? 'Page Title') . ' — Ace Infra Private Limited') }}</div>
+            <div class="text-secondary small" id="serpDesc">{{ old('meta_description', $project->meta_description ?? '') ?: 'Add a concise meta description (140–160 characters) to improve click-through rate in search results.' }}</div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-7">
+              <div class="d-flex justify-content-between">
+                <label class="pf-label">Meta Title</label>
+                <span class="text-secondary" style="font-size:11px;" id="metaTitleCnt">0 / 60</span>
+              </div>
+              <input type="text" name="meta_title" id="pfMetaTitle" class="form-control form-control-sm" placeholder="Recommended 50–60 characters" value="{{ old('meta_title', $project->meta_title ?? '') }}" oninput="updateSerpPreview()" />
+            </div>
+            <div class="col-md-5">
+              <label class="pf-label">Search Engine Indexing (Robots)</label>
+              @php $robots = old('meta_robots', $project->meta_robots ?? 'index, follow'); @endphp
+              <select name="meta_robots" class="form-select form-select-sm">
+                <option value="index, follow" @selected($robots === 'index, follow')>index, follow (Recommended)</option>
+                <option value="noindex, follow" @selected($robots === 'noindex, follow')>noindex, follow</option>
+                <option value="index, nofollow" @selected($robots === 'index, nofollow')>index, nofollow</option>
+                <option value="noindex, nofollow" @selected($robots === 'noindex, nofollow')>noindex, nofollow</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <div class="d-flex justify-content-between">
+                <label class="pf-label">Meta Description</label>
+                <span class="text-secondary" style="font-size:11px;" id="metaDescCnt">0 / 160</span>
+              </div>
+              <textarea name="meta_description" id="pfMetaDesc" class="form-control form-control-sm" rows="2" placeholder="Recommended 140–160 characters summarizing this page for search engines" oninput="updateSerpPreview()">{{ old('meta_description', $project->meta_description ?? '') }}</textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="pf-label">Focus &amp; Meta Keywords</label>
+              <input type="text" name="meta_keywords" class="form-control form-control-sm" placeholder="nagpur residential plots, amrutsiddhi, ace infra" value="{{ old('meta_keywords', $project->meta_keywords ?? '') }}" />
+            </div>
+            <div class="col-md-6">
+              <label class="pf-label">Canonical URL</label>
+              <input type="text" name="canonical_url" class="form-control form-control-sm" placeholder="{{ url('/projects') }}/{{ $isEdit ? $project->slug : 'project-slug' }}" value="{{ old('canonical_url', $project->canonical_url ?? '') }}" />
+            </div>
+            <div class="col-md-6">
+              <label class="pf-label">Open Graph (Social) Title</label>
+              <input type="text" name="og_title" class="form-control form-control-sm" placeholder="Defaults to Meta Title if blank" value="{{ old('og_title', $project->og_title ?? '') }}" />
+            </div>
+            <div class="col-md-6">
+              <label class="pf-label">Open Graph (Social) Description</label>
+              <input type="text" name="og_description" class="form-control form-control-sm" placeholder="Defaults to Meta Description if blank" value="{{ old('og_description', $project->og_description ?? '') }}" />
+            </div>
+            <div class="col-md-8">
+              <label class="pf-label">Open Graph Image</label>
+              <div class="input-group input-group-sm">
+                <input type="text" name="og_image" id="pfOgImg" class="form-control" placeholder="Defaults to Hero Image if blank" value="{{ old('og_image', $project->og_image ?? '') }}" />
+                <button type="button" class="btn btn-outline-dark" onclick="pickPath('pfOgImg')">Select / Upload via File Manager</button>
+              </div>
+            </div>
+            <div class="col-12">
+              <label class="pf-label">Custom JSON-LD Schema (Optional — auto-generated if blank)</label>
+              <textarea name="schema_json" class="form-control form-control-sm" rows="3" style="font-family:monospace;font-size:12px;" placeholder='{"@context":"https://schema.org","@type":"RealEstateListing",...}'>{{ old('schema_json', $project->schema_json ?? '') }}</textarea>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- RIGHT SIDEBAR COLUMN -->
@@ -718,10 +788,21 @@
     renumberWrap('pfGalleryWrap', 'Photo');
   }
 
+  function updateSerpPreview() {
+    var mt = (document.getElementById('pfMetaTitle').value || '').trim();
+    var md = (document.getElementById('pfMetaDesc').value || '').trim();
+    var nm = (document.getElementById('pfName').value || '').trim();
+    document.getElementById('metaTitleCnt').textContent = mt.length + ' / 60';
+    document.getElementById('metaDescCnt').textContent = md.length + ' / 160';
+    document.getElementById('serpTitle').textContent = mt || ((nm || 'Page Title') + ' — Ace Infra Private Limited');
+    document.getElementById('serpDesc').textContent = md || 'Add a concise meta description (140–160 characters) to improve click-through rate in search results.';
+  }
+
   (function initForm() {
     syncThumb('pfImage', 'prev_pfImage');
     syncThumb('pfLogo', 'prev_pfLogo');
     syncPdfLink();
+    updateSerpPreview();
 
     var plots = @json(array_values($plotRows));
     var amenities = @json(array_values($amenityRows));
