@@ -72,31 +72,7 @@
   </section>
 
   <!-- Director's Desk -->
-  <section class="sec-pad director-section">
-    <div class="container">
-      <div class="row align-items-center gy-5">
-        <div class="col-lg-5">
-          <div class="director-card">
-            <div class="director-photo"><img src="{{ asset('assets/img/director-placeholder.svg') }}" alt="Mr. Mahesh Balpande - Managing Director" width="400" height="400" loading="lazy" decoding="async" /></div>
-            <div class="director-badge"><span>Managing Director</span><strong>Mr. Mahesh Balpande</strong></div>
-          </div>
-        </div>
-        <div class="col-lg-6 offset-lg-1">
-          <div class="eyebrow">Leadership</div>
-          <h2 class="sec-title">Building land assets with <span>integrity &amp; clarity</span></h2>
-          <blockquote class="director-quote">
-            “At Ace Infra Private Limited, every plotted layout begins with one non-negotiable promise — 30-year vetted legal titles, infrastructure completed before handover, and growth corridors built for generational value.”
-          </blockquote>
-          <p class="director-note">Under Mr. Mahesh Balpande's leadership, Ace Infra has delivered 24+ zero-dispute townships trusted by over 4,200 plot owners and leading national banks.</p>
-          <div class="director-highlights">
-            <div class="dh-item"><strong>18+ Years</strong><span>Infra Leadership</span></div>
-            <div class="dh-item"><strong>24+ Layouts</strong><span>Zero-Dispute Handover</span></div>
-            <div class="dh-item"><strong>4,200+</strong><span>Plot Owners</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  @include('partials.director-section')
 
   <!-- Core Pillars -->
   <section class="sec-pad cap-section">

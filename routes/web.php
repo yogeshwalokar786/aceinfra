@@ -79,6 +79,7 @@ Route::prefix('admin')->group(function () {
     Route::put('/tracking', [AdminTrackingController::class, 'update'])->name('admin.tracking.update');
 
     Route::get('/team', [AdminTeamController::class, 'index'])->name('admin.team.index');
+    Route::put('/team/director', [AdminTeamController::class, 'updateDirector'])->name('admin.team.director.update');
     Route::get('/team/create', [AdminTeamController::class, 'create'])->name('admin.team.create');
     Route::post('/team', [AdminTeamController::class, 'store'])->name('admin.team.store');
     Route::get('/team/{member}/edit', [AdminTeamController::class, 'edit'])->name('admin.team.edit');

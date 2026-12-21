@@ -543,4 +543,30 @@ INSERT INTO `tracking_settings` (`id`, `is_enabled`, `created_at`, `updated_at`)
 (1, 1, NOW(), NOW())
 ON DUPLICATE KEY UPDATE `updated_at` = NOW();
 
+CREATE TABLE IF NOT EXISTS `director_settings` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `role` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `education` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `photo` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT 'assets/img/director-placeholder.svg',
+  `eyebrow` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `quote` text COLLATE utf8mb4_unicode_ci,
+  `note` text COLLATE utf8mb4_unicode_ci,
+  `stat1_val` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `stat1_label` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `stat2_val` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `stat2_label` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `stat3_val` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `stat3_label` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `director_settings` (`id`, `is_active`, `name`, `role`, `education`, `photo`, `eyebrow`, `title`, `quote`, `note`, `stat1_val`, `stat1_label`, `stat2_val`, `stat2_label`, `stat3_val`, `stat3_label`, `created_at`, `updated_at`) VALUES
+(1, 1, 'Mr. Mahesh Balpande', 'Managing Director', NULL, 'assets/img/director-placeholder.svg', 'From The Director''s Desk', 'Building land assets with <span>integrity &amp; clarity</span>', '“At Ace Infra Private Limited, every plotted layout begins with one non-negotiable promise — 30-year vetted legal titles, infrastructure completed before handover, and growth corridors built for generational value.”', 'Our engineering and legal teams personally audit every parcel before launch so families and investors can register with complete confidence.', '18+ Years', 'Land & Infra Leadership', '24+ Layouts', 'Zero-Dispute Handover', '650+ Acres', 'Master-Planned', NOW(), NOW())
+ON DUPLICATE KEY UPDATE `updated_at` = NOW();
+
 SET FOREIGN_KEY_CHECKS = 1;
