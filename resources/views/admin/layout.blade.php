@@ -430,6 +430,10 @@
         <i class="fa-solid fa-award"></i>
         <span>Brand Logos</span>
       </a>
+      <a href="{{ route('admin.projects.index') }}" class="adv-nav-link {{ request()->routeIs('admin.projects.*') ? 'is-active' : '' }}">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <span>Projects</span>
+      </a>
       <a href="{{ route('admin.profile') }}" class="adv-nav-link {{ request()->routeIs('admin.profile*') ? 'is-active' : '' }}">
         <i class="fa-solid fa-user-gear"></i>
         <span>Profile &amp; Password</span>

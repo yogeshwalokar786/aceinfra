@@ -7,6 +7,7 @@ use App\Http\Controllers\AdminFileManagerController;
 use App\Http\Controllers\AdminHeroSlideController;
 use App\Http\Controllers\AdminMediaController;
 use App\Http\Controllers\AdminPageHeaderController;
+use App\Http\Controllers\AdminProjectController;
 use App\Http\Controllers\AdminTestimonialController;
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
@@ -62,6 +63,11 @@ Route::prefix('admin')->group(function () {
     Route::post('/brands', [AdminBrandLogoController::class, 'store'])->name('admin.brands.store');
     Route::put('/brands/{brand}', [AdminBrandLogoController::class, 'update'])->name('admin.brands.update');
     Route::delete('/brands/{brand}', [AdminBrandLogoController::class, 'destroy'])->name('admin.brands.destroy');
+
+    Route::get('/projects', [AdminProjectController::class, 'index'])->name('admin.projects.index');
+    Route::post('/projects', [AdminProjectController::class, 'store'])->name('admin.projects.store');
+    Route::put('/projects/{project}', [AdminProjectController::class, 'update'])->name('admin.projects.update');
+    Route::delete('/projects/{project}', [AdminProjectController::class, 'destroy'])->name('admin.projects.destroy');
 
     Route::get('/files', [AdminFileManagerController::class, 'index'])->name('admin.files.index');
     Route::get('/files/list', [AdminFileManagerController::class, 'list'])->name('admin.files.list');

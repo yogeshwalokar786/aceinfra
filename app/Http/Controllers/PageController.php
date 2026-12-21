@@ -7,6 +7,7 @@ use App\Models\Career;
 use App\Models\CareerApplication;
 use App\Models\HeroSlide;
 use App\Models\PressClipping;
+use App\Models\Project;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -72,9 +73,18 @@ class PageController extends Controller
             ])->mapInto(Fluent::class);
         }
 
+        try {
+            $projects = Project::orderBy('sort_order')->orderByDesc('id')->get();
+            if ($projects->isEmpty() && Project::count() === 0) {
+                $projects = $this->staticProjects();
+            }
+        } catch (\Throwable $e) {
+            $projects = $this->staticProjects();
+        }
+
         return view('pages.home', [
             'heroSlides' => $heroSlides,
-            'projects' => $this->staticProjects(),
+            'projects' => $projects,
             'testimonials' => $testimonials,
             'brands' => $brands,
         ]);
@@ -90,14 +100,30 @@ class PageController extends Controller
 
     public function projects()
     {
+        try {
+            $projects = Project::orderBy('sort_order')->orderByDesc('id')->get();
+            if ($projects->isEmpty() && Project::count() === 0) {
+                $projects = $this->staticProjects();
+            }
+        } catch (\Throwable $e) {
+            $projects = $this->staticProjects();
+        }
+
         return view('pages.projects', [
-            'projects' => $this->staticProjects(),
+            'projects' => $projects,
         ]);
     }
 
     public function projectDetails(string $slug = 'amrutsiddhi')
     {
-        $project = $this->staticProjects()->firstWhere('slug', $slug);
+        try {
+            $project = Project::where('slug', $slug)->first();
+            if (! $project && Project::count() === 0) {
+                $project = $this->staticProjects()->firstWhere('slug', $slug);
+            }
+        } catch (\Throwable $e) {
+            $project = $this->staticProjects()->firstWhere('slug', $slug);
+        }
 
         if (! $project) {
             abort(404);
