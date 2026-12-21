@@ -74,8 +74,40 @@ class AdminProjectController extends Controller
             'approval' => ['required', 'string', 'max:255'],
             'rera' => ['required', 'string', 'max:255'],
             'image' => ['required', 'string', 'max:255'],
+            'logo_image' => ['nullable', 'string', 'max:255'],
+            'brochure_path' => ['nullable', 'string', 'max:255'],
+            'approved_banks' => ['nullable', 'string', 'max:255'],
+            'map_lat' => ['nullable', 'string', 'max:40'],
+            'map_lng' => ['nullable', 'string', 'max:40'],
+            'zoning_map_image' => ['nullable', 'string', 'max:255'],
             'overview' => ['required', 'string'],
         ]);
+
+        $cleanRows = function (string $key, array $fields) use ($request): array {
+            $rows = $request->input($key, []);
+            if (! is_array($rows)) {
+                return [];
+            }
+            $out = [];
+            foreach ($rows as $r) {
+                if (! is_array($r)) {
+                    continue;
+                }
+                $item = [];
+                $hasContent = false;
+                foreach ($fields as $f) {
+                    $val = trim((string) ($r[$f] ?? ''));
+                    $item[$f] = $val;
+                    if ($val !== '' && $f !== 'icon' && $f !== 'status') {
+                        $hasContent = true;
+                    }
+                }
+                if ($hasContent) {
+                    $out[] = $item;
+                }
+            }
+            return $out;
+        };
 
         return [
             'name' => trim($data['name']),
@@ -88,6 +120,17 @@ class AdminProjectController extends Controller
             'approval' => trim($data['approval']),
             'rera' => trim($data['rera']),
             'image' => trim($data['image']),
+            'logo_image' => trim((string) ($data['logo_image'] ?? '')) ?: null,
+            'brochure_path' => trim((string) ($data['brochure_path'] ?? '')) ?: null,
+            'approved_banks' => trim((string) ($data['approved_banks'] ?? '')) ?: 'SBI, HDFC, ICICI & Axis Bank',
+            'map_lat' => trim((string) ($data['map_lat'] ?? '')) ?: null,
+            'map_lng' => trim((string) ($data['map_lng'] ?? '')) ?: null,
+            'zoning_map_image' => trim((string) ($data['zoning_map_image'] ?? '')) ?: null,
+            'plot_configs' => $cleanRows('plot_configs', ['dimension', 'area', 'facing', 'status']),
+            'amenities' => $cleanRows('amenities', ['icon', 'title', 'sub']),
+            'growth_drivers' => $cleanRows('growth_drivers', ['icon', 'title', 'sub']),
+            'connectivity' => $cleanRows('connectivity', ['icon', 'time', 'title', 'desc']),
+            'gallery_images' => $cleanRows('gallery_images', ['image', 'caption']),
             'overview' => trim($data['overview']),
             'sort_order' => 0,
         ];
