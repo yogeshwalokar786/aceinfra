@@ -27,7 +27,7 @@
       height: 100vh;
       position: sticky;
       top: 0;
-      overflow-y: auto;
+      overflow: hidden;
       background: #0f1117;
       border-right: 1px solid rgba(255, 255, 255, 0.07);
       display: flex;
@@ -41,6 +41,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-shrink: 0;
     }
     .adv-brand-link {
       display: inline-flex;
@@ -67,9 +68,16 @@
     .adv-nav {
       padding: 20px 14px;
       flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
       display: flex;
       flex-direction: column;
       gap: 6px;
+    }
+    .adv-nav::-webkit-scrollbar {
+      display: none;
     }
     .adv-nav-label {
       font-size: 10.5px;
@@ -124,6 +132,7 @@
     .adv-sidebar-foot {
       padding: 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
+      flex-shrink: 0;
     }
     .adv-user-card {
       display: flex;
