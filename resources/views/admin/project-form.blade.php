@@ -612,13 +612,48 @@
     renumberWrap(wrapId, label);
   }
 
+  function onIconSelectChange(sel, hiddenId, customId, previewId) {
+    var hidden = document.getElementById(hiddenId);
+    var custom = document.getElementById(customId);
+    var prev = document.getElementById(previewId);
+    if (sel.value === '__custom__') {
+      custom.classList.remove('d-none');
+      custom.focus();
+      var val = (custom.value || '').trim() || 'fa-star';
+      hidden.value = val;
+      prev.innerHTML = '<i class="fa-solid ' + escHtml(val) + '"></i>';
+    } else {
+      custom.classList.add('d-none');
+      hidden.value = sel.value;
+      prev.innerHTML = '<i class="fa-solid ' + escHtml(sel.value) + '"></i>';
+    }
+  }
+
+  function onCustomIconInput(inp, hiddenId, previewId) {
+    var val = inp.value.trim();
+    document.getElementById(hiddenId).value = val;
+    document.getElementById(previewId).innerHTML = '<i class="fa-solid ' + escHtml(val || 'fa-star') + '"></i>';
+  }
+
   function iconSelectHtml(name, selected, previewId) {
-    return '<div class="d-flex align-items-center gap-2">' +
-      '<span class="pf-icon-box" id="' + previewId + '"><i class="fa-solid ' + escHtml(selected || 'fa-road') + '"></i></span>' +
-      '<select name="' + name + '" class="form-select form-select-sm" onchange="document.getElementById(\'' + previewId + '\').innerHTML=\'<i class=\\\'fa-solid \' + this.value + \'\\\'></i>\'">' +
-      iconOptions.map(function (o) {
-        return '<option value="' + o[0] + '"' + (selected === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
-      }).join('') + '</select></div>';
+    var val = selected || 'fa-road';
+    var isPreset = iconOptions.some(function (o) { return o[0] === val; });
+    var uid = previewId + '_ic';
+    var hiddenId = uid + '_val';
+    var customId = uid + '_cus';
+    return '<div>' +
+      '<input type="hidden" name="' + name + '" id="' + hiddenId + '" value="' + escHtml(val) + '">' +
+      '<div class="d-flex align-items-center gap-2">' +
+        '<span class="pf-icon-box" id="' + previewId + '"><i class="fa-solid ' + escHtml(val) + '"></i></span>' +
+        '<select class="form-select form-select-sm" onchange="onIconSelectChange(this,\'' + hiddenId + '\',\'' + customId + '\',\'' + previewId + '\')">' +
+        iconOptions.map(function (o) {
+          return '<option value="' + o[0] + '"' + (isPreset && val === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+        }).join('') +
+        '<option value="__custom__"' + (!isPreset ? ' selected' : '') + '>Custom Icon (FA class)...</option>' +
+        '</select>' +
+      '</div>' +
+      '<input type="text" id="' + customId + '" class="form-control form-control-sm mt-1 ' + (!isPreset ? '' : 'd-none') + '" placeholder="e.g. fa-umbrella or fa-mosque" value="' + escHtml(!isPreset ? val : '') + '" oninput="onCustomIconInput(this,\'' + hiddenId + '\',\'' + previewId + '\')">' +
+    '</div>';
   }
 
   function addPlotRow(d) {
