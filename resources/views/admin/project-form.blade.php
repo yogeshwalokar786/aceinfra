@@ -173,7 +173,7 @@
           <div class="row g-3">
             <div class="col-md-6">
               <label class="pf-label">Project Name *</label>
-              <input type="text" name="name" id="pfName" class="form-control" placeholder="e.g., Amrutsiddhi" required value="{{ old('name', $project->name ?? '') }}" />
+              <input type="text" name="name" id="pfName" class="form-control" placeholder="Add project name" required value="{{ old('name', $project->name ?? '') }}" />
             </div>
             <div class="col-md-6">
               <label class="pf-label">URL Slug</label>
@@ -181,15 +181,15 @@
             </div>
             <div class="col-md-6">
               <label class="pf-label">Status Pill</label>
-              <input type="text" name="status" class="form-control" placeholder="Flagship Township" value="{{ old('status', $project->status ?? '') }}" />
+              <input type="text" name="status" class="form-control" placeholder="Add status badge" value="{{ old('status', $project->status ?? '') }}" />
             </div>
             <div class="col-md-6">
               <label class="pf-label">Location</label>
-              <input type="text" name="location" class="form-control" placeholder="Mouza Deoli, Butibori / MIHAN, Nagpur" value="{{ old('location', $project->location ?? '') }}" />
+              <input type="text" name="location" class="form-control" placeholder="Add project location" value="{{ old('location', $project->location ?? '') }}" />
             </div>
             <div class="col-12">
               <label class="pf-label">Overview Text</label>
-              <textarea name="overview" class="form-control" rows="4" placeholder="Describe the project layout, approvals, and highlights...">{{ old('overview', $project->overview ?? '') }}</textarea>
+              <textarea name="overview" class="form-control" rows="4" placeholder="Add project overview...">{{ old('overview', $project->overview ?? '') }}</textarea>
             </div>
           </div>
         </div>
@@ -202,27 +202,27 @@
           <div class="row g-3">
             <div class="col-md-6">
               <label class="pf-label">Starting Price</label>
-              <input type="text" name="price" class="form-control" placeholder="On Request or ₹3,500 / sq.ft" value="{{ old('price', $project->price ?? '') }}" />
+              <input type="text" name="price" class="form-control" placeholder="Add starting price" value="{{ old('price', $project->price ?? '') }}" />
             </div>
             <div class="col-md-6">
               <label class="pf-label">Total Acres / Plots</label>
-              <input type="text" name="acres" class="form-control" placeholder="47 Acres · 463 Premium Plots" value="{{ old('acres', $project->acres ?? '') }}" />
+              <input type="text" name="acres" class="form-control" placeholder="Add total acres / plots" value="{{ old('acres', $project->acres ?? '') }}" />
             </div>
             <div class="col-md-6">
               <label class="pf-label">Plot Sizes</label>
-              <input type="text" name="sizes" class="form-control" placeholder="1,440 – 6,000+ Sq.Ft" value="{{ old('sizes', $project->sizes ?? '') }}" />
+              <input type="text" name="sizes" class="form-control" placeholder="Add plot sizes" value="{{ old('sizes', $project->sizes ?? '') }}" />
             </div>
             <div class="col-md-6">
               <label class="pf-label">Approved Banks</label>
-              <input type="text" name="approved_banks" class="form-control" placeholder="SBI, HDFC, ICICI & Axis Bank" value="{{ old('approved_banks', $project->approved_banks ?? '') }}" />
+              <input type="text" name="approved_banks" class="form-control" placeholder="Add approved banks" value="{{ old('approved_banks', $project->approved_banks ?? '') }}" />
             </div>
             <div class="col-md-6">
               <label class="pf-label">Sanction / Approval</label>
-              <input type="text" name="approval" class="form-control" placeholder="Town Planning Sanctioned · CREDAI" value="{{ old('approval', $project->approval ?? '') }}" />
+              <input type="text" name="approval" class="form-control" placeholder="Add sanction / approval details" value="{{ old('approval', $project->approval ?? '') }}" />
             </div>
             <div class="col-md-6">
               <label class="pf-label">Khasra / RERA No.</label>
-              <input type="text" name="rera" class="form-control" placeholder="Kh. No. 21/1, 21/4, 21/5 or P505..." value="{{ old('rera', $project->rera ?? '') }}" />
+              <input type="text" name="rera" class="form-control" placeholder="Add Khasra or RERA number" value="{{ old('rera', $project->rera ?? '') }}" />
             </div>
           </div>
         </div>
@@ -247,7 +247,7 @@
             </div>
             <div class="col-md-6">
               <div class="input-group input-group-sm">
-                <input type="text" id="pfMapSearch" class="form-control" placeholder="Search place (e.g. Butibori, Nagpur)" onkeydown="if(event.key==='Enter'){event.preventDefault();searchMapPlace();}" />
+                <input type="text" id="pfMapSearch" class="form-control" placeholder="Search place or city" onkeydown="if(event.key==='Enter'){event.preventDefault();searchMapPlace();}" />
                 <button type="button" class="btn btn-dark" onclick="searchMapPlace()">Find</button>
               </div>
             </div>
@@ -359,7 +359,7 @@
             </div>
             <div class="col-md-6">
               <label class="pf-label">Focus &amp; Meta Keywords</label>
-              <input type="text" name="meta_keywords" class="form-control form-control-sm" placeholder="nagpur residential plots, amrutsiddhi, ace infra" value="{{ old('meta_keywords', $project->meta_keywords ?? '') }}" />
+              <input type="text" name="meta_keywords" class="form-control form-control-sm" placeholder="Add focus &amp; meta keywords" value="{{ old('meta_keywords', $project->meta_keywords ?? '') }}" />
             </div>
             <div class="col-md-6">
               <label class="pf-label">Canonical URL</label>
@@ -421,9 +421,10 @@
           <div class="pf-card">
             <div class="pf-card-head">
               <h2 class="pf-card-title">Hero Image</h2>
+              <button type="button" class="pf-remove-btn" onclick="clearPath('pfImage','prev_pfImage')">Clear</button>
             </div>
             <div class="pf-media-preview" id="prev_pfImage">No image selected</div>
-            <input type="text" name="image" id="pfImage" class="form-control form-control-sm mb-2" required value="{{ old('image', $project->image ?? 'assets/img/hero-layout-1.webp') }}" oninput="syncThumb('pfImage','prev_pfImage')" />
+            <input type="text" name="image" id="pfImage" class="form-control form-control-sm mb-2" placeholder="Select hero image via File Manager" value="{{ old('image', $project->image ?? '') }}" oninput="syncThumb('pfImage','prev_pfImage')" />
             <button type="button" class="pf-fm-btn" onclick="pickPath('pfImage','prev_pfImage')">Select / Upload via File Manager</button>
           </div>
 
@@ -444,7 +445,7 @@
               <h2 class="pf-card-title">Project Brochure</h2>
               <button type="button" class="pf-remove-btn" onclick="clearPath('pfBrochure', null, syncPdfLink)">Clear</button>
             </div>
-            <input type="text" name="brochure_path" id="pfBrochure" class="form-control form-control-sm mb-2" placeholder="assets/docs/brochure.pdf" value="{{ old('brochure_path', $project->brochure_path ?? '') }}" oninput="syncPdfLink()" />
+            <input type="text" name="brochure_path" id="pfBrochure" class="form-control form-control-sm mb-2" placeholder="Select brochure PDF via File Manager" value="{{ old('brochure_path', $project->brochure_path ?? '') }}" oninput="syncPdfLink()" />
             <button type="button" class="pf-fm-btn" onclick="pickPath('pfBrochure', null, syncPdfLink)">Select / Upload via File Manager</button>
             <a href="#" target="_blank" id="pfPdfViewBtn" class="btn btn-sm btn-outline-dark w-100 mt-2 d-none">
               <i class="fa-solid fa-file-pdf text-danger me-1"></i> Open Selected Brochure
@@ -766,7 +767,7 @@
       '<div class="row g-2 mb-2">' +
       '<div class="col-md-4"><label class="pf-label">Icon</label>' + iconSelectHtml('connectivity[' + i + '][icon]', d.icon || 'fa-train-subway', prevId) + '</div>' +
       '<div class="col-md-3"><label class="pf-label">Time / Distance</label><input type="text" name="connectivity[' + i + '][time]" class="form-control form-control-sm" placeholder="05 MIN" value="' + escHtml(d.time) + '"></div>' +
-      '<div class="col-md-5"><label class="pf-label">Landmark Name</label><input type="text" name="connectivity[' + i + '][title]" class="form-control form-control-sm" placeholder="Butibori Metro Station" value="' + escHtml(d.title) + '"></div>' +
+      '<div class="col-md-5"><label class="pf-label">Landmark Name</label><input type="text" name="connectivity[' + i + '][title]" class="form-control form-control-sm" placeholder="Add landmark name" value="' + escHtml(d.title) + '"></div>' +
       '</div>' +
       '<div><label class="pf-label">Description</label><input type="text" name="connectivity[' + i + '][desc]" class="form-control form-control-sm" placeholder="Short description" value="' + escHtml(d.desc) + '"></div>' +
       '</div>';

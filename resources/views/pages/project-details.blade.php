@@ -47,7 +47,7 @@
 
 @section('content')
   @php
-    $coverImg = asset(str_replace('.jpg', '.webp', $project->image ?: 'assets/img/hero-layout-1.webp'));
+    $coverImg = !empty($project->image) ? asset(str_replace('.jpg', '.webp', $project->image)) : null;
     $logoImg = $project->logo_image;
     $brochure = $project->brochure_path;
     $banks = $project->approved_banks;
@@ -99,13 +99,17 @@
       <div class="row gy-5">
         <!-- Left Content -->
         <div class="col-lg-8">
-          <div class="pd-gallery-main">
-            <img id="pdMainImg" src="{{ $coverImg }}" alt="{{ $project->name }}" width="854" height="480" />
-          </div>
+          @if ($coverImg)
+            <div class="pd-gallery-main">
+              <img id="pdMainImg" src="{{ $coverImg }}" alt="{{ $project->name }}" width="854" height="480" />
+            </div>
+          @endif
 
           @if (count($gallery))
             <div class="pd-thumbs" id="pdThumbs">
-              <button type="button" class="pd-thumb active" data-img="{{ $coverImg }}"><img src="{{ $coverImg }}" alt="{{ $project->name }} view" /></button>
+              @if ($coverImg)
+                <button type="button" class="pd-thumb active" data-img="{{ $coverImg }}"><img src="{{ $coverImg }}" alt="{{ $project->name }} view" /></button>
+              @endif
               @foreach (array_slice($gallery, 0, 3) as $g)
                 <button type="button" class="pd-thumb" data-img="{{ asset($g['image']) }}"><img src="{{ asset($g['image']) }}" alt="{{ $g['caption'] ?? $project->name }}" /></button>
               @endforeach
