@@ -139,6 +139,31 @@ CREATE TABLE IF NOT EXISTS `projects` (
   UNIQUE KEY `projects_slug_unique` (`slug`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Upgrade existing `projects` table if imported over an older schema
+SET @has_proj_cols = (
+  SELECT COUNT(*) FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'projects' AND COLUMN_NAME = 'logo_image'
+);
+SET @alter_proj_sql = IF(
+  @has_proj_cols = 0,
+  'ALTER TABLE `projects`
+    ADD COLUMN `logo_image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL AFTER `image`,
+    ADD COLUMN `brochure_path` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL AFTER `logo_image`,
+    ADD COLUMN `approved_banks` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL AFTER `brochure_path`,
+    ADD COLUMN `map_lat` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL AFTER `approved_banks`,
+    ADD COLUMN `map_lng` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL AFTER `map_lat`,
+    ADD COLUMN `zoning_map_image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL AFTER `map_lng`,
+    ADD COLUMN `plot_configs` longtext COLLATE utf8mb4_unicode_ci AFTER `zoning_map_image`,
+    ADD COLUMN `amenities` longtext COLLATE utf8mb4_unicode_ci AFTER `plot_configs`,
+    ADD COLUMN `growth_drivers` longtext COLLATE utf8mb4_unicode_ci AFTER `amenities`,
+    ADD COLUMN `connectivity` longtext COLLATE utf8mb4_unicode_ci AFTER `growth_drivers`,
+    ADD COLUMN `gallery_images` longtext COLLATE utf8mb4_unicode_ci AFTER `connectivity`',
+  'SELECT 1'
+);
+PREPARE stmt_proj FROM @alter_proj_sql;
+EXECUTE stmt_proj;
+DEALLOCATE PREPARE stmt_proj;
+
 CREATE TABLE IF NOT EXISTS `testimonials` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -217,9 +242,15 @@ ON DUPLICATE KEY UPDATE `batch` = VALUES(`batch`);
 
 DELETE FROM `projects` WHERE `slug` <> 'amrutsiddhi';
 
-INSERT INTO `projects` (`id`, `slug`, `name`, `category`, `status`, `location`, `price`, `acres`, `sizes`, `approval`, `rera`, `image`, `overview`, `sort_order`, `created_at`, `updated_at`) VALUES
-(1, 'amrutsiddhi', 'Amrutsiddhi', 'ready', 'Flagship Township', 'Mouza Deoli (Nistane), Kh. No. 21/1,4,5 · Butibori / MIHAN, Nagpur', 'On Request', '47 Acres · 463 Premium Plots', '1,440 – 6,000+ Sq.Ft', 'Town Planning Sanctioned · CREDAI Nagpur Metro', 'Mouza Deoli (Nistane) Kh. No. 21/1, 21/4, 21/5', 'assets/img/hero-layout-1.webp', 'Welcome to Amrutsiddhi, a sprawling 47-acre gated community of 463 premium plots at Mouza Deoli (Nistane), Kh. No. 21/1,4,5. Positioned 5 mins from Butibori Metro Station and 15 mins from Samruddhi Circle near the 1,710-acre New Nagpur IBFC and 3,846-acre Butibori MIDC-II, Amrutsiddhi offers 12m & 15m wide tar roads, electricity, common water well supply, 20% open space & public utility land, and Town Planning sanction.', 1, NOW(), NOW())
-ON DUPLICATE KEY UPDATE `name` = VALUES(`name`), `category` = VALUES(`category`), `status` = VALUES(`status`), `location` = VALUES(`location`), `price` = VALUES(`price`), `acres` = VALUES(`acres`), `sizes` = VALUES(`sizes`), `approval` = VALUES(`approval`), `rera` = VALUES(`rera`), `image` = VALUES(`image`), `overview` = VALUES(`overview`), `sort_order` = VALUES(`sort_order`), `updated_at` = NOW();
+INSERT INTO `projects` (`id`, `slug`, `name`, `category`, `status`, `location`, `price`, `acres`, `sizes`, `approval`, `rera`, `image`, `logo_image`, `brochure_path`, `approved_banks`, `map_lat`, `map_lng`, `zoning_map_image`, `plot_configs`, `amenities`, `growth_drivers`, `connectivity`, `gallery_images`, `overview`, `sort_order`, `created_at`, `updated_at`) VALUES
+(1, 'amrutsiddhi', 'Amrutsiddhi', 'ready', 'Flagship Township', 'Mouza Deoli (Nistane), Kh. No. 21/1,4,5 · Butibori / MIHAN, Nagpur', 'On Request', '47 Acres · 463 Premium Plots', '1,440 – 6,000+ Sq.Ft', 'Town Planning Sanctioned · CREDAI Nagpur Metro', 'Mouza Deoli (Nistane) Kh. No. 21/1, 21/4, 21/5', 'assets/img/hero-layout-1.webp', 'assets/img/amrutsiddhi-logo.webp', 'assets/docs/amrutsiddhi-brochure.pdf', 'SBI, HDFC, ICICI & Axis Bank', '20.95681319', '79.04732431', 'assets/img/amrutsiddhi-zoning-map.webp',
+'[{"dimension":"30 × 40 ft","area":"1,200 Sq.Ft","facing":"East / North","status":"Available"},{"dimension":"30 × 50 ft","area":"1,500 Sq.Ft","facing":"East / North / West","status":"Available"},{"dimension":"40 × 60 ft","area":"2,400 Sq.Ft","facing":"Corner / Park-Facing","status":"Limited"}]',
+'[{"icon":"fa-expand","title":"47 Acres Township","sub":"463 well-planned residential plots"},{"icon":"fa-road","title":"12m & 15m Tar Roads","sub":"Wide paved internal road network"},{"icon":"fa-bolt","title":"Power & Water Supply","sub":"Electricity lines & common water well"},{"icon":"fa-tree","title":"20% Open Greens","sub":"Landscaped parks & fenced perimeter"},{"icon":"fa-border-all","title":"Plot Demarcation","sub":"Precisely marked boundaries & access"},{"icon":"fa-file-shield","title":"TP Sanctioned","sub":"Town Planning approved layout"}]',
+'[{"icon":"fa-city","title":"New Nagpur Business Hub","sub":"1,710-acre commercial & finance zone"},{"icon":"fa-industry","title":"Butibori Industrial Area","sub":"3,846-acre MIDC Phase II auto hub"},{"icon":"fa-battery-full","title":"EV & Battery Plant","sub":"Upcoming Vardhaan Lithium refinery"},{"icon":"fa-solar-panel","title":"Solar Energy Parks","sub":"Avaada, Jupiter & JSW Solar projects"},{"icon":"fa-train-subway","title":"Upcoming Metro Line","sub":"Proposed metro route to Butibori"},{"icon":"fa-road","title":"New Ring Road","sub":"Fast 3rd Ring Road highway access"}]',
+'[{"icon":"fa-train-subway","time":"05 MIN","title":"Butibori Metro Station","desc":"Quick access to Butibori Metro Station and upcoming metro extension corridor."},{"icon":"fa-road","time":"15 MIN","title":"Samruddhi Circle","desc":"Direct connectivity to the Samruddhi Expressway and 200ft Express Way."},{"icon":"fa-plane-departure","time":"25 MIN","title":"International Airport","desc":"Seamless highway access to MIHAN Cargo Terminal and Nagpur International Airport."},{"icon":"fa-industry","time":"10 MIN","title":"Butibori MIDC & MIHAN","desc":"Close to 3,846-acre Butibori MIDC-II, AIIMS, Infosys, and New Nagpur IBFC."}]',
+'[{"image":"assets/img/hero-layout-1.webp","caption":"Grand Township Entrance & Boulevard"},{"image":"assets/img/hero-poster.webp","caption":"Sanctioned Plot Markings & Paved Roads"},{"image":"assets/img/hero-layout-2.webp","caption":"Gated Entry & Internal Tar Roads"},{"image":"assets/img/feature-plot.webp","caption":"Landscaped Open Space & Civic Park"},{"image":"assets/img/amrutsiddhi-zoning-map.webp","caption":"Wakeshwar · NH 7 & ODR 163 Corridor Zoning Map"}]',
+'Welcome to Amrutsiddhi, a sprawling 47-acre gated community of 463 premium plots at Mouza Deoli (Nistane), Kh. No. 21/1,4,5. Positioned 5 mins from Butibori Metro Station and 15 mins from Samruddhi Circle near the 1,710-acre New Nagpur IBFC and 3,846-acre Butibori MIDC-II, Amrutsiddhi offers 12m & 15m wide tar roads, electricity, common water well supply, 20% open space & public utility land, and Town Planning sanction.', 1, NOW(), NOW())
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`), `category` = VALUES(`category`), `status` = VALUES(`status`), `location` = VALUES(`location`), `price` = VALUES(`price`), `acres` = VALUES(`acres`), `sizes` = VALUES(`sizes`), `approval` = VALUES(`approval`), `rera` = VALUES(`rera`), `image` = VALUES(`image`), `logo_image` = VALUES(`logo_image`), `brochure_path` = VALUES(`brochure_path`), `approved_banks` = VALUES(`approved_banks`), `map_lat` = VALUES(`map_lat`), `map_lng` = VALUES(`map_lng`), `zoning_map_image` = VALUES(`zoning_map_image`), `plot_configs` = VALUES(`plot_configs`), `amenities` = VALUES(`amenities`), `growth_drivers` = VALUES(`growth_drivers`), `connectivity` = VALUES(`connectivity`), `gallery_images` = VALUES(`gallery_images`), `overview` = VALUES(`overview`), `sort_order` = VALUES(`sort_order`), `updated_at` = NOW();
 
 INSERT INTO `testimonials` (`id`, `name`, `role`, `project_name`, `initials`, `quote`, `rating`, `sort_order`, `created_at`, `updated_at`) VALUES
 (1, 'Rajesh Kulkarni', 'Corner Plot Owner', 'Emerald Enclave', 'RK', '“Buying a corner plot was effortless. Their legal team shared every 30-year parent deed upfront, and our SBI loan cleared in 10 days.”', 5, 1, NOW(), NOW()),
