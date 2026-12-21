@@ -2,10 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\MediaFeatured;
 use App\Models\PressClipping;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
 
 class AdminMediaController extends Controller
 {
@@ -15,10 +13,9 @@ class AdminMediaController extends Controller
             return redirect()->route('admin.login');
         }
 
-        $clippings = PressClipping::orderBy('sort_order')->orderByDesc('id')->get();
-        $featured = MediaFeatured::first();
+        $clippings = PressClipping::orderBy('media_type')->orderBy('sort_order')->orderByDesc('id')->get();
 
-        return view('admin.media', compact('clippings', 'featured'));
+        return view('admin.media', compact('clippings'));
     }
 
     public function create(Request $request)
@@ -39,77 +36,15 @@ class AdminMediaController extends Controller
         return view('admin.media-form', compact('clipping'));
     }
 
-    public function updateFeatured(Request $request)
-    {
-        if (! $request->session()->has('admin_id')) {
-            return redirect()->route('admin.login');
-        }
-
-        $rawVideos = $request->input('videos', []);
-        $videos = [];
-        if (is_array($rawVideos)) {
-            foreach ($rawVideos as $v) {
-                if (! is_array($v)) {
-                    continue;
-                }
-                $vp = trim((string) ($v['video_path'] ?? ''));
-                if ($vp === '') {
-                    continue;
-                }
-                $videos[] = [
-                    'video_path' => $vp,
-                    'poster_path' => trim((string) ($v['poster_path'] ?? '')) ?: null,
-                    'eyebrow' => trim((string) ($v['eyebrow'] ?? '')) ?: null,
-                    'title' => trim((string) ($v['title'] ?? '')) ?: null,
-                    'description' => trim((string) ($v['description'] ?? '')) ?: null,
-                    'btn_text' => trim((string) ($v['btn_text'] ?? '')) ?: null,
-                    'btn_url' => trim((string) ($v['btn_url'] ?? '')) ?: null,
-                ];
-            }
-        }
-
-        $first = $videos[0] ?? [];
-
-        MediaFeatured::updateOrCreate(['id' => 1], [
-            'is_active' => $request->boolean('is_active'),
-            'video_path' => $first['video_path'] ?? null,
-            'poster_path' => $first['poster_path'] ?? null,
-            'eyebrow' => $first['eyebrow'] ?? null,
-            'title' => $first['title'] ?? null,
-            'description' => $first['description'] ?? null,
-            'btn_text' => $first['btn_text'] ?? null,
-            'btn_url' => $first['btn_url'] ?? null,
-            'videos' => $videos,
-        ]);
-
-        return redirect()->route('admin.media.index')->with('success', 'Media videos updated successfully.');
-    }
-
     public function store(Request $request)
     {
         if (! $request->session()->has('admin_id')) {
             return redirect()->route('admin.login');
         }
 
-        $data = $request->validate([
-            'publication' => ['required', 'string', 'max:120'],
-            'published_date' => ['required', 'string', 'max:60'],
-            'title' => ['required', 'string', 'max:255'],
-            'sort_order' => ['nullable', 'integer', 'min:0'],
-            'image_path' => ['nullable', 'string', 'max:255'],
-        ]);
+        PressClipping::create($this->validatedPayload($request));
 
-        $imagePath = trim((string) ($data['image_path'] ?? '')) ?: 'assets/img/press-placeholder.svg';
-
-        PressClipping::create([
-            'publication' => trim($data['publication']),
-            'published_date' => trim($data['published_date']),
-            'title' => trim($data['title']),
-            'sort_order' => (int) ($data['sort_order'] ?? 0),
-            'image' => $imagePath,
-        ]);
-
-        return redirect()->route('admin.media.index')->with('success', 'Press clipping added successfully.');
+        return redirect()->route('admin.media.index')->with('success', 'Media item added successfully.');
     }
 
     public function update(Request $request, PressClipping $clipping)
@@ -118,25 +53,9 @@ class AdminMediaController extends Controller
             return redirect()->route('admin.login');
         }
 
-        $data = $request->validate([
-            'publication' => ['required', 'string', 'max:120'],
-            'published_date' => ['required', 'string', 'max:60'],
-            'title' => ['required', 'string', 'max:255'],
-            'sort_order' => ['nullable', 'integer', 'min:0'],
-            'image_path' => ['nullable', 'string', 'max:255'],
-        ]);
+        $clipping->update($this->validatedPayload($request, $clipping));
 
-        $imagePath = trim((string) ($data['image_path'] ?? '')) ?: $clipping->image;
-
-        $clipping->update([
-            'publication' => trim($data['publication']),
-            'published_date' => trim($data['published_date']),
-            'title' => trim($data['title']),
-            'sort_order' => (int) ($data['sort_order'] ?? 0),
-            'image' => $imagePath,
-        ]);
-
-        return redirect()->route('admin.media.index')->with('success', 'Press clipping updated successfully.');
+        return redirect()->route('admin.media.index')->with('success', 'Media item updated successfully.');
     }
 
     public function destroy(Request $request, PressClipping $clipping)
@@ -145,32 +64,48 @@ class AdminMediaController extends Controller
             return redirect()->route('admin.login');
         }
 
-        $this->deleteUploadedImage($clipping->image);
         $clipping->delete();
 
-        return redirect()->route('admin.media.index')->with('success', 'Press clipping deleted.');
+        return redirect()->route('admin.media.index')->with('success', 'Media item deleted.');
     }
 
-    private function uploadImage($file): string
+    private function validatedPayload(Request $request, ?PressClipping $existing = null): array
     {
-        $dir = public_path('assets/img/press');
-        File::ensureDirectoryExists($dir);
-        $name = 'press-' . time() . '-' . uniqid() . '.' . $file->getClientOriginalExtension();
-        $file->move($dir, $name);
+        $type = $request->input('media_type') === 'video' ? 'video' : 'clipping';
 
-        return 'assets/img/press/' . $name;
-    }
+        $data = $request->validate([
+            'media_type' => ['required', 'in:clipping,video'],
+            'title' => ['required', 'string', 'max:255'],
+            'publication' => [$type === 'clipping' ? 'required' : 'nullable', 'string', 'max:120'],
+            'published_date' => [$type === 'clipping' ? 'required' : 'nullable', 'string', 'max:60'],
+            'eyebrow' => ['nullable', 'string', 'max:120'],
+            'description' => ['nullable', 'string'],
+            'image_path' => ['nullable', 'string', 'max:255'],
+            'video_path' => [$type === 'video' ? 'required' : 'nullable', 'string', 'max:255'],
+            'btn_text' => ['nullable', 'string', 'max:120'],
+            'btn_url' => ['nullable', 'string', 'max:255'],
+        ]);
 
-    private function deleteUploadedImage(?string $path): void
-    {
-        if (! $path || str_contains($path, 'press-placeholder.svg')) {
-            return;
+        $imagePath = trim((string) ($data['image_path'] ?? ''));
+        if ($imagePath === '') {
+            $imagePath = $type === 'clipping'
+                ? ($existing?->image ?: 'assets/img/press-placeholder.svg')
+                : null;
         }
-        if (str_starts_with($path, 'assets/img/press/')) {
-            $full = public_path($path);
-            if (File::exists($full)) {
-                File::delete($full);
-            }
-        }
+
+        return [
+            'media_type' => $type,
+            'title' => trim($data['title']),
+            'publication' => $type === 'clipping' ? trim((string) ($data['publication'] ?? '')) : null,
+            'published_date' => $type === 'clipping' ? trim((string) ($data['published_date'] ?? '')) : null,
+            'eyebrow' => $type === 'video' ? (trim((string) ($data['eyebrow'] ?? '')) ?: null) : null,
+            'description' => $type === 'video' ? (trim((string) ($data['description'] ?? '')) ?: null) : null,
+            'image' => $imagePath,
+            'video_path' => $type === 'video' ? trim((string) ($data['video_path'] ?? '')) : null,
+            'btn_text' => $type === 'video' ? (trim((string) ($data['btn_text'] ?? '')) ?: null) : null,
+            'btn_url' => $type === 'video' ? (trim((string) ($data['btn_url'] ?? '')) ?: null) : null,
+            'is_active' => $request->boolean('is_active', true),
+            'sort_order' => 0,
+        ];
     }
 }

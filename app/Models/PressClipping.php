@@ -6,5 +6,22 @@ use Illuminate\Database\Eloquent\Model;
 
 class PressClipping extends Model
 {
-    protected $fillable = ['publication', 'published_date', 'title', 'image', 'sort_order'];
+    protected $fillable = [
+        'media_type',
+        'publication',
+        'published_date',
+        'eyebrow',
+        'title',
+        'description',
+        'image',
+        'video_path',
+        'btn_text',
+        'btn_url',
+        'is_active',
+        'sort_order',
+    ];
+
+    protected $casts = [
+        'is_active' => 'boolean',
+    ];
 }

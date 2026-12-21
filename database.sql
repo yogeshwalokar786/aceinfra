@@ -180,15 +180,45 @@ CREATE TABLE IF NOT EXISTS `testimonials` (
 
 CREATE TABLE IF NOT EXISTS `press_clippings` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
-  `publication` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `published_date` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `media_type` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'clipping',
+  `publication` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `published_date` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `eyebrow` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `image` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci,
+  `image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `video_path` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `btn_text` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `btn_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
   `sort_order` int unsigned NOT NULL DEFAULT '0',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+SET @has_pc_type = (
+  SELECT COUNT(*) FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'press_clippings' AND COLUMN_NAME = 'media_type'
+);
+SET @alter_pc_sql = IF(
+  @has_pc_type = 0,
+  'ALTER TABLE `press_clippings`
+    MODIFY COLUMN `publication` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+    MODIFY COLUMN `published_date` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+    MODIFY COLUMN `image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+    ADD COLUMN `media_type` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT ''clipping'' AFTER `id`,
+    ADD COLUMN `eyebrow` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL AFTER `published_date`,
+    ADD COLUMN `description` text COLLATE utf8mb4_unicode_ci AFTER `title`,
+    ADD COLUMN `video_path` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL AFTER `image`,
+    ADD COLUMN `btn_text` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL AFTER `video_path`,
+    ADD COLUMN `btn_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL AFTER `btn_text`,
+    ADD COLUMN `is_active` tinyint(1) NOT NULL DEFAULT 1 AFTER `btn_url`',
+  'SELECT 1'
+);
+PREPARE stmt_pc FROM @alter_pc_sql;
+EXECUTE stmt_pc;
+DEALLOCATE PREPARE stmt_pc;
 
 CREATE TABLE IF NOT EXISTS `careers` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
@@ -267,6 +297,10 @@ INSERT INTO `press_clippings` (`id`, `publication`, `published_date`, `title`, `
 (5, 'Lokmat', '26 November 2024', 'Lokmat — 26 November 2024', 'assets/img/press-placeholder.svg', 5, NOW(), NOW()),
 (6, 'The Times of India', '08 August 2024', 'The Times of India — 08 August 2024', 'assets/img/press-placeholder.svg', 6, NOW(), NOW())
 ON DUPLICATE KEY UPDATE `publication` = VALUES(`publication`), `published_date` = VALUES(`published_date`), `title` = VALUES(`title`), `image` = VALUES(`image`), `sort_order` = VALUES(`sort_order`), `updated_at` = NOW();
+
+INSERT INTO `press_clippings` (`id`, `media_type`, `eyebrow`, `title`, `description`, `image`, `video_path`, `btn_text`, `btn_url`, `is_active`, `sort_order`, `created_at`, `updated_at`) VALUES
+(7, 'video', 'Aerial Walkthrough', 'On-site <span>drone verification</span>', 'See our completed 40ft & 60ft wide paved concrete roads, avenue plantation, underground utility corridors, and perimeter boundary walls captured directly over our plotted townships.', 'assets/img/hero-poster.webp', 'assets/video/amrutsiddhi-v1.mp4', 'Schedule Live Site Tour', '/contact', 1, 1, NOW(), NOW())
+ON DUPLICATE KEY UPDATE `media_type` = VALUES(`media_type`), `video_path` = VALUES(`video_path`), `updated_at` = NOW();
 
 INSERT INTO `careers` (`id`, `title`, `department`, `department_label`, `description`, `employment_type`, `location`, `experience`, `search_keywords`, `is_active`, `sort_order`, `created_at`, `updated_at`) VALUES
 (1, 'Senior Civil Site Engineer', 'engineering', 'Engineering', 'Lead layout road execution, stormwater drainage, underground utility trenches, and quality audits.', 'Full-Time', 'Nagpur', '5+ Years Exp', 'senior civil site engineer nagpur roads', 1, 1, NOW(), NOW()),

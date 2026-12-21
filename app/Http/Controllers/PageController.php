@@ -137,14 +137,24 @@ class PageController extends Controller
 
     public function media()
     {
-        $clippings = PressClipping::orderBy('sort_order')->orderByDesc('id')->get();
+        $videos = PressClipping::where('media_type', 'video')
+            ->where('is_active', 1)
+            ->orderBy('sort_order')
+            ->orderByDesc('id')
+            ->get();
+
+        $clippings = PressClipping::where('media_type', 'clipping')
+            ->where('is_active', 1)
+            ->orderBy('sort_order')
+            ->orderByDesc('id')
+            ->get();
+
         $publications = $clippings->groupBy('publication')->map->count();
-        $featured = MediaFeatured::first();
 
         return view('pages.media', [
+            'videos' => $videos,
             'clippings' => $clippings,
             'publications' => $publications,
-            'featured' => $featured,
         ]);
     }
 
