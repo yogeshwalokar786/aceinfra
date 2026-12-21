@@ -394,34 +394,28 @@
     </div>
 
     <nav class="adv-nav">
-      <div class="adv-nav-label">Workspace</div>
+      <div class="adv-nav-label">Overview</div>
       <a href="{{ route('admin.dashboard') }}" class="adv-nav-link {{ request()->routeIs('admin.dashboard') ? 'is-active' : '' }}">
         <i class="fa-solid fa-table-cells-large"></i>
         <span>Dashboard</span>
+      </a>
+
+      <div class="adv-nav-label mt-3">Portfolio &amp; Content</div>
+      <a href="{{ route('admin.projects.index') }}" class="adv-nav-link {{ request()->routeIs('admin.projects.*') ? 'is-active' : '' }}">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <span>Projects</span>
       </a>
       <a href="{{ route('admin.media.index') }}" class="adv-nav-link {{ request()->routeIs('admin.media.*') ? 'is-active' : '' }}">
         <i class="fa-regular fa-newspaper"></i>
         <span>Media &amp; Press</span>
       </a>
-      <a href="{{ route('admin.careers.index') }}" class="adv-nav-link {{ request()->routeIs('admin.careers.*') ? 'is-active' : '' }}">
-        <i class="fa-solid fa-briefcase"></i>
-        <span>Job Postings</span>
-      </a>
-      <a href="{{ route('admin.applications.index') }}" class="adv-nav-link {{ request()->routeIs('admin.applications.*') ? 'is-active' : '' }}">
-        <i class="fa-solid fa-file-signature"></i>
-        <span>Applications</span>
-      </a>
-      <a href="{{ route('admin.files.index') }}" class="adv-nav-link {{ request()->routeIs('admin.files.*') ? 'is-active' : '' }}">
-        <i class="fa-regular fa-images"></i>
-        <span>File Manager</span>
+      <a href="{{ route('admin.hero.index') }}" class="adv-nav-link {{ request()->routeIs('admin.hero.*') ? 'is-active' : '' }}">
+        <i class="fa-solid fa-film"></i>
+        <span>Hero Slider</span>
       </a>
       <a href="{{ route('admin.headers.index') }}" class="adv-nav-link {{ request()->routeIs('admin.headers.*') ? 'is-active' : '' }}">
         <i class="fa-solid fa-panorama"></i>
         <span>Page Headers</span>
-      </a>
-      <a href="{{ route('admin.hero.index') }}" class="adv-nav-link {{ request()->routeIs('admin.hero.*') ? 'is-active' : '' }}">
-        <i class="fa-solid fa-film"></i>
-        <span>Hero Slider</span>
       </a>
       <a href="{{ route('admin.testimonials.index') }}" class="adv-nav-link {{ request()->routeIs('admin.testimonials.*') ? 'is-active' : '' }}">
         <i class="fa-solid fa-quote-left"></i>
@@ -431,9 +425,21 @@
         <i class="fa-solid fa-award"></i>
         <span>Brand Logos</span>
       </a>
-      <a href="{{ route('admin.projects.index') }}" class="adv-nav-link {{ request()->routeIs('admin.projects.*') ? 'is-active' : '' }}">
-        <i class="fa-solid fa-map-location-dot"></i>
-        <span>Projects</span>
+
+      <div class="adv-nav-label mt-3">Careers &amp; Hiring</div>
+      <a href="{{ route('admin.careers.index') }}" class="adv-nav-link {{ request()->routeIs('admin.careers.*') ? 'is-active' : '' }}">
+        <i class="fa-solid fa-briefcase"></i>
+        <span>Job Postings</span>
+      </a>
+      <a href="{{ route('admin.applications.index') }}" class="adv-nav-link {{ request()->routeIs('admin.applications.*') ? 'is-active' : '' }}">
+        <i class="fa-solid fa-file-signature"></i>
+        <span>Applications</span>
+      </a>
+
+      <div class="adv-nav-label mt-3">Assets &amp; Settings</div>
+      <a href="{{ route('admin.files.index') }}" class="adv-nav-link {{ request()->routeIs('admin.files.*') ? 'is-active' : '' }}">
+        <i class="fa-regular fa-images"></i>
+        <span>File Manager</span>
       </a>
       <a href="{{ route('admin.profile') }}" class="adv-nav-link {{ request()->routeIs('admin.profile*') ? 'is-active' : '' }}">
         <i class="fa-solid fa-user-gear"></i>
