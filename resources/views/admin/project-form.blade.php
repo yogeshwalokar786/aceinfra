@@ -7,8 +7,8 @@
   $driverRows = old('growth_drivers', $isEdit ? ($project->growth_drivers ?? []) : []);
   $connRows = old('connectivity', $isEdit ? ($project->connectivity ?? []) : []);
   $galleryRows = old('gallery_images', $isEdit ? ($project->gallery_images ?? []) : []);
-  $initLat = old('map_lat', $project->map_lat ?? '20.95681319');
-  $initLng = old('map_lng', $project->map_lng ?? '79.04732431');
+  $initLat = old('map_lat', $project->map_lat ?? '');
+  $initLng = old('map_lng', $project->map_lng ?? '');
   $cat = old('category', $project->category ?? 'ready');
 @endphp
 
@@ -180,16 +180,16 @@
               <input type="text" id="pfSlugPreview" class="form-control bg-light text-secondary" value="{{ $isEdit ? $project->slug : 'auto-generated' }}" readonly />
             </div>
             <div class="col-md-6">
-              <label class="pf-label">Status Pill *</label>
-              <input type="text" name="status" class="form-control" placeholder="Flagship Township" required value="{{ old('status', $project->status ?? 'Ready For Registration') }}" />
+              <label class="pf-label">Status Pill</label>
+              <input type="text" name="status" class="form-control" placeholder="Flagship Township" value="{{ old('status', $project->status ?? '') }}" />
             </div>
             <div class="col-md-6">
-              <label class="pf-label">Location *</label>
-              <input type="text" name="location" class="form-control" placeholder="Mouza Deoli, Butibori / MIHAN, Nagpur" required value="{{ old('location', $project->location ?? '') }}" />
+              <label class="pf-label">Location</label>
+              <input type="text" name="location" class="form-control" placeholder="Mouza Deoli, Butibori / MIHAN, Nagpur" value="{{ old('location', $project->location ?? '') }}" />
             </div>
             <div class="col-12">
-              <label class="pf-label">Overview Text *</label>
-              <textarea name="overview" class="form-control" rows="4" placeholder="Describe the project layout, approvals, and highlights..." required>{{ old('overview', $project->overview ?? '') }}</textarea>
+              <label class="pf-label">Overview Text</label>
+              <textarea name="overview" class="form-control" rows="4" placeholder="Describe the project layout, approvals, and highlights...">{{ old('overview', $project->overview ?? '') }}</textarea>
             </div>
           </div>
         </div>
@@ -201,28 +201,28 @@
           </div>
           <div class="row g-3">
             <div class="col-md-6">
-              <label class="pf-label">Starting Price *</label>
-              <input type="text" name="price" class="form-control" placeholder="On Request or ₹3,500 / sq.ft" required value="{{ old('price', $project->price ?? '') }}" />
+              <label class="pf-label">Starting Price</label>
+              <input type="text" name="price" class="form-control" placeholder="On Request or ₹3,500 / sq.ft" value="{{ old('price', $project->price ?? '') }}" />
             </div>
             <div class="col-md-6">
-              <label class="pf-label">Total Acres / Plots *</label>
-              <input type="text" name="acres" class="form-control" placeholder="47 Acres · 463 Premium Plots" required value="{{ old('acres', $project->acres ?? '') }}" />
+              <label class="pf-label">Total Acres / Plots</label>
+              <input type="text" name="acres" class="form-control" placeholder="47 Acres · 463 Premium Plots" value="{{ old('acres', $project->acres ?? '') }}" />
             </div>
             <div class="col-md-6">
-              <label class="pf-label">Plot Sizes *</label>
-              <input type="text" name="sizes" class="form-control" placeholder="1,440 – 6,000+ Sq.Ft" required value="{{ old('sizes', $project->sizes ?? '') }}" />
+              <label class="pf-label">Plot Sizes</label>
+              <input type="text" name="sizes" class="form-control" placeholder="1,440 – 6,000+ Sq.Ft" value="{{ old('sizes', $project->sizes ?? '') }}" />
             </div>
             <div class="col-md-6">
               <label class="pf-label">Approved Banks</label>
-              <input type="text" name="approved_banks" class="form-control" placeholder="SBI, HDFC, ICICI & Axis Bank" value="{{ old('approved_banks', $project->approved_banks ?? 'SBI, HDFC, ICICI & Axis Bank') }}" />
+              <input type="text" name="approved_banks" class="form-control" placeholder="SBI, HDFC, ICICI & Axis Bank" value="{{ old('approved_banks', $project->approved_banks ?? '') }}" />
             </div>
             <div class="col-md-6">
-              <label class="pf-label">Sanction / Approval *</label>
-              <input type="text" name="approval" class="form-control" placeholder="Town Planning Sanctioned · CREDAI" required value="{{ old('approval', $project->approval ?? '') }}" />
+              <label class="pf-label">Sanction / Approval</label>
+              <input type="text" name="approval" class="form-control" placeholder="Town Planning Sanctioned · CREDAI" value="{{ old('approval', $project->approval ?? '') }}" />
             </div>
             <div class="col-md-6">
-              <label class="pf-label">Khasra / RERA No. *</label>
-              <input type="text" name="rera" class="form-control" placeholder="Kh. No. 21/1, 21/4, 21/5 or P505..." required value="{{ old('rera', $project->rera ?? '') }}" />
+              <label class="pf-label">Khasra / RERA No.</label>
+              <input type="text" name="rera" class="form-control" placeholder="Kh. No. 21/1, 21/4, 21/5 or P505..." value="{{ old('rera', $project->rera ?? '') }}" />
             </div>
           </div>
         </div>
@@ -231,7 +231,10 @@
         <div class="pf-card">
           <div class="pf-card-head">
             <h2 class="pf-card-title">Map Location &amp; Zoning</h2>
-            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="resetMapToNagpur()">Center on Nagpur</button>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-sm btn-outline-secondary" onclick="resetMapToNagpur()">Center on Nagpur</button>
+              <button type="button" class="btn btn-sm btn-outline-danger" onclick="clearMapCoords()">Clear Pin</button>
+            </div>
           </div>
           <div class="row g-3 mb-3">
             <div class="col-md-6">
@@ -511,6 +514,11 @@
 
   function resetMapToNagpur() {
     setMapCoords(21.1458, 79.0882, true);
+  }
+
+  function clearMapCoords() {
+    document.getElementById('pfLat').value = '';
+    document.getElementById('pfLng').value = '';
   }
 
   function parsePastedCoords() {

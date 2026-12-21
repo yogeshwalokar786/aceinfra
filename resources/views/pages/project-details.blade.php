@@ -5,51 +5,18 @@
 @section('content')
   @php
     $coverImg = asset(str_replace('.jpg', '.webp', $project->image ?: 'assets/img/hero-layout-1.webp'));
-    $logoImg = $project->logo_image ?? ($project->slug === 'amrutsiddhi' ? 'assets/img/amrutsiddhi-logo.webp' : null);
-    $brochure = $project->brochure_path ?? ($project->slug === 'amrutsiddhi' ? 'assets/docs/amrutsiddhi-brochure.pdf' : null);
-    $banks = $project->approved_banks ?? 'SBI, HDFC, ICICI & Axis Bank';
-    $lat = $project->map_lat ?? '20.95681319';
-    $lng = $project->map_lng ?? '79.04732431';
-    $zoningImg = $project->zoning_map_image ?? ($project->slug === 'amrutsiddhi' ? 'assets/img/amrutsiddhi-zoning-map.webp' : null);
+    $logoImg = $project->logo_image;
+    $brochure = $project->brochure_path;
+    $banks = $project->approved_banks;
+    $lat = $project->map_lat;
+    $lng = $project->map_lng;
+    $zoningImg = $project->zoning_map_image;
 
-    $plotConfigs = !empty($project->plot_configs) ? $project->plot_configs : [
-      ['dimension' => '30 × 40 ft', 'area' => '1,200 Sq.Ft', 'facing' => 'East / North', 'status' => 'Available'],
-      ['dimension' => '30 × 50 ft', 'area' => '1,500 Sq.Ft', 'facing' => 'East / North / West', 'status' => 'Available'],
-      ['dimension' => '40 × 60 ft', 'area' => '2,400 Sq.Ft', 'facing' => 'Corner / Park-Facing', 'status' => 'Limited'],
-    ];
-
-    $amenities = !empty($project->amenities) ? $project->amenities : ($project->slug === 'amrutsiddhi' ? [
-      ['icon' => 'fa-expand', 'title' => '47 Acres Township', 'sub' => '463 well-planned residential plots'],
-      ['icon' => 'fa-road', 'title' => '12m & 15m Tar Roads', 'sub' => 'Wide paved internal road network'],
-      ['icon' => 'fa-bolt', 'title' => 'Power & Water Supply', 'sub' => 'Electricity lines & common water well'],
-      ['icon' => 'fa-tree', 'title' => '20% Open Greens', 'sub' => 'Landscaped parks & fenced perimeter'],
-      ['icon' => 'fa-border-all', 'title' => 'Plot Demarcation', 'sub' => 'Precisely marked boundaries & access'],
-      ['icon' => 'fa-file-shield', 'title' => 'TP Sanctioned', 'sub' => 'Town Planning approved layout'],
-    ] : []);
-
-    $drivers = !empty($project->growth_drivers) ? $project->growth_drivers : ($project->slug === 'amrutsiddhi' ? [
-      ['icon' => 'fa-city', 'title' => 'New Nagpur Business Hub', 'sub' => '1,710-acre commercial & finance zone'],
-      ['icon' => 'fa-industry', 'title' => 'Butibori Industrial Area', 'sub' => '3,846-acre MIDC Phase II auto hub'],
-      ['icon' => 'fa-battery-full', 'title' => 'EV & Battery Plant', 'sub' => 'Upcoming Vardhaan Lithium refinery'],
-      ['icon' => 'fa-solar-panel', 'title' => 'Solar Energy Parks', 'sub' => 'Avaada, Jupiter & JSW Solar projects'],
-      ['icon' => 'fa-train-subway', 'title' => 'Upcoming Metro Line', 'sub' => 'Proposed metro route to Butibori'],
-      ['icon' => 'fa-road', 'title' => 'New Ring Road', 'sub' => 'Fast 3rd Ring Road highway access'],
-    ] : []);
-
-    $connectivity = !empty($project->connectivity) ? $project->connectivity : ($project->slug === 'amrutsiddhi' ? [
-      ['icon' => 'fa-train-subway', 'time' => '05 MIN', 'title' => 'Butibori Metro Station', 'desc' => 'Quick access to Butibori Metro Station and upcoming metro extension corridor.'],
-      ['icon' => 'fa-road', 'time' => '15 MIN', 'title' => 'Samruddhi Circle', 'desc' => 'Direct connectivity to the Samruddhi Expressway and 200ft Express Way.'],
-      ['icon' => 'fa-plane-departure', 'time' => '25 MIN', 'title' => 'International Airport', 'desc' => 'Seamless highway access to MIHAN Cargo Terminal and Nagpur International Airport.'],
-      ['icon' => 'fa-industry', 'time' => '10 MIN', 'title' => 'Butibori MIDC & MIHAN', 'desc' => 'Close to 3,846-acre Butibori MIDC-II, AIIMS, Infosys, and New Nagpur IBFC.'],
-    ] : []);
-
-    $gallery = !empty($project->gallery_images) ? $project->gallery_images : [
-      ['image' => 'assets/img/hero-layout-1.webp', 'caption' => 'Grand Township Entrance & Boulevard'],
-      ['image' => 'assets/img/hero-poster.webp', 'caption' => 'Sanctioned Plot Markings & Paved Roads'],
-      ['image' => 'assets/img/hero-layout-2.webp', 'caption' => 'Gated Entry & Internal Tar Roads'],
-      ['image' => 'assets/img/feature-plot.webp', 'caption' => 'Landscaped Open Space & Civic Park'],
-      ['image' => 'assets/img/amrutsiddhi-zoning-map.webp', 'caption' => 'Wakeshwar · NH 7 & ODR 163 Corridor Zoning Map'],
-    ];
+    $plotConfigs = is_array($project->plot_configs) ? $project->plot_configs : [];
+    $amenities = is_array($project->amenities) ? $project->amenities : [];
+    $drivers = is_array($project->growth_drivers) ? $project->growth_drivers : [];
+    $connectivity = is_array($project->connectivity) ? $project->connectivity : [];
+    $gallery = is_array($project->gallery_images) ? $project->gallery_images : [];
   @endphp
 
   <!-- Project Single Hero -->
@@ -64,15 +31,21 @@
             <img src="{{ asset($logoImg) }}" alt="{{ $project->name }} Logo" width="84" height="49" style="width: 84px; height: 84px; object-fit: contain; border-radius: 50%; background: #fff; padding: 4px; border: 2px solid rgba(201, 162, 39,0.6);" />
           @endif
           <div>
-            <span class="pd-status-pill mb-3" id="pdStatus">{{ $project->status }}</span>
+            @if (!empty($project->status))
+              <span class="pd-status-pill mb-3" id="pdStatus">{{ $project->status }}</span>
+            @endif
             <h1 class="page-hero-title mb-2" id="pdTitle">{{ $project->name }}</h1>
-            <p class="page-hero-sub" id="pdLocation"><i class="fa-solid fa-location-dot me-1 text-warning"></i> {{ $project->location }}</p>
+            @if (!empty($project->location))
+              <p class="page-hero-sub" id="pdLocation"><i class="fa-solid fa-location-dot me-1 text-warning"></i> {{ $project->location }}</p>
+            @endif
           </div>
         </div>
-        <div class="pd-hero-price">
-          <span>Starting From</span>
-          <strong id="pdPrice">{{ $project->price }}</strong>
-        </div>
+        @if (!empty($project->price))
+          <div class="pd-hero-price">
+            <span>Starting From</span>
+            <strong id="pdPrice">{{ $project->price }}</strong>
+          </div>
+        @endif
       </div>
     </div>
   </section>
@@ -87,18 +60,22 @@
             <img id="pdMainImg" src="{{ $coverImg }}" alt="{{ $project->name }}" width="854" height="480" />
           </div>
 
-          <div class="pd-thumbs" id="pdThumbs">
-            <button type="button" class="pd-thumb active" data-img="{{ $coverImg }}"><img src="{{ $coverImg }}" alt="{{ $project->name }} view" /></button>
-            @foreach (array_slice($gallery, 0, 3) as $g)
-              <button type="button" class="pd-thumb" data-img="{{ asset($g['image']) }}"><img src="{{ asset($g['image']) }}" alt="{{ $g['caption'] ?? $project->name }}" /></button>
-            @endforeach
-          </div>
+          @if (count($gallery))
+            <div class="pd-thumbs" id="pdThumbs">
+              <button type="button" class="pd-thumb active" data-img="{{ $coverImg }}"><img src="{{ $coverImg }}" alt="{{ $project->name }} view" /></button>
+              @foreach (array_slice($gallery, 0, 3) as $g)
+                <button type="button" class="pd-thumb" data-img="{{ asset($g['image']) }}"><img src="{{ asset($g['image']) }}" alt="{{ $g['caption'] ?? $project->name }}" /></button>
+              @endforeach
+            </div>
+          @endif
 
-          <div class="mt-5">
-            <div class="eyebrow">Project Overview</div>
-            <h2 class="sec-title" style="font-size: 30px;">Master-planned <span>gated villa plots</span></h2>
-            <p id="pdOverview">{{ $project->overview }}</p>
-          </div>
+          @if (!empty($project->overview))
+            <div class="mt-5">
+              <div class="eyebrow">Project Overview</div>
+              <h2 class="sec-title" style="font-size: 30px;">Master-planned <span>gated villa plots</span></h2>
+              <p id="pdOverview">{{ $project->overview }}</p>
+            </div>
+          @endif
 
           @if (count($plotConfigs))
             <!-- Plot Configurations Table -->
@@ -140,26 +117,36 @@
             <h3 id="pdSidebarTitle">{{ $project->name }}</h3>
             <p class="mb-3">Complete statutory compliance and pre-approved national bank financing.</p>
 
-            <div class="info-row">
-              <i class="fa-solid fa-expand"></i>
-              <div><strong>Total Acreage</strong><span id="pdAcres">{{ $project->acres }}</span></div>
-            </div>
-            <div class="info-row">
-              <i class="fa-solid fa-ruler-combined"></i>
-              <div><strong>Plot Sizes</strong><span id="pdSizes">{{ $project->sizes }}</span></div>
-            </div>
-            <div class="info-row">
-              <i class="fa-solid fa-certificate"></i>
-              <div><strong>Approvals</strong><span id="pdApproval">{{ $project->approval }}</span></div>
-            </div>
-            <div class="info-row">
-              <i class="fa-solid fa-hashtag"></i>
-              <div><strong>Khasra / RERA No</strong><span id="pdRera">{{ $project->rera }}</span></div>
-            </div>
-            <div class="info-row">
-              <i class="fa-solid fa-landmark"></i>
-              <div><strong>Approved Banks</strong><span>{{ $banks }}</span></div>
-            </div>
+            @if (!empty($project->acres))
+              <div class="info-row">
+                <i class="fa-solid fa-expand"></i>
+                <div><strong>Total Acreage</strong><span id="pdAcres">{{ $project->acres }}</span></div>
+              </div>
+            @endif
+            @if (!empty($project->sizes))
+              <div class="info-row">
+                <i class="fa-solid fa-ruler-combined"></i>
+                <div><strong>Plot Sizes</strong><span id="pdSizes">{{ $project->sizes }}</span></div>
+              </div>
+            @endif
+            @if (!empty($project->approval))
+              <div class="info-row">
+                <i class="fa-solid fa-certificate"></i>
+                <div><strong>Approvals</strong><span id="pdApproval">{{ $project->approval }}</span></div>
+              </div>
+            @endif
+            @if (!empty($project->rera))
+              <div class="info-row">
+                <i class="fa-solid fa-hashtag"></i>
+                <div><strong>Khasra / RERA No</strong><span id="pdRera">{{ $project->rera }}</span></div>
+              </div>
+            @endif
+            @if (!empty($banks))
+              <div class="info-row">
+                <i class="fa-solid fa-landmark"></i>
+                <div><strong>Approved Banks</strong><span>{{ $banks }}</span></div>
+              </div>
+            @endif
 
             <div class="d-flex flex-column gap-2 mt-4">
               @if ($brochure && file_exists(public_path($brochure)))
