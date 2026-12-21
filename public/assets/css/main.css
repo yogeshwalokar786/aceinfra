@@ -3247,8 +3247,8 @@ button {
 
 .pd-thumbs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
   margin-top: 12px;
 }
 
@@ -3346,6 +3346,57 @@ button {
   justify-content: center;
   flex-shrink: 0;
   border: 1px solid rgba(201, 162, 39, 0.35);
+}
+
+@media (max-width: 991px) {
+  .pd-sticky-card {
+    position: static;
+  }
+}
+
+@media (max-width: 767px) {
+  .pd-hero-price {
+    width: 100%;
+    text-align: left;
+  }
+  .pd-gallery-main {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  .pd-thumbs {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .pd-thumb {
+    height: 74px;
+  }
+  .pd-table th,
+  .pd-table td {
+    padding: 10px 10px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .pd-spec-chip {
+    padding: 12px;
+    gap: 12px;
+    font-size: 13.5px;
+  }
+  .pd-spec-chip i {
+    width: 42px;
+    height: 42px;
+    font-size: 17px;
+  }
+  .sp-sanction-card {
+    padding: 16px;
+    gap: 14px;
+  }
+  .sp-sanction-actions {
+    width: 100%;
+  }
+  .sp-sanction-actions .slick-btn {
+    flex: 1;
+    justify-content: center;
+  }
 }
 
 .pd-sticky-card {
