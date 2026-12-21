@@ -92,47 +92,6 @@
               </table>
             </div>
           </div>
-
-          <!-- Infrastructure Highlights -->
-          <div class="mt-5">
-            <div class="eyebrow">Civil &amp; Amenity Standards</div>
-            <h3 class="fs-4 mb-3">Ready-to-Build Infrastructure</h3>
-            @if ($project->slug === 'amrutsiddhi')
-              <div class="row g-2 g-md-3">
-                <div class="col-6"><div class="pd-spec-chip"><i class="fa-solid fa-expand"></i> Covering 47 Acres · 463 Premium Plots</div></div>
-                <div class="col-6"><div class="pd-spec-chip"><i class="fa-solid fa-road"></i> 12.00 M &amp; 15.00 M Well Laid Tar Roads</div></div>
-                <div class="col-6"><div class="pd-spec-chip"><i class="fa-solid fa-droplet"></i> Electricity &amp; Common Water Well Supply</div></div>
-                <div class="col-6"><div class="pd-spec-chip"><i class="fa-solid fa-tree"></i> Landscaped, Well-Fenced &amp; 20% Open Space</div></div>
-                <div class="col-6"><div class="pd-spec-chip"><i class="fa-solid fa-border-all"></i> Precisely Demarcated Plots &amp; Inbuilt Roads</div></div>
-                <div class="col-6"><div class="pd-spec-chip"><i class="fa-solid fa-file-shield"></i> Well Equipped with Town Planning Sanction</div></div>
-              </div>
-            @else
-              <div class="row g-2 g-md-3">
-                <div class="col-6"><div class="pd-spec-chip"><i class="fa-solid fa-road"></i> 40ft &amp; 60ft RCC Internal Roads</div></div>
-                <div class="col-6"><div class="pd-spec-chip"><i class="fa-solid fa-bolt"></i> Underground Power &amp; Optical Fiber</div></div>
-                <div class="col-6"><div class="pd-spec-chip"><i class="fa-solid fa-droplet"></i> Individual Water &amp; Rainwater Pits</div></div>
-                <div class="col-6"><div class="pd-spec-chip"><i class="fa-solid fa-shield-halved"></i> 24/7 Gated Security &amp; CCTV</div></div>
-                <div class="col-6"><div class="pd-spec-chip"><i class="fa-solid fa-tree"></i> Landscaped Civic Parks &amp; Tracks</div></div>
-                <div class="col-6"><div class="pd-spec-chip"><i class="fa-solid fa-file-shield"></i> 30-Year Vetted Clear Titles</div></div>
-              </div>
-            @endif
-          </div>
-
-          @if ($project->slug === 'amrutsiddhi')
-            <!-- Key Industrial & Infrastructure Growth Drivers -->
-            <div class="mt-5">
-              <div class="eyebrow">Growth Corridor</div>
-              <h3 class="fs-4 mb-3">Key Industrial &amp; Infrastructure Drivers</h3>
-              <div class="row g-2 g-md-3">
-                <div class="col-6"><div class="pd-spec-chip"><i class="fa-solid fa-city"></i> New Nagpur IBFC (1,710 Acres · ₹6,500 Cr NMRDA)</div></div>
-                <div class="col-6"><div class="pd-spec-chip"><i class="fa-solid fa-industry"></i> Butibori MIDC-II (3,846 Acres Automobile Zone)</div></div>
-                <div class="col-6"><div class="pd-spec-chip"><i class="fa-solid fa-battery-full"></i> Vardhaan Lithium (₹42,535 Cr Refinery &amp; Battery)</div></div>
-                <div class="col-6"><div class="pd-spec-chip"><i class="fa-solid fa-solar-panel"></i> Avaada (₹13,650 Cr), Jupiter (₹10,900 Cr) &amp; JSW Solar</div></div>
-                <div class="col-6"><div class="pd-spec-chip"><i class="fa-solid fa-train-subway"></i> Proposed Nagpur Metro Extension to Butibori</div></div>
-                <div class="col-6"><div class="pd-spec-chip"><i class="fa-solid fa-road"></i> Golden Arch Highway (New 3rd Ring Road)</div></div>
-              </div>
-            </div>
-          @endif
         </div>
 
         <!-- Right Sticky Fact Sheet -->
@@ -174,6 +133,47 @@
           </div>
         </div>
       </div>
+
+      <!-- Full-Width Infrastructure Highlights -->
+      <div class="mt-5 pt-3">
+        <div class="eyebrow">Civil &amp; Amenity Standards</div>
+        <h3 class="fs-4 mb-3">Ready-to-Build Infrastructure</h3>
+        @if ($project->slug === 'amrutsiddhi')
+          <div class="row g-2 g-md-3">
+            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-expand"></i> Covering 47 Acres · 463 Premium Plots</div></div>
+            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-road"></i> 12.00 M &amp; 15.00 M Well Laid Tar Roads</div></div>
+            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-droplet"></i> Electricity &amp; Common Water Well Supply</div></div>
+            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-tree"></i> Landscaped, Well-Fenced &amp; 20% Open Space</div></div>
+            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-border-all"></i> Precisely Demarcated Plots &amp; Inbuilt Roads</div></div>
+            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-file-shield"></i> Well Equipped with Town Planning Sanction</div></div>
+          </div>
+        @else
+          <div class="row g-2 g-md-3">
+            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-road"></i> 40ft &amp; 60ft RCC Internal Roads</div></div>
+            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-bolt"></i> Underground Power &amp; Optical Fiber</div></div>
+            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-droplet"></i> Individual Water &amp; Rainwater Pits</div></div>
+            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-shield-halved"></i> 24/7 Gated Security &amp; CCTV</div></div>
+            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-tree"></i> Landscaped Civic Parks &amp; Tracks</div></div>
+            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-file-shield"></i> 30-Year Vetted Clear Titles</div></div>
+          </div>
+        @endif
+      </div>
+
+      @if ($project->slug === 'amrutsiddhi')
+        <!-- Full-Width Key Industrial & Infrastructure Growth Drivers -->
+        <div class="mt-5">
+          <div class="eyebrow">Growth Corridor</div>
+          <h3 class="fs-4 mb-3">Key Industrial &amp; Infrastructure Drivers</h3>
+          <div class="row g-2 g-md-3">
+            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-city"></i> New Nagpur IBFC (1,710 Acres · ₹6,500 Cr NMRDA)</div></div>
+            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-industry"></i> Butibori MIDC-II (3,846 Acres Automobile Zone)</div></div>
+            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-battery-full"></i> Vardhaan Lithium (₹42,535 Cr Refinery &amp; Battery)</div></div>
+            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-solar-panel"></i> Avaada (₹13,650 Cr), Jupiter (₹10,900 Cr) &amp; JSW Solar</div></div>
+            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-train-subway"></i> Proposed Nagpur Metro Extension to Butibori</div></div>
+            <div class="col-6 col-lg-4"><div class="pd-spec-chip"><i class="fa-solid fa-road"></i> Golden Arch Highway (New 3rd Ring Road)</div></div>
+          </div>
+        </div>
+      @endif
     </div>
   </section>
 
