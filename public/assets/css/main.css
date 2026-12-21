@@ -570,6 +570,10 @@ button {
   overflow: hidden;
   background-color: var(--c-bg);
 }
+.header.is-sticky + .cap-section,
+.header.is-sticky ~ .cap-section:first-of-type {
+  padding-top: 152px;
+}
 
 .cap-section::before {
   content: "";

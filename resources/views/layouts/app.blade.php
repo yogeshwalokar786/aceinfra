@@ -41,7 +41,7 @@
   </script>
 
   <!-- Header -->
-  <header class="header {{ request()->routeIs('home') ? '' : 'is-sticky' }}" id="mainHeader">
+  <header class="header {{ (!request()->routeIs('home') || (isset($heroSlides) && $heroSlides->isEmpty())) ? 'is-sticky' : '' }}" id="mainHeader">
     <div class="container">
       <div class="primary-header-inner">
         <a href="{{ route('home') }}" class="brand-logo">

@@ -12,6 +12,7 @@
     $isMultiSlide = $heroSlides->count() > 1;
   @endphp
 
+  @if ($heroSlides->isNotEmpty())
   <!-- 1. Dynamic Hero Section (Single Video/Image OR Multi-Slide Scroller) -->
   <section class="hero-section" id="home">
     @if ($isMultiSlide)
@@ -109,6 +110,7 @@
       </svg>
     </div>
   </section>
+  @endif
 
   <!-- 2. Capabilities -->
   <section class="sec-pad cap-section" id="services">
