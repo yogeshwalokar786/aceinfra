@@ -174,18 +174,18 @@
       </div>
 
       @if ($project->slug === 'amrutsiddhi')
-        <!-- Full-Width Key Industrial & Infrastructure Growth Drivers -->
+        <!-- Full-Width Growth Highlights -->
         <div class="mt-5 pt-2">
-          <div class="eyebrow">Growth Corridor</div>
-          <h3 class="fs-4 mb-4">Key Industrial &amp; Infrastructure Drivers</h3>
+          <div class="eyebrow">Nearby Growth</div>
+          <h3 class="fs-4 mb-4">Major Growth Highlights Near Site</h3>
           @php
             $drivers = [
-              ['icon' => 'fa-city', 'title' => 'New Nagpur IBFC', 'sub' => '1,710 Acres · ₹6,500 Cr NMRDA'],
-              ['icon' => 'fa-industry', 'title' => 'Butibori MIDC-II', 'sub' => '3,846 Acres Automobile Zone'],
-              ['icon' => 'fa-battery-full', 'title' => 'Vardhaan Lithium', 'sub' => '₹42,535 Cr Refinery & Battery'],
-              ['icon' => 'fa-solar-panel', 'title' => 'Solar Mega Parks', 'sub' => 'Avaada, Jupiter & JSW Solar'],
-              ['icon' => 'fa-train-subway', 'title' => 'Nagpur Metro Ext.', 'sub' => 'Proposed corridor to Butibori'],
-              ['icon' => 'fa-road', 'title' => 'Golden Arch Highway', 'sub' => 'New 3rd Ring Road connectivity'],
+              ['icon' => 'fa-city', 'title' => 'New Nagpur Business Hub', 'sub' => '1,710-acre commercial & finance zone'],
+              ['icon' => 'fa-industry', 'title' => 'Butibori Industrial Area', 'sub' => '3,846-acre MIDC Phase II auto hub'],
+              ['icon' => 'fa-battery-full', 'title' => 'EV & Battery Plant', 'sub' => 'Upcoming Vardhaan Lithium refinery'],
+              ['icon' => 'fa-solar-panel', 'title' => 'Solar Energy Parks', 'sub' => 'Avaada, Jupiter & JSW Solar projects'],
+              ['icon' => 'fa-train-subway', 'title' => 'Upcoming Metro Line', 'sub' => 'Proposed metro route to Butibori'],
+              ['icon' => 'fa-road', 'title' => 'New Ring Road', 'sub' => 'Fast 3rd Ring Road highway access'],
             ];
           @endphp
           <div class="row g-2 g-md-3">
