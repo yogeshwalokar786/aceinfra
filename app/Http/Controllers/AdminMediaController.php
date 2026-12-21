@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\MediaFeatured;
 use App\Models\PressClipping;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
@@ -15,8 +16,40 @@ class AdminMediaController extends Controller
         }
 
         $clippings = PressClipping::orderBy('sort_order')->orderByDesc('id')->get();
+        $featured = MediaFeatured::first();
 
-        return view('admin.media', compact('clippings'));
+        return view('admin.media', compact('clippings', 'featured'));
+    }
+
+    public function updateFeatured(Request $request)
+    {
+        if (! $request->session()->has('admin_id')) {
+            return redirect()->route('admin.login');
+        }
+
+        $data = $request->validate([
+            'is_active' => ['nullable', 'boolean'],
+            'video_path' => ['nullable', 'string', 'max:255'],
+            'poster_path' => ['nullable', 'string', 'max:255'],
+            'eyebrow' => ['nullable', 'string', 'max:120'],
+            'title' => ['nullable', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'btn_text' => ['nullable', 'string', 'max:120'],
+            'btn_url' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        MediaFeatured::updateOrCreate(['id' => 1], [
+            'is_active' => $request->boolean('is_active'),
+            'video_path' => trim((string) ($data['video_path'] ?? '')) ?: null,
+            'poster_path' => trim((string) ($data['poster_path'] ?? '')) ?: null,
+            'eyebrow' => trim((string) ($data['eyebrow'] ?? '')) ?: null,
+            'title' => trim((string) ($data['title'] ?? '')) ?: null,
+            'description' => trim((string) ($data['description'] ?? '')) ?: null,
+            'btn_text' => trim((string) ($data['btn_text'] ?? '')) ?: null,
+            'btn_url' => trim((string) ($data['btn_url'] ?? '')) ?: null,
+        ]);
+
+        return redirect()->route('admin.media.index')->with('success', 'Featured drone video section updated.');
     }
 
     public function store(Request $request)

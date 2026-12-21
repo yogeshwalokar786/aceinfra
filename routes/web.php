@@ -33,6 +33,7 @@ Route::prefix('admin')->group(function () {
     Route::post('/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
 
     Route::get('/media', [AdminMediaController::class, 'index'])->name('admin.media.index');
+    Route::put('/media/featured', [AdminMediaController::class, 'updateFeatured'])->name('admin.media.featured.update');
     Route::post('/media', [AdminMediaController::class, 'store'])->name('admin.media.store');
     Route::put('/media/{clipping}', [AdminMediaController::class, 'update'])->name('admin.media.update');
     Route::delete('/media/{clipping}', [AdminMediaController::class, 'destroy'])->name('admin.media.destroy');

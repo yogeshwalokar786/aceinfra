@@ -6,6 +6,7 @@ use App\Models\BrandLogo;
 use App\Models\Career;
 use App\Models\CareerApplication;
 use App\Models\HeroSlide;
+use App\Models\MediaFeatured;
 use App\Models\PressClipping;
 use App\Models\Project;
 use App\Models\Testimonial;
@@ -138,10 +139,12 @@ class PageController extends Controller
     {
         $clippings = PressClipping::orderBy('sort_order')->orderByDesc('id')->get();
         $publications = $clippings->groupBy('publication')->map->count();
+        $featured = MediaFeatured::first();
 
         return view('pages.media', [
             'clippings' => $clippings,
             'publications' => $publications,
+            'featured' => $featured,
         ]);
     }
 

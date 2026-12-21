@@ -26,6 +26,66 @@
     </div>
   @endif
 
+  <!-- Featured Drone Video Section -->
+  <div class="adv-panel p-4 mb-4">
+    <form method="POST" action="{{ route('admin.media.featured.update') }}">
+      @csrf
+      @method('PUT')
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <div>
+          <h2 class="h6 fw-bold mb-0">Featured Drone Video Section</h2>
+          <div class="text-secondary small">Controls the top video walkthrough block on the public Media page.</div>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="form-check form-switch m-0">
+            <input class="form-check-input" type="checkbox" id="featActive" name="is_active" value="1" @checked(($featured->is_active ?? true)) />
+            <label class="form-check-label small fw-semibold" for="featActive">Active</label>
+          </div>
+          <button type="submit" class="adv-btn-gold btn-sm">
+            <i class="fa-solid fa-floppy-disk"></i> Save Video Section
+          </button>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label small fw-semibold">Video File (MP4)</label>
+          <div class="input-group input-group-sm">
+            <input type="text" name="video_path" id="featVideoPath" class="form-control" value="{{ $featured->video_path ?? 'assets/video/amrutsiddhi-v1.mp4' }}" placeholder="assets/video/..." />
+            <button type="button" class="adv-btn-ghost" onclick="pickForField('featVideoPath')">Pick from File Manager</button>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small fw-semibold">Poster Image (Optional)</label>
+          <div class="input-group input-group-sm">
+            <input type="text" name="poster_path" id="featPosterPath" class="form-control" value="{{ $featured->poster_path ?? 'assets/img/hero-poster.webp' }}" placeholder="assets/img/..." />
+            <button type="button" class="adv-btn-ghost" onclick="pickForField('featPosterPath')">Pick from File Manager</button>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small fw-semibold">Eyebrow</label>
+          <input type="text" name="eyebrow" class="form-control form-control-sm" value="{{ $featured->eyebrow ?? 'Aerial Walkthrough' }}" />
+        </div>
+        <div class="col-md-8">
+          <label class="form-label small fw-semibold">Heading (supports &lt;span&gt;...&lt;/span&gt;)</label>
+          <input type="text" name="title" class="form-control form-control-sm" value="{{ $featured->title ?? 'On-site <span>drone verification</span>' }}" />
+        </div>
+        <div class="col-12">
+          <label class="form-label small fw-semibold">Description</label>
+          <textarea name="description" class="form-control form-control-sm" rows="2">{{ $featured->description ?? '' }}</textarea>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small fw-semibold">Button Text (leave blank to hide)</label>
+          <input type="text" name="btn_text" class="form-control form-control-sm" value="{{ $featured->btn_text ?? 'Schedule Live Site Tour' }}" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small fw-semibold">Button URL</label>
+          <input type="text" name="btn_url" class="form-control form-control-sm" value="{{ $featured->btn_url ?? '/contact' }}" />
+        </div>
+      </div>
+    </form>
+  </div>
+
   <div class="adv-panel">
     <div class="table-responsive">
       <table class="adv-table">

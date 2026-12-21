@@ -10,26 +10,36 @@
     'defaultSubtitle' => 'Inspect real site progress, completed entrance boulevards, road infrastructure, and aerial walkthroughs across our active layouts.',
   ])
 
-  <!-- Featured Drone Video -->
-  <section class="sec-pad">
-    <div class="container">
-      <div class="row align-items-center gy-4">
-        <div class="col-lg-7">
-          <div class="rounded-4 overflow-hidden border" style="border-color: rgba(11,17,30,0.12) !important;">
-            <video class="w-100 d-block" controls muted loop playsinline poster="{{ asset('assets/img/hero-poster.webp') }}" style="max-height: 400px; object-fit: cover;">
-              <source src="{{ asset('assets/video/amrutsiddhi-v1.mp4') }}" type="video/mp4" />
-            </video>
+  @if ($featured && $featured->is_active && !empty($featured->video_path))
+    <!-- Featured Drone Video -->
+    <section class="sec-pad">
+      <div class="container">
+        <div class="row align-items-center gy-4">
+          <div class="col-lg-7">
+            <div class="rounded-4 overflow-hidden border" style="border-color: rgba(11,17,30,0.12) !important;">
+              <video class="w-100 d-block" controls muted loop playsinline @if(!empty($featured->poster_path)) poster="{{ asset($featured->poster_path) }}" @endif style="max-height: 400px; object-fit: cover;">
+                <source src="{{ asset($featured->video_path) }}" type="video/mp4" />
+              </video>
+            </div>
+          </div>
+          <div class="col-lg-5 ps-lg-4">
+            @if (!empty($featured->eyebrow))
+              <div class="eyebrow">{{ $featured->eyebrow }}</div>
+            @endif
+            @if (!empty($featured->title))
+              <h2 class="sec-title">{!! $featured->title !!}</h2>
+            @endif
+            @if (!empty($featured->description))
+              <p>{{ $featured->description }}</p>
+            @endif
+            @if (!empty($featured->btn_text) && !empty($featured->btn_url))
+              <a href="{{ url($featured->btn_url) }}" class="slick-btn gold mt-2">{{ $featured->btn_text }} <i class="fa-solid fa-arrow-right"></i></a>
+            @endif
           </div>
         </div>
-        <div class="col-lg-5 ps-lg-4">
-          <div class="eyebrow">Aerial Walkthrough</div>
-          <h2 class="sec-title">On-site <span>drone verification</span></h2>
-          <p>See our completed 40ft &amp; 60ft wide paved concrete roads, avenue plantation, underground utility corridors, and perimeter boundary walls captured directly over our plotted townships.</p>
-          <a href="{{ route('contact') }}" class="slick-btn gold mt-2">Schedule Live Site Tour <i class="fa-solid fa-arrow-right"></i></a>
-        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  @endif
 
   <!-- Newspaper Clippings Archive -->
   <section class="sec-pad" style="background-color: var(--c-surface); border-top: 1px solid var(--c-border);">

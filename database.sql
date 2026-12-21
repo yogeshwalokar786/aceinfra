@@ -394,4 +394,23 @@ INSERT INTO `brand_logos` (`id`, `name`, `image`, `is_active`, `created_at`, `up
 (7, 'L&T Infra', 'assets/img/brands/lt.svg', 1, NOW(), NOW())
 ON DUPLICATE KEY UPDATE `name` = VALUES(`name`), `image` = VALUES(`image`), `updated_at` = NOW();
 
+CREATE TABLE IF NOT EXISTS `media_featured` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `video_path` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `poster_path` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `eyebrow` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci,
+  `btn_text` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `btn_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `media_featured` (`id`, `is_active`, `video_path`, `poster_path`, `eyebrow`, `title`, `description`, `btn_text`, `btn_url`, `created_at`, `updated_at`) VALUES
+(1, 1, 'assets/video/amrutsiddhi-v1.mp4', 'assets/img/hero-poster.webp', 'Aerial Walkthrough', 'On-site <span>drone verification</span>', 'See our completed 40ft & 60ft wide paved concrete roads, avenue plantation, underground utility corridors, and perimeter boundary walls captured directly over our plotted townships.', 'Schedule Live Site Tour', '/contact', NOW(), NOW())
+ON DUPLICATE KEY UPDATE `video_path` = VALUES(`video_path`), `updated_at` = NOW();
+
 SET FOREIGN_KEY_CHECKS = 1;
