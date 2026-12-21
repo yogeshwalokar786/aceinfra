@@ -3390,7 +3390,21 @@ button {
 @media (max-width: 767px) {
   .pd-hero-price {
     width: 100%;
-    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-radius: 8px;
+  }
+  .pd-hero-price span {
+    font-size: 11px;
+    margin: 0;
+  }
+  .pd-hero-price strong {
+    font-size: 18px;
+  }
+  .pd-status-pill {
+    margin-bottom: 8px !important;
   }
   .pd-gallery-main {
     height: auto;
