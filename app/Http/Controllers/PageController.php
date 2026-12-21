@@ -31,6 +31,16 @@ class PageController extends Controller
                     'eyebrow' => 'Residential Land Developer · Nagpur',
                     'title' => 'Sanctioned Residential <br> <span>Plotted Layouts</span>',
                     'subtitle' => 'NMRDA & Town Planning sanctioned residential plots in Nagpur with clear 7/12 titles, ready paved roads, boundary demarcation, and bank loan approvals.',
+                    'btn1_text' => 'Explore Layouts',
+                    'btn1_url' => '/projects',
+                    'btn2_text' => '18+ Years of Legacy',
+                    'btn2_url' => '/about',
+                    'stat1_val' => '24+',
+                    'stat1_label' => 'Delivered Layouts',
+                    'stat2_val' => '650+',
+                    'stat2_label' => 'Acres Planned',
+                    'stat3_val' => '100%',
+                    'stat3_label' => 'Clear Titles',
                 ]),
             ]);
         }

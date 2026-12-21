@@ -306,8 +306,18 @@ CREATE TABLE IF NOT EXISTS `hero_slides` (
   `media_type` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'video',
   `media_path` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `eyebrow` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `title` varchar(400) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `title` varchar(400) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `subtitle` text COLLATE utf8mb4_unicode_ci,
+  `btn1_text` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `btn1_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `btn2_text` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `btn2_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `stat1_val` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `stat1_label` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `stat2_val` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `stat2_label` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `stat3_val` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `stat3_label` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `sort_order` int unsigned NOT NULL DEFAULT 0,
   `is_active` tinyint(1) NOT NULL DEFAULT 1,
   `created_at` timestamp NULL DEFAULT NULL,
@@ -315,8 +325,8 @@ CREATE TABLE IF NOT EXISTS `hero_slides` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO `hero_slides` (`id`, `media_type`, `media_path`, `eyebrow`, `title`, `subtitle`, `sort_order`, `is_active`, `created_at`, `updated_at`) VALUES
-(1, 'video', 'assets/video/amrutsiddhi-v1.mp4', 'Residential Land Developer · Nagpur', 'Sanctioned Residential <br> <span>Plotted Layouts</span>', 'NMRDA & Town Planning sanctioned residential plots in Nagpur with clear 7/12 titles, ready paved roads, boundary demarcation, and bank loan approvals.', 1, 1, NOW(), NOW())
+INSERT INTO `hero_slides` (`id`, `media_type`, `media_path`, `eyebrow`, `title`, `subtitle`, `btn1_text`, `btn1_url`, `btn2_text`, `btn2_url`, `stat1_val`, `stat1_label`, `stat2_val`, `stat2_label`, `stat3_val`, `stat3_label`, `sort_order`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, 'video', 'assets/video/amrutsiddhi-v1.mp4', 'Residential Land Developer · Nagpur', 'Sanctioned Residential <br> <span>Plotted Layouts</span>', 'NMRDA & Town Planning sanctioned residential plots in Nagpur with clear 7/12 titles, ready paved roads, boundary demarcation, and bank loan approvals.', 'Explore Layouts', '/projects', '18+ Years of Legacy', '/about', '24+', 'Delivered Layouts', '650+', 'Acres Planned', '100%', 'Clear Titles', 1, 1, NOW(), NOW())
 ON DUPLICATE KEY UPDATE `media_type` = VALUES(`media_type`), `media_path` = VALUES(`media_path`), `updated_at` = NOW();
 
 -- Default login: aceeinfrapvtltd@gmail.com / Admin@123 (change after first login)
