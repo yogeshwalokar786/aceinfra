@@ -20,7 +20,7 @@
           @foreach ($heroSlides as $slide)
             <div class="swiper-slide hero-swiper-slide">
               @if ($slide->media_type === 'video')
-                <video class="hero-video-bg" autoplay muted loop playsinline preload="metadata" poster="{{ asset('assets/img/hero-poster.webp') }}">
+                <video class="hero-video-bg" muted playsinline preload="metadata" poster="{{ asset('assets/img/hero-poster.webp') }}">
                   <source src="{{ asset($slide->media_path) }}" type="video/mp4" />
                 </video>
               @else

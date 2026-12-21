@@ -154,10 +154,33 @@ document.addEventListener("DOMContentLoaded", () => {
     counters.forEach((c) => observer.observe(c));
   }
 
-  // 6b. Dynamic Multi-Slide Hero Scroller (active only when 2+ slides exist)
+  // 6b. Dynamic Multi-Slide Hero Scroller (supports mixed Video + Image slides)
   const heroSwiperEl = document.getElementById("heroSwiper");
   if (heroSwiperEl && typeof Swiper !== "undefined") {
-    new Swiper(heroSwiperEl, {
+    const syncHeroSlideMedia = (swiper) => {
+      const slides = swiper.slides || [];
+      slides.forEach((s) => {
+        const vid = s.querySelector("video");
+        if (vid) {
+          vid.pause();
+          vid.onended = null;
+        }
+      });
+      const activeSlide = slides[swiper.activeIndex];
+      const activeVid = activeSlide ? activeSlide.querySelector("video") : null;
+      if (activeVid) {
+        swiper.autoplay?.stop();
+        activeVid.currentTime = 0;
+        activeVid.onended = () => swiper.slideNext();
+        activeVid.play().catch(() => {
+          swiper.autoplay?.start();
+        });
+      } else {
+        swiper.autoplay?.start();
+      }
+    };
+
+    const heroSwiper = new Swiper(heroSwiperEl, {
       loop: true,
       speed: 750,
       autoplay: {
@@ -171,6 +194,14 @@ document.addEventListener("DOMContentLoaded", () => {
       pagination: {
         el: ".hero-pagination",
         clickable: true,
+      },
+      on: {
+        init(sw) {
+          syncHeroSlideMedia(sw);
+        },
+        slideChangeTransitionEnd(sw) {
+          syncHeroSlideMedia(sw);
+        },
       },
     });
   }
