@@ -461,4 +461,38 @@ INSERT INTO `media_featured` (`id`, `is_active`, `video_path`, `poster_path`, `e
 (1, 1, 'assets/video/amrutsiddhi-v1.mp4', 'assets/img/hero-poster.webp', 'Aerial Walkthrough', 'On-site <span>drone verification</span>', 'See our completed 40ft & 60ft wide paved concrete roads, avenue plantation, underground utility corridors, and perimeter boundary walls captured directly over our plotted townships.', 'Schedule Live Site Tour', '/contact', '[{"video_path":"assets/video/amrutsiddhi-v1.mp4","poster_path":"assets/img/hero-poster.webp","eyebrow":"Aerial Walkthrough","title":"On-site <span>drone verification</span>","description":"See our completed 40ft & 60ft wide paved concrete roads, avenue plantation, underground utility corridors, and perimeter boundary walls captured directly over our plotted townships.","btn_text":"Schedule Live Site Tour","btn_url":"/contact"}]', NOW(), NOW())
 ON DUPLICATE KEY UPDATE `video_path` = VALUES(`video_path`), `videos` = COALESCE(`videos`, VALUES(`videos`)), `updated_at` = NOW();
 
+CREATE TABLE IF NOT EXISTS `tracking_settings` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `is_enabled` tinyint(1) NOT NULL DEFAULT 1,
+  `gtm_active` tinyint(1) NOT NULL DEFAULT 0,
+  `gtm_id` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `ga4_active` tinyint(1) NOT NULL DEFAULT 0,
+  `ga4_id` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `ads_active` tinyint(1) NOT NULL DEFAULT 0,
+  `ads_id` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `clarity_active` tinyint(1) NOT NULL DEFAULT 0,
+  `clarity_id` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `fb_active` tinyint(1) NOT NULL DEFAULT 0,
+  `fb_id` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `gsc_active` tinyint(1) NOT NULL DEFAULT 0,
+  `gsc_code` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `bing_active` tinyint(1) NOT NULL DEFAULT 0,
+  `bing_code` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `fb_domain_active` tinyint(1) NOT NULL DEFAULT 0,
+  `fb_domain_code` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `head_active` tinyint(1) NOT NULL DEFAULT 0,
+  `head_scripts` longtext COLLATE utf8mb4_unicode_ci,
+  `body_top_active` tinyint(1) NOT NULL DEFAULT 0,
+  `body_top_scripts` longtext COLLATE utf8mb4_unicode_ci,
+  `body_end_active` tinyint(1) NOT NULL DEFAULT 0,
+  `body_end_scripts` longtext COLLATE utf8mb4_unicode_ci,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `tracking_settings` (`id`, `is_enabled`, `created_at`, `updated_at`) VALUES
+(1, 1, NOW(), NOW())
+ON DUPLICATE KEY UPDATE `updated_at` = NOW();
+
 SET FOREIGN_KEY_CHECKS = 1;

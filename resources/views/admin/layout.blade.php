@@ -426,6 +426,12 @@
         <span>Brand Logos</span>
       </a>
 
+      <div class="adv-nav-label mt-3">Marketing &amp; Tracking</div>
+      <a href="{{ route('admin.tracking.index') }}" class="adv-nav-link {{ request()->routeIs('admin.tracking.*') ? 'is-active' : '' }}">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Analytics &amp; Pixels</span>
+      </a>
+
       <div class="adv-nav-label mt-3">Careers &amp; Hiring</div>
       <a href="{{ route('admin.careers.index') }}" class="adv-nav-link {{ request()->routeIs('admin.careers.*') ? 'is-active' : '' }}">
         <i class="fa-solid fa-briefcase"></i>

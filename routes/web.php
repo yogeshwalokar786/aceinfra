@@ -9,6 +9,7 @@ use App\Http\Controllers\AdminMediaController;
 use App\Http\Controllers\AdminPageHeaderController;
 use App\Http\Controllers\AdminProjectController;
 use App\Http\Controllers\AdminTestimonialController;
+use App\Http\Controllers\AdminTrackingController;
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
 
@@ -72,6 +73,9 @@ Route::prefix('admin')->group(function () {
     Route::get('/projects/{project}/edit', [AdminProjectController::class, 'edit'])->name('admin.projects.edit');
     Route::put('/projects/{project}', [AdminProjectController::class, 'update'])->name('admin.projects.update');
     Route::delete('/projects/{project}', [AdminProjectController::class, 'destroy'])->name('admin.projects.destroy');
+
+    Route::get('/tracking', [AdminTrackingController::class, 'index'])->name('admin.tracking.index');
+    Route::put('/tracking', [AdminTrackingController::class, 'update'])->name('admin.tracking.update');
 
     Route::get('/files', [AdminFileManagerController::class, 'index'])->name('admin.files.index');
     Route::get('/files/list', [AdminFileManagerController::class, 'list'])->name('admin.files.list');

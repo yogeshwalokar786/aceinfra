@@ -23,8 +23,59 @@
   </noscript>
   @stack('styles')
   <link rel="stylesheet" href="{{ asset('assets/css/main.min.css') }}?v={{ filemtime(public_path('assets/css/main.min.css')) }}" />
+
+  @php $tracking = \App\Models\TrackingSetting::current(); @endphp
+  @if ($tracking && $tracking->is_enabled)
+    @if ($tracking->gsc_active && !empty($tracking->gsc_code))
+      <meta name="google-site-verification" content="{{ $tracking->gsc_code }}" />
+    @endif
+    @if ($tracking->bing_active && !empty($tracking->bing_code))
+      <meta name="msvalidate.01" content="{{ $tracking->bing_code }}" />
+    @endif
+    @if ($tracking->fb_domain_active && !empty($tracking->fb_domain_code))
+      <meta name="facebook-domain-verification" content="{{ $tracking->fb_domain_code }}" />
+    @endif
+    @if ($tracking->gtm_active && !empty($tracking->gtm_id))
+      <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ e($tracking->gtm_id) }}');</script>
+    @endif
+    @php
+      $gtagPrimary = ($tracking->ga4_active && !empty($tracking->ga4_id)) ? $tracking->ga4_id : (($tracking->ads_active && !empty($tracking->ads_id)) ? $tracking->ads_id : null);
+    @endphp
+    @if ($gtagPrimary)
+      <script async src="https://www.googletagmanager.com/gtag/js?id={{ urlencode($gtagPrimary) }}"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        @if ($tracking->ga4_active && !empty($tracking->ga4_id))
+          gtag('config', '{{ e($tracking->ga4_id) }}');
+        @endif
+        @if ($tracking->ads_active && !empty($tracking->ads_id))
+          gtag('config', '{{ e($tracking->ads_id) }}');
+        @endif
+      </script>
+    @endif
+    @if ($tracking->clarity_active && !empty($tracking->clarity_id))
+      <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "{{ e($tracking->clarity_id) }}");</script>
+    @endif
+    @if ($tracking->fb_active && !empty($tracking->fb_id))
+      <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', '{{ e($tracking->fb_id) }}');fbq('track', 'PageView');</script>
+      <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id={{ urlencode($tracking->fb_id) }}&ev=PageView&noscript=1" /></noscript>
+    @endif
+    @if ($tracking->head_active && !empty($tracking->head_scripts))
+      {!! $tracking->head_scripts !!}
+    @endif
+  @endif
 </head>
 <body>
+  @if ($tracking && $tracking->is_enabled)
+    @if ($tracking->gtm_active && !empty($tracking->gtm_id))
+      <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ urlencode($tracking->gtm_id) }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    @endif
+    @if ($tracking->body_top_active && !empty($tracking->body_top_scripts))
+      {!! $tracking->body_top_scripts !!}
+    @endif
+  @endif
 
   <!-- Site Preloader -->
   <div id="pageLoader" class="site-loader" aria-hidden="true">
@@ -231,5 +282,8 @@
       ]
     }
   </script>
+  @if (isset($tracking) && $tracking && $tracking->is_enabled && $tracking->body_end_active && !empty($tracking->body_end_scripts))
+    {!! $tracking->body_end_scripts !!}
+  @endif
 </body>
 </html>
