@@ -141,13 +141,13 @@ button {
 }
 
 .brand-logo-img {
-  height: 68px;
+  height: 82px;
   width: auto;
   object-fit: contain;
 }
 
 .footer-logo-img {
-  height: 64px;
+  height: 76px;
   width: auto;
   object-fit: contain;
 }
@@ -160,7 +160,7 @@ button {
 
 @media (max-width: 767px) {
   .brand-logo-img {
-    height: 52px;
+    height: 60px;
   }
 }
 

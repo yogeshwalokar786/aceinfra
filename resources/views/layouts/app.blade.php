@@ -45,7 +45,7 @@
     <div class="container">
       <div class="primary-header-inner">
         <a href="{{ route('home') }}" class="brand-logo">
-          <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra Private Limited" class="brand-logo-img" width="204" height="68" decoding="async" />
+          <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra Private Limited" class="brand-logo-img" width="246" height="82" decoding="async" />
         </a>
 
         <nav class="header-menu-wrap" aria-label="Primary Navigation">
@@ -133,7 +133,7 @@
       <div class="row gx-lg-5 gy-4 align-items-start">
         <div class="col-12 col-lg-4 col-md-6">
           <a href="{{ route('home') }}" class="brand-logo mb-3">
-            <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra Private Limited" class="footer-logo-img" width="192" height="64" loading="lazy" decoding="async" />
+            <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra Private Limited" class="footer-logo-img" width="228" height="76" loading="lazy" decoding="async" />
           </a>
           <p class="footer-desc">Ace Infra Private Limited develops MahaRERA-sanctioned residential and commercial plotted layouts engineered for clear titles and lasting value.</p>
           <div class="footer-office-box">
