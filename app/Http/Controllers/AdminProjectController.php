@@ -19,6 +19,24 @@ class AdminProjectController extends Controller
         return view('admin.projects', compact('projects'));
     }
 
+    public function create(Request $request)
+    {
+        if (! $request->session()->has('admin_id')) {
+            return redirect()->route('admin.login');
+        }
+
+        return view('admin.project-form', ['project' => null]);
+    }
+
+    public function edit(Request $request, Project $project)
+    {
+        if (! $request->session()->has('admin_id')) {
+            return redirect()->route('admin.login');
+        }
+
+        return view('admin.project-form', compact('project'));
+    }
+
     public function store(Request $request)
     {
         if (! $request->session()->has('admin_id')) {
