@@ -3424,14 +3424,17 @@ button {
     white-space: nowrap;
   }
   .pd-spec-chip {
-    padding: 12px;
-    gap: 12px;
-    font-size: 13.5px;
+    flex-direction: column;
+    text-align: center;
+    padding: 14px 10px;
+    gap: 10px;
+    font-size: 12.5px;
+    line-height: 1.35;
   }
   .pd-spec-chip i {
-    width: 42px;
-    height: 42px;
-    font-size: 17px;
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
   }
   .sp-sanction-card {
     padding: 16px;
