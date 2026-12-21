@@ -40,7 +40,7 @@ class AdminHeroSlideController extends Controller
             'title' => trim($data['title']),
             'subtitle' => trim((string) ($data['subtitle'] ?? '')),
             'sort_order' => (int) ($data['sort_order'] ?? 0),
-            'is_active' => $request->boolean('is_active', true),
+            'is_active' => $request->has('is_active'),
         ]);
 
         return redirect()->route('admin.hero.index')->with('success', 'Hero slide added successfully.');

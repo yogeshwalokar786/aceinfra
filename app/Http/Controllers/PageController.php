@@ -16,12 +16,14 @@ class PageController extends Controller
     public function home()
     {
         try {
+            $totalSlides = HeroSlide::count();
             $heroSlides = HeroSlide::where('is_active', 1)->orderBy('sort_order')->orderByDesc('id')->get();
         } catch (\Throwable $e) {
+            $totalSlides = 0;
             $heroSlides = collect();
         }
 
-        if ($heroSlides->isEmpty()) {
+        if ($totalSlides === 0) {
             $heroSlides = collect([
                 new Fluent([
                     'media_type' => 'video',

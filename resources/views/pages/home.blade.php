@@ -53,7 +53,7 @@
         <div class="swiper-pagination hero-pagination"></div>
       </div>
     @else
-      @if ($firstSlide->media_type === 'video')
+      @if ($firstSlide && $firstSlide->media_type === 'video')
         <video
           id="heroBgVideo"
           class="hero-video-bg"
@@ -66,15 +66,15 @@
         >
           <source src="{{ asset($firstSlide->media_path) }}" type="video/mp4" />
         </video>
-      @else
+      @elseif ($firstSlide)
         <img src="{{ asset($firstSlide->media_path) }}" alt="{{ strip_tags($firstSlide->title) }}" class="hero-video-bg" fetchpriority="high" decoding="async" />
       @endif
 
       <div class="container hero-container">
         <div class="hero-top">
-          <div class="eyebrow">{{ $firstSlide->eyebrow }}</div>
-          <h1 class="hero-title">{!! $firstSlide->title !!}</h1>
-          <p class="hero-sub">{{ $firstSlide->subtitle }}</p>
+          <div class="eyebrow">{{ $firstSlide->eyebrow ?? 'Residential Land Developer · Nagpur' }}</div>
+          <h1 class="hero-title">{!! $firstSlide->title ?? 'Sanctioned Residential <br> <span>Plotted Layouts</span>' !!}</h1>
+          <p class="hero-sub">{{ $firstSlide->subtitle ?? 'NMRDA & Town Planning sanctioned residential plots in Nagpur with clear 7/12 titles, ready paved roads, boundary demarcation, and bank loan approvals.' }}</p>
         </div>
 
         <div class="hero-bottom">
