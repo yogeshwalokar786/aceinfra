@@ -21,6 +21,24 @@ class AdminMediaController extends Controller
         return view('admin.media', compact('clippings', 'featured'));
     }
 
+    public function create(Request $request)
+    {
+        if (! $request->session()->has('admin_id')) {
+            return redirect()->route('admin.login');
+        }
+
+        return view('admin.media-form', ['clipping' => null]);
+    }
+
+    public function edit(Request $request, PressClipping $clipping)
+    {
+        if (! $request->session()->has('admin_id')) {
+            return redirect()->route('admin.login');
+        }
+
+        return view('admin.media-form', compact('clipping'));
+    }
+
     public function updateFeatured(Request $request)
     {
         if (! $request->session()->has('admin_id')) {
