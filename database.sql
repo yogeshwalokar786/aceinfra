@@ -627,4 +627,41 @@ INSERT INTO `site_settings` (`id`, `site_name`, `header_logo`, `footer_logo`, `p
 (1, 'Ace Infra Private Limited', 'assets/img/Ace-logo.webp', 'assets/img/Ace-logo.webp', 1, 'Ace Infra Private Limited develops MahaRERA-sanctioned residential and commercial plotted layouts engineered for clear titles and lasting value.', 'MahaRERA & NMRDA Compliant Developments', '© 2026 Ace Infra Private Limited. All Rights Reserved.', '+91 84469 15896', '918446915896', 'aceeinfrapvtltd@gmail.com', 'aceeinfrapvtltd@gmail.com', 'Plot No. 57A, Navjeevan Colony, Wardha Road, Nagpur - 440015', 'Mon – Sun · 9:30 AM – 7:00 PM', '21.114222', '79.073417', 'Corporate Headquarters', 'Ace Infra Private Limited', 'Visit our Nagpur office for one-on-one consultations, title verification reviews, and complimentary chauffeured site tours.', 'Direct Assistance', 'Schedule a visit <span>without waiting</span>', 'We believe in instant human connection. Skip lengthy web forms—reach our property advisors directly for live plot availability, legal title papers, and site visit pickups.', NOW(), NOW())
 ON DUPLICATE KEY UPDATE `updated_at` = NOW();
 
+CREATE TABLE IF NOT EXISTS `about_settings` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `story_eyebrow` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `story_title` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `story_p1` text COLLATE utf8mb4_unicode_ci,
+  `story_p2` text COLLATE utf8mb4_unicode_ci,
+  `story_image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `story_btn1_text` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `story_btn1_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `story_btn2_text` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `story_btn2_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `vm_eyebrow` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `vm_title` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `vm_subtitle` text COLLATE utf8mb4_unicode_ci,
+  `vision_title` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `vision_text` text COLLATE utf8mb4_unicode_ci,
+  `vision_points` longtext COLLATE utf8mb4_unicode_ci,
+  `mission_title` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `mission_text` text COLLATE utf8mb4_unicode_ci,
+  `mission_points` longtext COLLATE utf8mb4_unicode_ci,
+  `pillars_eyebrow` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `pillars_title` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `pillars` longtext COLLATE utf8mb4_unicode_ci,
+  `faq_eyebrow` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `faq_title` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `faq_subtitle` text COLLATE utf8mb4_unicode_ci,
+  `faq_btn_text` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `faq_btn_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `about_settings` (`id`, `story_eyebrow`, `story_title`, `story_p1`, `story_p2`, `story_image`, `story_btn1_text`, `story_btn1_url`, `story_btn2_text`, `story_btn2_url`, `vm_eyebrow`, `vm_title`, `vm_subtitle`, `vision_title`, `vision_text`, `vision_points`, `mission_title`, `mission_text`, `mission_points`, `pillars_eyebrow`, `pillars_title`, `pillars`, `faq_eyebrow`, `faq_title`, `faq_subtitle`, `faq_btn_text`, `faq_btn_url`, `created_at`, `updated_at`) VALUES
+(1, 'Our Heritage', 'Driven by <span>engineering rigor</span> &amp; legal clarity', 'Founded in 2008, Ace Infra Private Limited has transformed over 650 acres across high-growth corridors into 24+ thriving, MahaRERA-approved residential and commercial layouts.', 'Every parcel undergoes a rigorous 30-year parent-deed verification, statutory NMRDA/RERA sanctioning, and complete civil execution — 40ft & 60ft concrete roads, underground power, water lines, and parks — before handover.', 'assets/img/hero-layout-1.webp', 'Explore Our Layouts', '/projects', 'Contact Advisory Desk', '/contact', 'Purpose & Direction', 'Our <span>Vision &amp; Mission</span>', 'Guided by long-term urban foresight and uncompromising legal and civil engineering standards.', 'Our Vision', 'To be the most trusted benchmark in plotted land development — creating self-sustaining, RERA-compliant townships where families build generational homes and investors achieve enduring appreciation.', '["Future-ready urban growth corridors","Sustainable green & water-positive layouts"]', 'Our Mission', 'To deliver 100% clear-title residential and commercial layouts backed by 30-year legal due diligence, completed civil infrastructure before handover, and transparent advisory.', '["30-year parent-deed & RERA transparency","Complete roads & utilities prior to registration"]', 'Why Choose Ace Infra', 'Our <span>four pillars</span> of trust', '[{"icon":"fa-scale-balanced","title":"100% Legal Clarity","desc":"Complete 30-year EC, mother deeds, conversion orders, and RERA documentation provided upfront."},{"icon":"fa-road","title":"Ready Civil Infra","desc":"Concrete roads, stormwater drainage, concealed power cables, and metered water ready at launch."},{"icon":"fa-landmark","title":"Bank Pre-Approved","desc":"Pre-sanctioned plot & construction loans with SBI, HDFC, ICICI, and Axis Bank."},{"icon":"fa-chart-line","title":"High-Growth Corridors","desc":"Strategic land selection near expressways, tech hubs, and upcoming transit rings."}]', 'Buyer Clarity', 'Frequently asked <span>questions</span>', 'Everything you need to know about our legal approvals, bank loans, and plot registration process.', 'Ask Our Legal Desk', '/contact', NOW(), NOW())
+ON DUPLICATE KEY UPDATE `updated_at` = NOW();
+
 SET FOREIGN_KEY_CHECKS = 1;

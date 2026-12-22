@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminAboutController;
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminBrandLogoController;
 use App\Http\Controllers\AdminCareerController;
@@ -98,6 +99,9 @@ Route::prefix('admin')->group(function () {
 
     Route::get('/settings', [AdminSettingsController::class, 'index'])->name('admin.settings.index');
     Route::put('/settings', [AdminSettingsController::class, 'update'])->name('admin.settings.update');
+
+    Route::get('/about', [AdminAboutController::class, 'index'])->name('admin.about.index');
+    Route::put('/about', [AdminAboutController::class, 'update'])->name('admin.about.update');
 
     Route::get('/files', [AdminFileManagerController::class, 'index'])->name('admin.files.index');
     Route::get('/files/list', [AdminFileManagerController::class, 'list'])->name('admin.files.list');

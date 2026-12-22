@@ -414,6 +414,10 @@
         <i class="fa-solid fa-map-location-dot"></i>
         <span>Projects</span>
       </a>
+      <a href="{{ route('admin.about.index') }}" class="adv-nav-link {{ request()->routeIs('admin.about.*') ? 'is-active' : '' }}">
+        <i class="fa-solid fa-building-columns"></i>
+        <span>About Page</span>
+      </a>
       <a href="{{ route('admin.media.index') }}" class="adv-nav-link {{ request()->routeIs('admin.media.*') ? 'is-active' : '' }}">
         <i class="fa-regular fa-newspaper"></i>
         <span>Media &amp; Press</span>

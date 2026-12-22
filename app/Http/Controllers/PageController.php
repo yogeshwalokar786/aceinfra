@@ -94,6 +94,7 @@ class PageController extends Controller
     public function about()
     {
         try {
+            $about = \App\Models\AboutSetting::current();
             $teamMembers = TeamMember::where('is_active', 1)
                 ->orderBy('sort_order')
                 ->orderByDesc('id')
@@ -101,13 +102,20 @@ class PageController extends Controller
             if ($teamMembers->isEmpty() && TeamMember::count() === 0) {
                 $teamMembers = $this->staticTeamMembers();
             }
+            $faqs = Faq::orderBy('sort_order')->orderBy('id')->get();
+            if ($faqs->isEmpty() && Faq::count() === 0) {
+                $faqs = $this->staticFaqs();
+            }
         } catch (\Throwable $e) {
+            $about = null;
             $teamMembers = $this->staticTeamMembers();
+            $faqs = $this->staticFaqs();
         }
 
         return view('pages.about', [
+            'about' => $about,
             'teamMembers' => $teamMembers,
-            'faqs' => $this->staticFaqs(),
+            'faqs' => $faqs,
         ]);
     }
 
