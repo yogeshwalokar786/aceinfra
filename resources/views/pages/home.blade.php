@@ -74,132 +74,120 @@
   </section>
   @endif
 
-  <!-- 2. Capabilities -->
-  <section class="sec-pad cap-section" id="services">
-    <div class="container">
-      <div class="row align-items-end mb-5">
-        <div class="col-lg-6">
-          <div class="eyebrow">Residential Land Development</div>
-          <h2 class="sec-title mb-lg-0">Trusted Nagpur <span>residential land developers</span></h2>
-        </div>
-        <div class="col-lg-5 offset-lg-1">
-          <p class="mb-0">From raw land acquisition to Town Planning sanction and full site development, we deliver ready-to-build residential plots for families and investors.</p>
-        </div>
-      </div>
+  @php
+    $hm = $home ?? null;
+    $capList = is_array($hm?->capabilities) ? $hm->capabilities : [
+      ['icon' => 'fa-map-location-dot', 'title' => 'Sanctioned Residential Layouts', 'desc' => 'NA & Town Planning sanctioned layouts with wide 12m & 15m paved roads and landscaped open spaces.', 'tag' => 'NA & TP Sanctioned', 'url' => '/projects'],
+      ['icon' => 'fa-file-shield', 'title' => 'Clear 7/12 & Legal Titles', 'desc' => '30-year vetted title search, plot demarcation, and bank loan pre-approvals from leading national banks.', 'tag' => '100% Bank Loanable', 'url' => '/about'],
+      ['icon' => 'fa-road', 'title' => 'Ready Site Infrastructure', 'desc' => 'Grand entrance gates, compound boundary walls, electricity lines, water supply, and drainage ready upfront.', 'tag' => 'Ready Before Registry', 'url' => '/projects'],
+      ['icon' => 'fa-building-columns', 'title' => 'Direct Developer Plots', 'desc' => 'Transparent square-foot pricing with zero brokerage, direct sale-deed support, and guided site visits.', 'tag' => 'Zero Brokerage · Direct Sale', 'url' => '/contact'],
+    ];
+    $metricList = is_array($hm?->metrics) ? $hm->metrics : [
+      ['icon' => 'fa-calendar-check', 'tag' => 'Since 2008', 'target' => '18', 'suffix' => '+', 'title' => 'Years of Land Development', 'desc' => 'Consistent growth across high-value urban corridors.', 'bar_width' => '92%'],
+      ['icon' => 'fa-layer-group', 'tag' => 'Delivered', 'target' => '24', 'suffix' => '+', 'title' => 'Gated Layouts Completed', 'desc' => 'RERA & NMRDA sanctioned townships with ready roads.', 'bar_width' => '86%'],
+      ['icon' => 'fa-compass', 'tag' => 'Master-Planned', 'target' => '650', 'suffix' => '+', 'title' => 'Acres Developed', 'desc' => 'Engineered with underground utilities & civic parks.', 'bar_width' => '88%'],
+      ['icon' => 'fa-users', 'tag' => 'Verified', 'target' => '4200', 'suffix' => '+', 'title' => 'Satisfied Plot Owners', 'desc' => 'Families & investors holding clear-title assets.', 'bar_width' => '96%'],
+    ];
+    $procList = is_array($hm?->process_steps) ? $hm->process_steps : [
+      ['title' => 'Guided Site Visit', 'desc' => 'Tour the layout in person, inspect road widths, parks, and surrounding growth corridors.'],
+      ['title' => 'Plot Selection', 'desc' => 'Pick your preferred dimension, Vaastu facing, or corner plot and lock pricing.'],
+      ['title' => 'Legal & Bank Check', 'desc' => 'Review our 30-year legal dossier and avail fast-track loans from leading banks.'],
+      ['title' => 'Deed & Handover', 'desc' => 'Seamless registration, title transfer, and physical demarcation of your plot.'],
+    ];
+    $chipList = is_array($hm?->approval_chips) ? $hm->approval_chips : ['MahaRERA Registered', 'NMRDA Sanctioned', 'SBI Pre-Approved', 'HDFC Bank', 'ICICI Bank', 'Axis Bank'];
+  @endphp
 
-      <div class="cap-grid">
-        <div class="cap-item">
-          <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-map-location-dot"></i></span><span class="cap-num">01</span></div>
-          <h3>Sanctioned Residential Layouts</h3>
-          <p>NA &amp; Town Planning sanctioned layouts with wide 12m &amp; 15m paved roads and landscaped open spaces.</p>
-          <div class="cap-footer"><span>NA &amp; TP Sanctioned</span><a href="{{ route('projects') }}" aria-label="View Layouts"><i class="fa-solid fa-arrow-right"></i></a></div>
-        </div>
-        <div class="cap-item">
-          <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-file-shield"></i></span><span class="cap-num">02</span></div>
-          <h3>Clear 7/12 &amp; Legal Titles</h3>
-          <p>30-year vetted title search, plot demarcation, and bank loan pre-approvals from leading national banks.</p>
-          <div class="cap-footer"><span>100% Bank Loanable</span><a href="{{ route('about') }}" aria-label="View Approvals"><i class="fa-solid fa-arrow-right"></i></a></div>
-        </div>
-        <div class="cap-item">
-          <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-road"></i></span><span class="cap-num">03</span></div>
-          <h3>Ready Site Infrastructure</h3>
-          <p>Grand entrance gates, compound boundary walls, electricity lines, water supply, and drainage ready upfront.</p>
-          <div class="cap-footer"><span>Ready Before Registry</span><a href="{{ route('projects') }}" aria-label="View Infrastructure"><i class="fa-solid fa-arrow-right"></i></a></div>
-        </div>
-        <div class="cap-item">
-          <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid fa-building-columns"></i></span><span class="cap-num">04</span></div>
-          <h3>Direct Developer Plots</h3>
-          <p>Transparent square-foot pricing with zero brokerage, direct sale-deed support, and guided site visits.</p>
-          <div class="cap-footer"><span>Zero Brokerage · Direct Sale</span><a href="{{ route('contact') }}" aria-label="Book Plot Advisory"><i class="fa-solid fa-arrow-right"></i></a></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. Download App Section (Dark) -->
-  <section class="sec-pad app-download-sec is-dark" id="app-download">
-    <div class="container">
-      <div class="row align-items-end gy-4">
-        <div class="col-lg-6 app-copy-col">
-          <div class="eyebrow">Mobile App · Launching Soon</div>
-          <h2 class="sec-title">All-in-one app for <span>construction &amp; materials</span></h2>
-          <p class="app-dark-copy">Once your plot is registered, build effortlessly. Our upcoming mobile app delivers verified building materials, trusted civil contractors, and transparent cost tracking right to your site.</p>
-
-          <div class="app-store-row mt-4 pt-2">
-            <a href="https://wa.me/918446915896?text=Hi%2C%20please%20notify%20me%20when%20the%20Ace%20Infra%20Construction%20%26%20Material%20App%20launches." target="_blank" rel="noopener noreferrer" class="app-store-btn">
-              <i class="fa-brands fa-google-play"></i>
-              <div><span>Coming Soon on</span><strong>Google Play</strong></div>
-            </a>
-            <a href="https://wa.me/918446915896?text=Hi%2C%20please%20notify%20me%20when%20the%20Ace%20Infra%20Construction%20%26%20Material%20App%20launches." target="_blank" rel="noopener noreferrer" class="app-store-btn">
-              <i class="fa-brands fa-apple"></i>
-              <div><span>Coming Soon on</span><strong>App Store</strong></div>
-            </a>
+  @if (($hm->cap_active ?? true) && count($capList))
+    <!-- 2. Capabilities -->
+    <section class="sec-pad cap-section" id="services">
+      <div class="container">
+        <div class="row align-items-end mb-5">
+          <div class="col-lg-6">
+            <div class="eyebrow">{{ $hm->cap_eyebrow ?? 'Residential Land Development' }}</div>
+            <h2 class="sec-title mb-lg-0">{!! $hm->cap_title ?? 'Trusted Nagpur <span>residential land developers</span>' !!}</h2>
+          </div>
+          <div class="col-lg-5 offset-lg-1">
+            <p class="mb-0">{{ $hm->cap_subtitle ?? 'From raw land acquisition to Town Planning sanction and full site development, we deliver ready-to-build residential plots for families and investors.' }}</p>
           </div>
         </div>
 
-        <div class="col-lg-6">
-          <div class="app-hand-wrap">
-            <img src="{{ asset('assets/img/app-hand-mockup.webp') }}" alt="Ace Infra Construction and Material Mobile App" width="460" height="703" loading="lazy" decoding="async" />
-          </div>
+        <div class="cap-grid">
+          @foreach ($capList as $idx => $cp)
+            <div class="cap-item">
+              <div class="cap-icon-row"><span class="cap-icon"><i class="fa-solid {{ $cp['icon'] ?? 'fa-map-location-dot' }}"></i></span><span class="cap-num">{{ str_pad((string)($idx + 1), 2, '0', STR_PAD_LEFT) }}</span></div>
+              <h3>{{ $cp['title'] ?? '' }}</h3>
+              <p>{{ $cp['desc'] ?? '' }}</p>
+              <div class="cap-footer"><span>{{ $cp['tag'] ?? '' }}</span><a href="{{ url($cp['url'] ?? '/projects') }}" aria-label="{{ $cp['title'] ?? 'View' }}"><i class="fa-solid fa-arrow-right"></i></a></div>
+            </div>
+          @endforeach
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  @endif
 
-  <!-- 4. Counter / Track Record -->
-  <section class="metrics-strip">
-    <div class="container">
-      <div class="metrics-head">
-        <div>
-          <div class="eyebrow">Proven Track Record</div>
-          <h2 class="sec-title mb-0">Numbers built on <span>clear-title delivery</span></h2>
-        </div>
-        <div class="metrics-trust-pill"><i class="fa-solid fa-circle-check"></i><span>100% On-Time Handover Since 2008</span></div>
-      </div>
-      <div class="row gy-4">
-        <div class="col-lg-3 col-sm-6">
-          <div class="metric-card">
-            <span class="metric-watermark">01</span>
-            <div class="metric-top"><span class="metric-icon"><i class="fa-solid fa-calendar-check"></i></span><span class="metric-tag">Since 2008</span></div>
-            <div class="metric-val"><span class="counter-num" data-target="18">0</span><span class="plus">+</span></div>
-            <h3 class="metric-title">Years of Land Development</h3>
-            <p class="metric-sub">Consistent growth across high-value urban corridors.</p>
-            <div class="metric-bar"><span style="width: 92%;"></span></div>
+  @if ($hm->app_active ?? true)
+    <!-- 3. Download App Section (Dark) -->
+    <section class="sec-pad app-download-sec is-dark" id="app-download">
+      <div class="container">
+        <div class="row align-items-end gy-4">
+          <div class="col-lg-6 app-copy-col">
+            <div class="eyebrow">{{ $hm->app_eyebrow ?? 'Mobile App · Launching Soon' }}</div>
+            <h2 class="sec-title">{!! $hm->app_title ?? 'All-in-one app for <span>construction &amp; materials</span>' !!}</h2>
+            <p class="app-dark-copy">{{ $hm->app_desc ?? 'Once your plot is registered, build effortlessly. Our upcoming mobile app delivers verified building materials, trusted civil contractors, and transparent cost tracking right to your site.' }}</p>
+
+            @php $waDefault = 'https://wa.me/918446915896?text=Hi%2C%20please%20notify%20me%20when%20the%20Ace%20Infra%20Construction%20%26%20Material%20App%20launches.'; @endphp
+            <div class="app-store-row mt-4 pt-2">
+              <a href="{{ !empty($hm?->app_play_url) ? $hm->app_play_url : $waDefault }}" target="_blank" rel="noopener noreferrer" class="app-store-btn">
+                <i class="fa-brands fa-google-play"></i>
+                <div><span>Coming Soon on</span><strong>Google Play</strong></div>
+              </a>
+              <a href="{{ !empty($hm?->app_store_url) ? $hm->app_store_url : $waDefault }}" target="_blank" rel="noopener noreferrer" class="app-store-btn">
+                <i class="fa-brands fa-apple"></i>
+                <div><span>Coming Soon on</span><strong>App Store</strong></div>
+              </a>
+            </div>
           </div>
-        </div>
-        <div class="col-lg-3 col-sm-6">
-          <div class="metric-card metric-card-featured">
-            <span class="metric-watermark">02</span>
-            <div class="metric-top"><span class="metric-icon"><i class="fa-solid fa-layer-group"></i></span><span class="metric-tag">Delivered</span></div>
-            <div class="metric-val"><span class="counter-num" data-target="24">0</span><span class="plus">+</span></div>
-            <h3 class="metric-title">Gated Layouts Completed</h3>
-            <p class="metric-sub">RERA &amp; NMRDA sanctioned townships with ready roads.</p>
-            <div class="metric-bar"><span style="width: 86%;"></span></div>
-          </div>
-        </div>
-        <div class="col-lg-3 col-sm-6">
-          <div class="metric-card">
-            <span class="metric-watermark">03</span>
-            <div class="metric-top"><span class="metric-icon"><i class="fa-solid fa-compass"></i></span><span class="metric-tag">Master-Planned</span></div>
-            <div class="metric-val"><span class="counter-num" data-target="650">0</span><span class="plus">+</span></div>
-            <h3 class="metric-title">Acres Developed</h3>
-            <p class="metric-sub">Engineered with underground utilities &amp; civic parks.</p>
-            <div class="metric-bar"><span style="width: 88%;"></span></div>
-          </div>
-        </div>
-        <div class="col-lg-3 col-sm-6">
-          <div class="metric-card">
-            <span class="metric-watermark">04</span>
-            <div class="metric-top"><span class="metric-icon"><i class="fa-solid fa-users"></i></span><span class="metric-tag">Verified</span></div>
-            <div class="metric-val"><span class="counter-num" data-target="4200">0</span><span class="plus">+</span></div>
-            <h3 class="metric-title">Satisfied Plot Owners</h3>
-            <p class="metric-sub">Families &amp; investors holding clear-title assets.</p>
-            <div class="metric-bar"><span style="width: 96%;"></span></div>
+
+          <div class="col-lg-6">
+            <div class="app-hand-wrap">
+              <img src="{{ asset($hm->app_image ?? 'assets/img/app-hand-mockup.webp') }}" alt="Ace Infra Construction and Material Mobile App" width="460" height="703" loading="lazy" decoding="async" />
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  @endif
+
+  @if (($hm->metrics_active ?? true) && count($metricList))
+    <!-- 4. Counter / Track Record -->
+    <section class="metrics-strip">
+      <div class="container">
+        <div class="metrics-head">
+          <div>
+            <div class="eyebrow">{{ $hm->metrics_eyebrow ?? 'Proven Track Record' }}</div>
+            <h2 class="sec-title mb-0">{!! $hm->metrics_title ?? 'Numbers built on <span>clear-title delivery</span>' !!}</h2>
+          </div>
+          @if (($hm->metrics_trust_pill ?? '100% On-Time Handover Since 2008') !== '')
+            <div class="metrics-trust-pill"><i class="fa-solid fa-circle-check"></i><span>{{ $hm->metrics_trust_pill ?? '100% On-Time Handover Since 2008' }}</span></div>
+          @endif
+        </div>
+        <div class="row gy-4">
+          @foreach ($metricList as $idx => $mt)
+            <div class="col-lg-3 col-sm-6">
+              <div class="metric-card {{ $idx === 1 ? 'metric-card-featured' : '' }}">
+                <span class="metric-watermark">{{ str_pad((string)($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                <div class="metric-top"><span class="metric-icon"><i class="fa-solid {{ $mt['icon'] ?? 'fa-calendar-check' }}"></i></span><span class="metric-tag">{{ $mt['tag'] ?? '' }}</span></div>
+                <div class="metric-val"><span class="counter-num" data-target="{{ $mt['target'] ?? '0' }}">0</span><span class="plus">{{ $mt['suffix'] ?? '+' }}</span></div>
+                <h3 class="metric-title">{{ $mt['title'] ?? '' }}</h3>
+                <p class="metric-sub">{{ $mt['desc'] ?? '' }}</p>
+                <div class="metric-bar"><span style="width: {{ $mt['bar_width'] ?? '90%' }};"></span></div>
+              </div>
+            </div>
+          @endforeach
+        </div>
+      </div>
+    </section>
+  @endif
 
   <!-- 5. Featured Plotted Layouts (Dark) -->
   <section class="sec-pad layouts-clean" id="layouts">
@@ -247,26 +235,27 @@
     </div>
   </section>
 
-  <!-- 6. Buying Process (White) -->
-  <section class="sec-pad process-clean" id="process">
-    <div class="container">
-      <div class="row align-items-end mb-5">
-        <div class="col-lg-6">
-          <div class="eyebrow">How We Work</div>
-          <h2 class="sec-title mb-lg-0">A transparent path from <span>site visit to registration</span></h2>
+  @if (($hm->process_active ?? true) && count($procList))
+    <!-- 6. Buying Process (White) -->
+    <section class="sec-pad process-clean" id="process">
+      <div class="container">
+        <div class="row align-items-end mb-5">
+          <div class="col-lg-6">
+            <div class="eyebrow">{{ $hm->process_eyebrow ?? 'How We Work' }}</div>
+            <h2 class="sec-title mb-lg-0">{!! $hm->process_title ?? 'A transparent path from <span>site visit to registration</span>' !!}</h2>
+          </div>
+          <div class="col-lg-5 offset-lg-1">
+            <p class="mb-0">{{ $hm->process_subtitle ?? 'Zero hidden charges. Our in-house legal and advisory desk guides every step through sub-registrar execution.' }}</p>
+          </div>
         </div>
-        <div class="col-lg-5 offset-lg-1">
-          <p class="mb-0">Zero hidden charges. Our in-house legal and advisory desk guides every step through sub-registrar execution.</p>
+        <div class="row gy-4">
+          @foreach ($procList as $idx => $pr)
+            <div class="col-lg-3 col-md-6"><div class="step-card"><span class="step-idx">{{ str_pad((string)($idx + 1), 2, '0', STR_PAD_LEFT) }}</span><h3>{{ $pr['title'] ?? '' }}</h3><p>{{ $pr['desc'] ?? '' }}</p></div></div>
+          @endforeach
         </div>
       </div>
-      <div class="row gy-4">
-        <div class="col-lg-3 col-md-6"><div class="step-card"><span class="step-idx">01</span><h3>Guided Site Visit</h3><p>Tour the layout in person, inspect road widths, parks, and surrounding growth corridors.</p></div></div>
-        <div class="col-lg-3 col-md-6"><div class="step-card"><span class="step-idx">02</span><h3>Plot Selection</h3><p>Pick your preferred dimension, Vaastu facing, or corner plot and lock pricing.</p></div></div>
-        <div class="col-lg-3 col-md-6"><div class="step-card"><span class="step-idx">03</span><h3>Legal &amp; Bank Check</h3><p>Review our 30-year legal dossier and avail fast-track loans from leading banks.</p></div></div>
-        <div class="col-lg-3 col-md-6"><div class="step-card"><span class="step-idx">04</span><h3>Deed &amp; Handover</h3><p>Seamless registration, title transfer, and physical demarcation of your plot.</p></div></div>
-      </div>
-    </div>
-  </section>
+    </section>
+  @endif
 
   <!-- 7. Director's Desk Section (Dark) -->
   @include('partials.director-section')
@@ -281,10 +270,10 @@
         </div>
         <div class="d-flex align-items-center flex-wrap gap-3">
           <div class="rating-summary-pill">
-            <strong>4.90</strong>
+            <strong>{{ $hm->rating_score ?? '4.90' }}</strong>
             <div>
               <div class="rating-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-              <span>1,480+ Verified Buyers</span>
+              <span>{{ $hm->rating_label ?? '1,480+ Verified Buyers' }}</span>
             </div>
           </div>
           <div class="d-flex gap-2">
@@ -317,30 +306,33 @@
         </div>
       </div>
 
-      <div class="approvals-bar">
-        <span class="approval-chip">MahaRERA Registered</span>
-        <span class="approval-chip">NMRDA Sanctioned</span>
-        <span class="approval-chip">SBI Pre-Approved</span>
-        <span class="approval-chip">HDFC Bank</span>
-        <span class="approval-chip">ICICI Bank</span>
-        <span class="approval-chip">Axis Bank</span>
-      </div>
+      @if (count($chipList))
+        <div class="approvals-bar">
+          @foreach ($chipList as $chip)
+            <span class="approval-chip">{{ $chip }}</span>
+          @endforeach
+        </div>
+      @endif
     </div>
   </section>
 
-  <!-- 9. Walkthrough Banner -->
-  <section class="walkthrough-banner" id="media">
-    <div class="bg-img" style="background-image: url('{{ asset('assets/img/hero-layout-2.jpg') }}');"></div>
-    <div class="container">
-      <a href="{{ route('media') }}" class="walkthrough-play" aria-label="View Media & Walkthroughs">
-        <i class="fa-solid fa-play"></i>
-      </a>
-      <div class="eyebrow" style="color: rgba(255,255,255,0.75);">On-Site &amp; Virtual Tour</div>
-      <h2>Walk through your future plot today</h2>
-      <p>Schedule a guided site visit or live drone walkthrough with our property advisors to inspect available corner and park-facing plots.</p>
-      <a href="{{ route('contact') }}" class="slick-btn white">Schedule Site Visit <i class="fa-solid fa-arrow-right"></i></a>
-    </div>
-  </section>
+  @if ($hm->walkthrough_active ?? true)
+    <!-- 9. Walkthrough Banner -->
+    <section class="walkthrough-banner" id="media">
+      <div class="bg-img" style="background-image: url('{{ asset($hm->walkthrough_bg ?? 'assets/img/hero-layout-2.jpg') }}');"></div>
+      <div class="container">
+        <a href="{{ url($hm->walkthrough_play_url ?? '/media') }}" class="walkthrough-play" aria-label="View Media & Walkthroughs">
+          <i class="fa-solid fa-play"></i>
+        </a>
+        <div class="eyebrow" style="color: rgba(255,255,255,0.75);">{{ $hm->walkthrough_eyebrow ?? 'On-Site & Virtual Tour' }}</div>
+        <h2>{{ $hm->walkthrough_title ?? 'Walk through your future plot today' }}</h2>
+        <p>{{ $hm->walkthrough_desc ?? 'Schedule a guided site visit or live drone walkthrough with our property advisors to inspect available corner and park-facing plots.' }}</p>
+        @if (($hm->walkthrough_btn_text ?? 'Schedule Site Visit') !== '')
+          <a href="{{ url($hm->walkthrough_btn_url ?? '/contact') }}" class="slick-btn white">{{ $hm->walkthrough_btn_text ?? 'Schedule Site Visit' }} <i class="fa-solid fa-arrow-right"></i></a>
+        @endif
+      </div>
+    </section>
+  @endif
 
   <!-- 10. Brands Marquee -->
   @if ($brands->isNotEmpty())

@@ -722,4 +722,48 @@ PREPARE stmt_nri FROM @alter_nri_sql;
 EXECUTE stmt_nri;
 DEALLOCATE PREPARE stmt_nri;
 
+CREATE TABLE IF NOT EXISTS `home_settings` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `cap_active` tinyint(1) NOT NULL DEFAULT 1,
+  `cap_eyebrow` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `cap_title` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `cap_subtitle` text COLLATE utf8mb4_unicode_ci,
+  `capabilities` longtext COLLATE utf8mb4_unicode_ci,
+  `app_active` tinyint(1) NOT NULL DEFAULT 1,
+  `app_eyebrow` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `app_title` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `app_desc` text COLLATE utf8mb4_unicode_ci,
+  `app_image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `app_play_url` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `app_store_url` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `metrics_active` tinyint(1) NOT NULL DEFAULT 1,
+  `metrics_eyebrow` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `metrics_title` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `metrics_trust_pill` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `metrics` longtext COLLATE utf8mb4_unicode_ci,
+  `process_active` tinyint(1) NOT NULL DEFAULT 1,
+  `process_eyebrow` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `process_title` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `process_subtitle` text COLLATE utf8mb4_unicode_ci,
+  `process_steps` longtext COLLATE utf8mb4_unicode_ci,
+  `walkthrough_active` tinyint(1) NOT NULL DEFAULT 1,
+  `walkthrough_bg` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `walkthrough_eyebrow` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `walkthrough_title` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `walkthrough_desc` text COLLATE utf8mb4_unicode_ci,
+  `walkthrough_btn_text` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `walkthrough_btn_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `walkthrough_play_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `rating_score` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT '4.90',
+  `rating_label` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT '1,480+ Verified Buyers',
+  `approval_chips` longtext COLLATE utf8mb4_unicode_ci,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `home_settings` (`id`, `cap_active`, `cap_eyebrow`, `cap_title`, `cap_subtitle`, `capabilities`, `app_active`, `app_eyebrow`, `app_title`, `app_desc`, `app_image`, `metrics_active`, `metrics_eyebrow`, `metrics_title`, `metrics_trust_pill`, `metrics`, `process_active`, `process_eyebrow`, `process_title`, `process_subtitle`, `process_steps`, `walkthrough_active`, `walkthrough_bg`, `walkthrough_eyebrow`, `walkthrough_title`, `walkthrough_desc`, `walkthrough_btn_text`, `walkthrough_btn_url`, `walkthrough_play_url`, `rating_score`, `rating_label`, `approval_chips`, `created_at`, `updated_at`) VALUES
+(1, 1, 'Residential Land Development', 'Trusted Nagpur <span>residential land developers</span>', 'From raw land acquisition to Town Planning sanction and full site development, we deliver ready-to-build residential plots for families and investors.', '[{"icon":"fa-map-location-dot","title":"Sanctioned Residential Layouts","desc":"NA & Town Planning sanctioned layouts with wide 12m & 15m paved roads and landscaped open spaces.","tag":"NA & TP Sanctioned","url":"/projects"},{"icon":"fa-file-shield","title":"Clear 7/12 & Legal Titles","desc":"30-year vetted title search, plot demarcation, and bank loan pre-approvals from leading national banks.","tag":"100% Bank Loanable","url":"/about"},{"icon":"fa-road","title":"Ready Site Infrastructure","desc":"Grand entrance gates, compound boundary walls, electricity lines, water supply, and drainage ready upfront.","tag":"Ready Before Registry","url":"/projects"},{"icon":"fa-building-columns","title":"Direct Developer Plots","desc":"Transparent square-foot pricing with zero brokerage, direct sale-deed support, and guided site visits.","tag":"Zero Brokerage · Direct Sale","url":"/contact"}]', 1, 'Mobile App · Launching Soon', 'All-in-one app for <span>construction &amp; materials</span>', 'Once your plot is registered, build effortlessly. Our upcoming mobile app delivers verified building materials, trusted civil contractors, and transparent cost tracking right to your site.', 'assets/img/app-hand-mockup.webp', 1, 'Proven Track Record', 'Numbers built on <span>clear-title delivery</span>', '100% On-Time Handover Since 2008', '[{"icon":"fa-calendar-check","tag":"Since 2008","target":"18","suffix":"+","title":"Years of Land Development","desc":"Consistent growth across high-value urban corridors.","bar_width":"92%"},{"icon":"fa-layer-group","tag":"Delivered","target":"24","suffix":"+","title":"Gated Layouts Completed","desc":"RERA & NMRDA sanctioned townships with ready roads.","bar_width":"86%"},{"icon":"fa-compass","tag":"Master-Planned","target":"650","suffix":"+","title":"Acres Developed","desc":"Engineered with underground utilities & civic parks.","bar_width":"88%"},{"icon":"fa-users","tag":"Verified","target":"4200","suffix":"+","title":"Satisfied Plot Owners","desc":"Families & investors holding clear-title assets.","bar_width":"96%"}]', 1, 'How We Work', 'A transparent path from <span>site visit to registration</span>', 'Zero hidden charges. Our in-house legal and advisory desk guides every step through sub-registrar execution.', '[{"title":"Guided Site Visit","desc":"Tour the layout in person, inspect road widths, parks, and surrounding growth corridors."},{"title":"Plot Selection","desc":"Pick your preferred dimension, Vaastu facing, or corner plot and lock pricing."},{"title":"Legal & Bank Check","desc":"Review our 30-year legal dossier and avail fast-track loans from leading banks."},{"title":"Deed & Handover","desc":"Seamless registration, title transfer, and physical demarcation of your plot."}]', 1, 'assets/img/hero-layout-2.jpg', 'On-Site & Virtual Tour', 'Walk through your future plot today', 'Schedule a guided site visit or live drone walkthrough with our property advisors to inspect available corner and park-facing plots.', 'Schedule Site Visit', '/contact', '/media', '4.90', '1,480+ Verified Buyers', '["MahaRERA Registered","NMRDA Sanctioned","SBI Pre-Approved","HDFC Bank","ICICI Bank","Axis Bank"]', NOW(), NOW())
+ON DUPLICATE KEY UPDATE `updated_at` = NOW();
+
 SET FOREIGN_KEY_CHECKS = 1;

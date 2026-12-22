@@ -84,6 +84,7 @@ class PageController extends Controller
         }
 
         return view('pages.home', [
+            'home' => \App\Models\HomeSetting::current(),
             'heroSlides' => $heroSlides,
             'projects' => $projects,
             'testimonials' => $testimonials,

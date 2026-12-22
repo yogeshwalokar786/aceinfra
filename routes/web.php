@@ -6,6 +6,7 @@ use App\Http\Controllers\AdminBrandLogoController;
 use App\Http\Controllers\AdminCareerController;
 use App\Http\Controllers\AdminFileManagerController;
 use App\Http\Controllers\AdminHeroSlideController;
+use App\Http\Controllers\AdminHomeController;
 use App\Http\Controllers\AdminMediaController;
 use App\Http\Controllers\AdminNriController;
 use App\Http\Controllers\AdminPageHeaderController;
@@ -106,6 +107,9 @@ Route::prefix('admin')->group(function () {
 
     Route::get('/nri', [AdminNriController::class, 'index'])->name('admin.nri.index');
     Route::put('/nri', [AdminNriController::class, 'update'])->name('admin.nri.update');
+
+    Route::get('/home-sections', [AdminHomeController::class, 'index'])->name('admin.home.index');
+    Route::put('/home-sections', [AdminHomeController::class, 'update'])->name('admin.home.update');
 
     Route::get('/files', [AdminFileManagerController::class, 'index'])->name('admin.files.index');
     Route::get('/files/list', [AdminFileManagerController::class, 'list'])->name('admin.files.list');
