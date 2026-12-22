@@ -265,9 +265,19 @@
         </div>
       </div>
 
-      <!-- TAB 3: ALL PAGES SEO (Advanced like Project SEO) -->
+      <!-- TAB 3: ALL PAGES SEO (Page-wise Sub-Tabs) -->
       <div class="tab-pane fade" id="tabSeo" role="tabpanel">
-        <div class="d-grid gap-4">
+        <ul class="nav nav-pills gap-2 mb-3 flex-wrap" id="seoPageSubTabs" role="tablist">
+          @foreach ($seoPages as $key => $label)
+            <li class="nav-item" role="presentation">
+              <button class="btn btn-sm {{ $loop->first ? 'btn-dark active' : 'btn-outline-secondary' }}" data-bs-toggle="pill" data-bs-target="#seoSub_{{ $key }}" type="button" role="tab" onclick="setActiveSeoTab(this)">
+                {{ $label }}
+              </button>
+            </li>
+          @endforeach
+        </ul>
+
+        <div class="tab-content">
           @foreach ($seoPages as $key => $label)
             @php
               $seo = old("pages_seo.$key", $settings->seoFor($key));
@@ -275,6 +285,7 @@
               $pageUrl = url('/' . $slugPath);
               $robots = $seo['meta_robots'] ?? 'index, follow';
             @endphp
+            <div class="tab-pane fade {{ $loop->first ? 'show active' : '' }}" id="seoSub_{{ $key }}" role="tabpanel">
             <div class="st-card">
               <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
                 <div class="d-flex align-items-center gap-2">
@@ -344,6 +355,7 @@
                   <textarea name="pages_seo[{{ $key }}][schema_json]" class="form-control form-control-sm" rows="2" style="font-family:monospace;font-size:12px;" placeholder='{"&#64;context":"https://schema.org","&#64;type":"WebPage",...}'>{{ $seo['schema_json'] ?? '' }}</textarea>
                 </div>
               </div>
+            </div>
             </div>
           @endforeach
         </div>
@@ -465,6 +477,15 @@
         else alert('Location not found.');
       })
       .catch(function () { alert('Place search unavailable offline.'); });
+  }
+
+  function setActiveSeoTab(btn) {
+    document.querySelectorAll('#seoPageSubTabs button').forEach(function (b) {
+      b.classList.remove('btn-dark', 'active');
+      b.classList.add('btn-outline-secondary');
+    });
+    btn.classList.remove('btn-outline-secondary');
+    btn.classList.add('btn-dark', 'active');
   }
 
   function updatePageSerp(key, label) {
