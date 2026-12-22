@@ -255,7 +255,9 @@ class PageController extends Controller
 
     public function nri()
     {
-        return view('pages.nri-corner');
+        return view('pages.nri-corner', [
+            'nri' => \App\Models\NriSetting::current(),
+        ]);
     }
 
     private function staticProjects(): Collection

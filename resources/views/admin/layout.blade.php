@@ -516,7 +516,7 @@
         $projOpen = request()->routeIs('admin.projects.*');
         $mediaOpen = request()->routeIs('admin.media.*');
         $aboutOpen = request()->routeIs('admin.about.*', 'admin.team.*');
-        $pagesOpen = request()->routeIs('admin.hero.*', 'admin.headers.*', 'admin.testimonials.*', 'admin.brands.*', 'admin.policies.*');
+        $pagesOpen = request()->routeIs('admin.hero.*', 'admin.headers.*', 'admin.testimonials.*', 'admin.brands.*', 'admin.policies.*', 'admin.nri.*');
         $careersOpen = request()->routeIs('admin.careers.*', 'admin.applications.*');
       @endphp
 
@@ -576,6 +576,7 @@
             <a href="{{ route('admin.headers.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.headers.*') ? 'is-active' : '' }}">Page Headers</a>
             <a href="{{ route('admin.testimonials.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.testimonials.*') ? 'is-active' : '' }}">Testimonials</a>
             <a href="{{ route('admin.brands.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.brands.*') ? 'is-active' : '' }}">Brand Logos</a>
+            <a href="{{ route('admin.nri.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.nri.*') ? 'is-active' : '' }}">NRI Corner</a>
             <a href="{{ route('admin.policies.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.policies.*') ? 'is-active' : '' }}">Policy Pages</a>
           </div>
         </div>
