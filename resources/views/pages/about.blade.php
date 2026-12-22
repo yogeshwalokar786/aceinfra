@@ -149,40 +149,112 @@
   @endif
 
   @if ($teamMembers->count())
+    @php $useTeamScroll = $teamMembers->count() > 4; @endphp
     <!-- Leadership & Core Team -->
     <section class="sec-pad team-section-clean" id="team">
       <div class="container">
-        <div class="row align-items-end mb-5">
+        <div class="row align-items-end mb-5 gy-3">
           <div class="col-lg-6">
             <div class="eyebrow">Leadership &amp; Experts</div>
             <h2 class="sec-title mb-0">Meet our <span>core team</span></h2>
           </div>
-          <div class="col-lg-5 offset-lg-1">
-            <p class="mb-0">Civil engineers, legal specialists, and land advisors dedicated to delivering zero-dispute plotted developments.</p>
+          <div class="col-lg-5 offset-lg-1 d-flex align-items-end justify-content-between gap-3 flex-wrap">
+            <p class="mb-0" style="flex:1;min-width:220px;">Civil engineers, legal specialists, and land advisors dedicated to delivering zero-dispute plotted developments.</p>
+            @if ($useTeamScroll)
+              <div class="d-flex align-items-center gap-2">
+                <button type="button" class="btn btn-outline-dark rounded-circle d-inline-flex align-items-center justify-content-center" id="teamScrollPrev" aria-label="Previous team members" style="width:42px;height:42px;">
+                  <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <button type="button" class="btn btn-dark rounded-circle d-inline-flex align-items-center justify-content-center" id="teamScrollNext" aria-label="Next team members" style="width:42px;height:42px;">
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            @endif
           </div>
         </div>
 
-        <div class="row gy-4">
-          @foreach ($teamMembers as $member)
-            <div class="col-lg-3 col-sm-6">
-              <div class="team-card">
-                <div class="team-photo"><img src="{{ asset($member->photo ?: 'assets/img/director-placeholder.svg') }}" alt="{{ $member->name }}" width="320" height="320" loading="lazy" decoding="async" /></div>
-                <div class="team-body">
-                  <span class="team-role">{{ $member->role }}</span>
-                  <h3>{{ $member->name }}</h3>
-                  @if (!empty($member->education))
-                    <div class="small fw-semibold mb-2" style="color: #64748b;">
-                      <i class="fa-solid fa-graduation-cap text-warning me-1"></i> {{ $member->education }}
-                    </div>
-                  @endif
-                  @if (!empty($member->bio))
-                    <p>{{ $member->bio }}</p>
-                  @endif
+        @if ($useTeamScroll)
+          <div class="team-scroll-track" id="teamScrollTrack">
+            @foreach ($teamMembers as $member)
+              <div class="team-scroll-slide">
+                <div class="team-card h-100">
+                  <div class="team-photo"><img src="{{ asset($member->photo ?: 'assets/img/director-placeholder.svg') }}" alt="{{ $member->name }}" width="320" height="320" loading="lazy" decoding="async" /></div>
+                  <div class="team-body">
+                    <span class="team-role">{{ $member->role }}</span>
+                    <h3>{{ $member->name }}</h3>
+                    @if (!empty($member->education))
+                      <div class="small fw-semibold mb-2" style="color: #64748b;">
+                        <i class="fa-solid fa-graduation-cap text-warning me-1"></i> {{ $member->education }}
+                      </div>
+                    @endif
+                    @if (!empty($member->bio))
+                      <p>{{ $member->bio }}</p>
+                    @endif
+                  </div>
                 </div>
               </div>
-            </div>
-          @endforeach
-        </div>
+            @endforeach
+          </div>
+
+          <style>
+            .team-scroll-track {
+              display: grid;
+              grid-auto-flow: column;
+              grid-auto-columns: calc(25% - 18px);
+              gap: 24px;
+              overflow-x: auto;
+              scroll-behavior: smooth;
+              scroll-snap-type: x mandatory;
+              scrollbar-width: none;
+              -ms-overflow-style: none;
+              padding-bottom: 6px;
+            }
+            .team-scroll-track::-webkit-scrollbar { display: none; }
+            .team-scroll-slide { scroll-snap-align: start; }
+            @media (max-width: 991px) {
+              .team-scroll-track { grid-auto-columns: calc(50% - 12px); }
+            }
+            @media (max-width: 575px) {
+              .team-scroll-track { grid-auto-columns: 84%; gap: 16px; }
+            }
+          </style>
+          <script>
+            (function () {
+              var track = document.getElementById('teamScrollTrack');
+              var prev = document.getElementById('teamScrollPrev');
+              var next = document.getElementById('teamScrollNext');
+              if (!track || !prev || !next) return;
+              var step = function () {
+                var card = track.querySelector('.team-scroll-slide');
+                return card ? (card.getBoundingClientRect().width + 24) * 2 : 600;
+              };
+              prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+              next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+            })();
+          </script>
+        @else
+          <div class="row gy-4">
+            @foreach ($teamMembers as $member)
+              <div class="col-lg-3 col-sm-6">
+                <div class="team-card">
+                  <div class="team-photo"><img src="{{ asset($member->photo ?: 'assets/img/director-placeholder.svg') }}" alt="{{ $member->name }}" width="320" height="320" loading="lazy" decoding="async" /></div>
+                  <div class="team-body">
+                    <span class="team-role">{{ $member->role }}</span>
+                    <h3>{{ $member->name }}</h3>
+                    @if (!empty($member->education))
+                      <div class="small fw-semibold mb-2" style="color: #64748b;">
+                        <i class="fa-solid fa-graduation-cap text-warning me-1"></i> {{ $member->education }}
+                      </div>
+                    @endif
+                    @if (!empty($member->bio))
+                      <p>{{ $member->bio }}</p>
+                    @endif
+                  </div>
+                </div>
+              </div>
+            @endforeach
+          </div>
+        @endif
       </div>
     </section>
   @endif
