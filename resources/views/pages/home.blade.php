@@ -217,7 +217,7 @@
         </div>
       </div>
 
-      <div class="home-projects-grid {{ $projects->count() === 1 ? 'is-single' : '' }}" id="homeProjectsGrid">
+      <div class="home-projects-grid" id="homeProjectsGrid">
         @foreach ($projects as $project)
           <article class="home-project-card" data-category="{{ $project->category }}">
             <a href="{{ route('project.details', $project->slug) }}" class="home-project-media">
