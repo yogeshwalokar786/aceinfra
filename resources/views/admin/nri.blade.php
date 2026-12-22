@@ -32,12 +32,7 @@
 
 @push('styles')
   <style>
-    .nr-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #c59b27; }
-    .nr-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px 24px; box-shadow: 0 1px 3px rgba(15,23,42,0.03); }
-    .nr-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1px solid #f1f5f9; }
-    .nr-card-title { font-size: 15px; font-weight: 700; color: #0f172a; margin: 0; }
-    .nr-subcard { background: #fafbfc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
-    .nr-icon-box { width: 34px; height: 31px; border-radius: 8px; border: 1px solid #e2e8f0; background: #0f172a; color: #e5c158; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; }
+    .nr-icon-box { width: 34px; height: 34px; border-radius: 9px; background: #0f172a; color: #e5c158; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; }
   </style>
 @endpush
 
@@ -46,13 +41,15 @@
     @csrf
     @method('PUT')
 
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+    <!-- Hero Banner -->
+    <div class="adv-hero d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
       <div>
-        <div class="nr-eyebrow mb-1">Content Management</div>
-        <h1 class="h4 fw-bold mb-0">NRI Corner Page</h1>
+        <div class="adv-eyebrow mb-1">Global Investment Desk</div>
+        <h1 class="h4 fw-bold text-white mb-1">NRI Corner Content</h1>
+        <p class="small mb-0" style="color:#94a3b8;">Manage NRI advantage cards, remote execution steps, Maharashtra IGR/GRAS online registry timeline, and checklist.</p>
       </div>
       <div class="d-flex gap-2">
-        <a href="{{ route('nri') }}" target="_blank" class="adv-btn-ghost text-decoration-none">
+        <a href="{{ route('nri') }}" target="_blank" class="adv-btn-ghost text-decoration-none" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.16);">
           <i class="fa-solid fa-arrow-up-right-from-square"></i> View Live
         </a>
         <button type="submit" class="adv-btn-gold">
@@ -67,87 +64,123 @@
       </div>
     @endif
 
-    <!-- 1. NRI Advantage -->
-    <div class="nr-card mb-4">
-      <div class="nr-card-head">
-        <h2 class="nr-card-title">1. NRI Advantage Cards</h2>
-        <button type="button" class="btn btn-sm btn-outline-dark" onclick="addAdvRow()">+ Add Card</button>
-      </div>
-      <div class="row g-3 mb-3">
-        <div class="col-md-3"><label class="form-label">Eyebrow</label><input type="text" name="adv_eyebrow" class="form-control form-control-sm" value="{{ old('adv_eyebrow', $nri->adv_eyebrow ?? 'NRI Advantage') }}" /></div>
-        <div class="col-md-4"><label class="form-label">Heading</label><input type="text" name="adv_title" class="form-control form-control-sm" value="{{ old('adv_title', $nri->adv_title ?? 'Built for <span>overseas clarity &amp; trust</span>') }}" /></div>
-        <div class="col-md-5"><label class="form-label">Subtitle</label><input type="text" name="adv_subtitle" class="form-control form-control-sm" value="{{ old('adv_subtitle', $nri->adv_subtitle ?? 'Over 400+ NRI families across the UAE, USA, UK, Singapore, and Australia hold clear-title plots across our Nagpur townships.') }}" /></div>
-      </div>
-      <div id="advWrap" class="d-grid gap-3"></div>
+    <!-- Segmented Tabs -->
+    <div class="mb-4">
+      <ul class="nav nav-pills adv-tabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#nrTabAdv" type="button" role="tab">
+            <i class="fa-solid fa-earth-americas me-2"></i>NRI Advantage
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#nrTabSteps" type="button" role="tab">
+            <i class="fa-solid fa-list-ol me-2"></i>4-Step Execution
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#nrTabOnline" type="button" role="tab">
+            <i class="fa-solid fa-laptop-file me-2"></i>Online Registry Process
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#nrTabDocs" type="button" role="tab">
+            <i class="fa-solid fa-clipboard-check me-2"></i>Checklist &amp; CTA
+          </button>
+        </li>
+      </ul>
     </div>
 
-    <!-- 2. Remote Execution Steps -->
-    <div class="nr-card mb-4">
-      <div class="nr-card-head">
-        <h2 class="nr-card-title">2. Remote Execution Steps (Dark Section)</h2>
-        <button type="button" class="btn btn-sm btn-outline-dark" onclick="addStepRow()">+ Add Step</button>
-      </div>
-      <div class="row g-3 mb-3">
-        <div class="col-md-3"><label class="form-label">Eyebrow</label><input type="text" name="steps_eyebrow" class="form-control form-control-sm" value="{{ old('steps_eyebrow', $nri->steps_eyebrow ?? 'Remote Execution') }}" /></div>
-        <div class="col-md-4"><label class="form-label">Heading</label><input type="text" name="steps_title" class="form-control form-control-sm" value="{{ old('steps_title', $nri->steps_title ?? 'How NRIs invest in <span>4 simple steps</span>') }}" /></div>
-        <div class="col-md-5"><label class="form-label">Subtitle</label><input type="text" name="steps_subtitle" class="form-control form-control-sm" value="{{ old('steps_subtitle', $nri->steps_subtitle ?? 'A dedicated NRI relationship officer coordinates every legal, banking, and sub-registrar milestone for you.') }}" /></div>
-      </div>
-      <div id="stepsWrap" class="d-grid gap-3"></div>
-    </div>
-
-    <!-- 3. 100% Remote & Online Registry Process -->
-    <div class="nr-card mb-4">
-      <div class="nr-card-head">
-        <h2 class="nr-card-title">3. Online Plot Registry Process (No India Visit Required)</h2>
-        <button type="button" class="btn btn-sm btn-outline-dark" onclick="addOnlineRow()">+ Add Process Step</button>
-      </div>
-      <div class="row g-3 mb-3">
-        <div class="col-md-3"><label class="form-label">Eyebrow</label><input type="text" name="online_eyebrow" class="form-control form-control-sm" value="{{ old('online_eyebrow', $nri->online_eyebrow ?? 'No India Visit Required') }}" /></div>
-        <div class="col-md-4"><label class="form-label">Heading</label><input type="text" name="online_title" class="form-control form-control-sm" value="{{ old('online_title', $nri->online_title ?? '100% Remote &amp; <span>Online Registry Process</span>') }}" /></div>
-        <div class="col-md-5"><label class="form-label">Subtitle</label><input type="text" name="online_subtitle" class="form-control form-control-sm" value="{{ old('online_subtitle', $nri->online_subtitle ?? "Under Maharashtra's IGR & GRAS digital framework, NRIs can legally book, pay stamp duty online, and complete plot registration from abroad without travelling to India.") }}" /></div>
-        <div class="col-md-4"><label class="form-label">Highlight Box Tag</label><input type="text" name="online_box_eyebrow" class="form-control form-control-sm" value="{{ old('online_box_eyebrow', $nri->online_box_eyebrow ?? 'Zero-Travel Execution') }}" /></div>
-        <div class="col-md-4"><label class="form-label">Badge 1</label><input type="text" name="online_badge1" class="form-control form-control-sm" value="{{ old('online_badge1', $nri->online_badge1 ?? 'IGR & GRAS Portal') }}" /></div>
-        <div class="col-md-4"><label class="form-label">Badge 2</label><input type="text" name="online_badge2" class="form-control form-control-sm" value="{{ old('online_badge2', $nri->online_badge2 ?? 'Embassy / Apostille PoA') }}" /></div>
-        <div class="col-md-8"><label class="form-label">Highlight Box Description</label><input type="text" name="online_box_desc" class="form-control form-control-sm" value="{{ old('online_box_desc', $nri->online_box_desc ?? 'From digital title audit to online GRAS stamp duty and Index II handover — our Nagpur legal desk handles every step while you stay abroad.') }}" /></div>
-        <div class="col-md-4"><label class="form-label">WhatsApp CTA Text</label><input type="text" name="online_btn_text" class="form-control form-control-sm" value="{{ old('online_btn_text', $nri->online_btn_text ?? 'Ask Legal Desk on WhatsApp') }}" /></div>
-      </div>
-      <div id="onlineWrap" class="d-grid gap-3"></div>
-    </div>
-
-    <!-- 4. Documentation Checklist & Direct Advisory CTA -->
-    <div class="row g-4 mb-4">
-      <div class="col-lg-6">
-        <div class="nr-card h-100">
-          <div class="nr-card-head">
-            <h2 class="nr-card-title">4. Documentation Checklist</h2>
-            <button type="button" class="btn btn-sm btn-outline-dark" onclick="addCheckRow()">+ Add Item</button>
+    <div class="tab-content">
+      <!-- TAB 1: NRI ADVANTAGE -->
+      <div class="tab-pane fade show active" id="nrTabAdv" role="tabpanel">
+        <div class="adv-card">
+          <div class="adv-card-head">
+            <h2 class="adv-card-title"><span class="adv-card-icon"><i class="fa-solid fa-earth-americas"></i></span> NRI Advantage Cards</h2>
+            <button type="button" class="btn btn-sm btn-outline-dark" onclick="addAdvRow()">+ Add Card</button>
           </div>
-          <div class="row g-2 mb-3">
-            <div class="col-md-5"><label class="form-label">Eyebrow</label><input type="text" name="docs_eyebrow" class="form-control form-control-sm" value="{{ old('docs_eyebrow', $nri->docs_eyebrow ?? 'Required Documents') }}" /></div>
-            <div class="col-md-7"><label class="form-label">Heading</label><input type="text" name="docs_title" class="form-control form-control-sm" value="{{ old('docs_title', $nri->docs_title ?? 'NRI <span>Documentation Checklist</span>') }}" /></div>
+          <div class="row g-3 mb-4">
+            <div class="col-md-3"><label class="form-label">Eyebrow</label><input type="text" name="adv_eyebrow" class="form-control form-control-sm" value="{{ old('adv_eyebrow', $nri->adv_eyebrow ?? 'NRI Advantage') }}" /></div>
+            <div class="col-md-4"><label class="form-label">Heading</label><input type="text" name="adv_title" class="form-control form-control-sm" value="{{ old('adv_title', $nri->adv_title ?? 'Built for <span>overseas clarity &amp; trust</span>') }}" /></div>
+            <div class="col-md-5"><label class="form-label">Subtitle</label><input type="text" name="adv_subtitle" class="form-control form-control-sm" value="{{ old('adv_subtitle', $nri->adv_subtitle ?? 'Over 400+ NRI families across the UAE, USA, UK, Singapore, and Australia hold clear-title plots across our Nagpur townships.') }}" /></div>
           </div>
-          <div id="checkWrap" class="d-grid gap-2"></div>
+          <div id="advWrap" class="d-grid gap-3"></div>
         </div>
       </div>
 
-      <div class="col-lg-6">
-        <div class="nr-card h-100">
-          <div class="nr-card-head">
-            <h2 class="nr-card-title">5. Direct NRI Advisory Card</h2>
+      <!-- TAB 2: 4-STEP EXECUTION -->
+      <div class="tab-pane fade" id="nrTabSteps" role="tabpanel">
+        <div class="adv-card">
+          <div class="adv-card-head">
+            <h2 class="adv-card-title"><span class="adv-card-icon"><i class="fa-solid fa-list-ol"></i></span> Remote Execution Steps</h2>
+            <button type="button" class="btn btn-sm btn-outline-dark" onclick="addStepRow()">+ Add Step</button>
           </div>
-          <div class="row g-3">
-            <div class="col-md-5"><label class="form-label">Eyebrow</label><input type="text" name="cta_eyebrow" class="form-control form-control-sm" value="{{ old('cta_eyebrow', $nri->cta_eyebrow ?? 'Direct NRI Advisory') }}" /></div>
-            <div class="col-md-7"><label class="form-label">Heading</label><input type="text" name="cta_title" class="form-control form-control-sm" value="{{ old('cta_title', $nri->cta_title ?? 'Speak with our <span>NRI Desk</span>') }}" /></div>
-            <div class="col-12"><label class="form-label">Description</label><textarea name="cta_desc" class="form-control form-control-sm" rows="3">{{ old('cta_desc', $nri->cta_desc ?? 'Schedule a WhatsApp video tour or request the Town Planning sanction & 30-year legal title pack directly.') }}</textarea></div>
-            <div class="col-md-4"><label class="form-label">WhatsApp Button</label><input type="text" name="cta_wa_text" class="form-control form-control-sm" value="{{ old('cta_wa_text', $nri->cta_wa_text ?? 'WhatsApp NRI Desk') }}" /></div>
-            <div class="col-md-4"><label class="form-label">Phone Button</label><input type="text" name="cta_phone_text" class="form-control form-control-sm" value="{{ old('cta_phone_text', $nri->cta_phone_text ?? '+91 84469 15896') }}" /></div>
-            <div class="col-md-4"><label class="form-label">Email Button</label><input type="text" name="cta_email_text" class="form-control form-control-sm" value="{{ old('cta_email_text', $nri->cta_email_text ?? 'Email Advisory') }}" /></div>
+          <div class="row g-3 mb-4">
+            <div class="col-md-3"><label class="form-label">Eyebrow</label><input type="text" name="steps_eyebrow" class="form-control form-control-sm" value="{{ old('steps_eyebrow', $nri->steps_eyebrow ?? 'Remote Execution') }}" /></div>
+            <div class="col-md-4"><label class="form-label">Heading</label><input type="text" name="steps_title" class="form-control form-control-sm" value="{{ old('steps_title', $nri->steps_title ?? 'How NRIs invest in <span>4 simple steps</span>') }}" /></div>
+            <div class="col-md-5"><label class="form-label">Subtitle</label><input type="text" name="steps_subtitle" class="form-control form-control-sm" value="{{ old('steps_subtitle', $nri->steps_subtitle ?? 'A dedicated NRI relationship officer coordinates every legal, banking, and sub-registrar milestone for you.') }}" /></div>
+          </div>
+          <div id="stepsWrap" class="d-grid gap-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ONLINE REGISTRY PROCESS -->
+      <div class="tab-pane fade" id="nrTabOnline" role="tabpanel">
+        <div class="adv-card">
+          <div class="adv-card-head">
+            <h2 class="adv-card-title"><span class="adv-card-icon"><i class="fa-solid fa-laptop-file"></i></span> 100% Remote &amp; Online Registry Process</h2>
+            <button type="button" class="btn btn-sm btn-outline-dark" onclick="addOnlineRow()">+ Add Timeline Step</button>
+          </div>
+          <div class="row g-3 mb-4">
+            <div class="col-md-3"><label class="form-label">Eyebrow</label><input type="text" name="online_eyebrow" class="form-control form-control-sm" value="{{ old('online_eyebrow', $nri->online_eyebrow ?? 'No India Visit Required') }}" /></div>
+            <div class="col-md-4"><label class="form-label">Heading</label><input type="text" name="online_title" class="form-control form-control-sm" value="{{ old('online_title', $nri->online_title ?? '100% Remote &amp; <span>Online Registry Process</span>') }}" /></div>
+            <div class="col-md-5"><label class="form-label">Subtitle</label><input type="text" name="online_subtitle" class="form-control form-control-sm" value="{{ old('online_subtitle', $nri->online_subtitle ?? "Under Maharashtra's IGR & GRAS digital framework, NRIs can legally book, pay stamp duty online, and complete plot registration from abroad without travelling to India.") }}" /></div>
+            <div class="col-md-4"><label class="form-label">Highlight Box Tag</label><input type="text" name="online_box_eyebrow" class="form-control form-control-sm" value="{{ old('online_box_eyebrow', $nri->online_box_eyebrow ?? 'Zero-Travel Execution') }}" /></div>
+            <div class="col-md-4"><label class="form-label">Badge 1</label><input type="text" name="online_badge1" class="form-control form-control-sm" value="{{ old('online_badge1', $nri->online_badge1 ?? 'IGR & GRAS Portal') }}" /></div>
+            <div class="col-md-4"><label class="form-label">Badge 2</label><input type="text" name="online_badge2" class="form-control form-control-sm" value="{{ old('online_badge2', $nri->online_badge2 ?? 'Embassy / Apostille PoA') }}" /></div>
+            <div class="col-md-8"><label class="form-label">Highlight Box Description</label><input type="text" name="online_box_desc" class="form-control form-control-sm" value="{{ old('online_box_desc', $nri->online_box_desc ?? 'From digital title audit to online GRAS stamp duty and Index II handover — our Nagpur legal desk handles every step while you stay abroad.') }}" /></div>
+            <div class="col-md-4"><label class="form-label">WhatsApp CTA Text</label><input type="text" name="online_btn_text" class="form-control form-control-sm" value="{{ old('online_btn_text', $nri->online_btn_text ?? 'Ask Legal Desk on WhatsApp') }}" /></div>
+          </div>
+          <div id="onlineWrap" class="d-grid gap-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: CHECKLIST & CTA -->
+      <div class="tab-pane fade" id="nrTabDocs" role="tabpanel">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="adv-card h-100">
+              <div class="adv-card-head">
+                <h2 class="adv-card-title"><span class="adv-card-icon"><i class="fa-solid fa-clipboard-check"></i></span> Documentation Checklist</h2>
+                <button type="button" class="btn btn-sm btn-outline-dark" onclick="addCheckRow()">+ Add Item</button>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-md-5"><label class="form-label">Eyebrow</label><input type="text" name="docs_eyebrow" class="form-control form-control-sm" value="{{ old('docs_eyebrow', $nri->docs_eyebrow ?? 'Required Documents') }}" /></div>
+                <div class="col-md-7"><label class="form-label">Heading</label><input type="text" name="docs_title" class="form-control form-control-sm" value="{{ old('docs_title', $nri->docs_title ?? 'NRI <span>Documentation Checklist</span>') }}" /></div>
+              </div>
+              <div id="checkWrap" class="d-grid gap-2"></div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="adv-card h-100">
+              <div class="adv-card-head">
+                <h2 class="adv-card-title"><span class="adv-card-icon"><i class="fa-solid fa-headset"></i></span> Direct NRI Advisory Card</h2>
+              </div>
+              <div class="row g-3">
+                <div class="col-md-5"><label class="form-label">Eyebrow</label><input type="text" name="cta_eyebrow" class="form-control form-control-sm" value="{{ old('cta_eyebrow', $nri->cta_eyebrow ?? 'Direct NRI Advisory') }}" /></div>
+                <div class="col-md-7"><label class="form-label">Heading</label><input type="text" name="cta_title" class="form-control form-control-sm" value="{{ old('cta_title', $nri->cta_title ?? 'Speak with our <span>NRI Desk</span>') }}" /></div>
+                <div class="col-12"><label class="form-label">Description</label><textarea name="cta_desc" class="form-control form-control-sm" rows="3">{{ old('cta_desc', $nri->cta_desc ?? 'Schedule a WhatsApp video tour or request the Town Planning sanction & 30-year legal title pack directly.') }}</textarea></div>
+                <div class="col-md-4"><label class="form-label">WhatsApp Button</label><input type="text" name="cta_wa_text" class="form-control form-control-sm" value="{{ old('cta_wa_text', $nri->cta_wa_text ?? 'WhatsApp NRI Desk') }}" /></div>
+                <div class="col-md-4"><label class="form-label">Phone Button</label><input type="text" name="cta_phone_text" class="form-control form-control-sm" value="{{ old('cta_phone_text', $nri->cta_phone_text ?? '+91 84469 15896') }}" /></div>
+                <div class="col-md-4"><label class="form-label">Email Button</label><input type="text" name="cta_email_text" class="form-control form-control-sm" value="{{ old('cta_email_text', $nri->cta_email_text ?? 'Email Advisory') }}" /></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="d-flex justify-content-end">
+    <div class="d-flex justify-content-end mt-4">
       <button type="submit" class="adv-btn-gold">
         <i class="fa-solid fa-floppy-disk"></i> Save NRI Page
       </button>
@@ -204,7 +237,7 @@
 
   function addAdvRow(d) {
     d = d || {}; var i = ++seq;
-    var html = '<div class="nr-subcard"><div class="d-flex justify-content-between mb-2"><span class="small fw-bold">Advantage Card</span><button type="button" class="btn btn-link btn-sm text-secondary p-0 text-decoration-none" onclick="this.closest(\'.nr-subcard\').remove()">- Remove</button></div>' +
+    var html = '<div class="adv-subcard"><div class="d-flex justify-content-between mb-2"><span class="small fw-bold">Advantage Card</span><button type="button" class="btn btn-link btn-sm text-secondary p-0 text-decoration-none" onclick="this.closest(\'.adv-subcard\').remove()">- Remove</button></div>' +
       '<div class="row g-2"><div class="col-md-4"><label class="form-label">Icon</label>' + iconPicker('advantages[' + i + '][icon]', d.icon || 'fa-earth-americas', 'advP_' + i) + '</div>' +
       '<div class="col-md-4"><label class="form-label">Title</label><input type="text" name="advantages[' + i + '][title]" class="form-control form-control-sm" value="' + escHtml(d.title) + '"></div>' +
       '<div class="col-md-4"><label class="form-label">Description</label><input type="text" name="advantages[' + i + '][desc]" class="form-control form-control-sm" value="' + escHtml(d.desc) + '"></div></div></div>';
@@ -213,7 +246,7 @@
 
   function addStepRow(d) {
     d = d || {}; var i = ++seq;
-    var html = '<div class="nr-subcard"><div class="d-flex justify-content-between mb-2"><span class="small fw-bold">Execution Step</span><button type="button" class="btn btn-link btn-sm text-secondary p-0 text-decoration-none" onclick="this.closest(\'.nr-subcard\').remove()">- Remove</button></div>' +
+    var html = '<div class="adv-subcard"><div class="d-flex justify-content-between mb-2"><span class="small fw-bold">Execution Step</span><button type="button" class="btn btn-link btn-sm text-secondary p-0 text-decoration-none" onclick="this.closest(\'.adv-subcard\').remove()">- Remove</button></div>' +
       '<div class="row g-2"><div class="col-md-3"><label class="form-label">Step Tag</label><input type="text" name="steps[' + i + '][tag]" class="form-control form-control-sm" placeholder="01 / TOUR" value="' + escHtml(d.tag) + '"></div>' +
       '<div class="col-md-4"><label class="form-label">Title</label><input type="text" name="steps[' + i + '][title]" class="form-control form-control-sm" value="' + escHtml(d.title) + '"></div>' +
       '<div class="col-md-5"><label class="form-label">Description</label><input type="text" name="steps[' + i + '][desc]" class="form-control form-control-sm" value="' + escHtml(d.desc) + '"></div></div></div>';
@@ -222,7 +255,7 @@
 
   function addOnlineRow(d) {
     d = d || {}; var i = ++seq;
-    var html = '<div class="nr-subcard"><div class="d-flex justify-content-between mb-2"><span class="small fw-bold">Online Registry Step</span><button type="button" class="btn btn-link btn-sm text-secondary p-0 text-decoration-none" onclick="this.closest(\'.nr-subcard\').remove()">- Remove</button></div>' +
+    var html = '<div class="adv-subcard"><div class="d-flex justify-content-between mb-2"><span class="small fw-bold">Online Registry Step</span><button type="button" class="btn btn-link btn-sm text-secondary p-0 text-decoration-none" onclick="this.closest(\'.adv-subcard\').remove()">- Remove</button></div>' +
       '<div class="row g-2"><div class="col-md-3"><label class="form-label">Icon</label>' + iconPicker('online_steps[' + i + '][icon]', d.icon || 'fa-laptop-file', 'onP_' + i) + '</div>' +
       '<div class="col-md-2"><label class="form-label">Step Label</label><input type="text" name="online_steps[' + i + '][step_label]" class="form-control form-control-sm" placeholder="STEP 01" value="' + escHtml(d.step_label) + '"></div>' +
       '<div class="col-md-3"><label class="form-label">Title</label><input type="text" name="online_steps[' + i + '][title]" class="form-control form-control-sm" value="' + escHtml(d.title) + '"></div>' +
@@ -232,10 +265,10 @@
 
   function addCheckRow(d) {
     d = d || {}; var i = ++seq;
-    var html = '<div class="nr-subcard"><div class="row g-2 align-items-center">' +
+    var html = '<div class="adv-subcard"><div class="row g-2 align-items-center">' +
       '<div class="col-md-5"><input type="text" name="checklist[' + i + '][label]" class="form-control form-control-sm" placeholder="Document name:" value="' + escHtml(d.label) + '"></div>' +
       '<div class="col-md-6"><input type="text" name="checklist[' + i + '][text]" class="form-control form-control-sm" placeholder="Requirement note" value="' + escHtml(d.text) + '"></div>' +
-      '<div class="col-md-1 text-end"><button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest(\'.nr-subcard\').remove()"><i class="fa-solid fa-xmark"></i></button></div>' +
+      '<div class="col-md-1 text-end"><button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest(\'.adv-subcard\').remove()"><i class="fa-solid fa-xmark"></i></button></div>' +
       '</div></div>';
     document.getElementById('checkWrap').insertAdjacentHTML('beforeend', html);
   }

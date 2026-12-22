@@ -470,6 +470,88 @@
       box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.2);
       border-color: #c9a227;
     }
+    .adv-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-radius: 16px;
+      padding: 22px 26px;
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+    }
+    .adv-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e5c158;
+    }
+    .adv-tabs {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 6px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    }
+    .adv-tabs .nav-link {
+      color: #475569;
+      font-weight: 600;
+      font-size: 13px;
+      border-radius: 10px;
+      padding: 9px 18px;
+      border: none;
+      transition: all 0.15s ease;
+    }
+    .adv-tabs .nav-link:hover { color: #0f172a; background: #f8fafc; }
+    .adv-tabs .nav-link.active {
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+    }
+    .adv-tabs .nav-link.active i { color: #e5c158; }
+    .adv-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .adv-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .adv-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .adv-card-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(201, 162, 39, 0.12);
+      color: #b48a14;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .adv-subcard {
+      background: #fafbfc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+    }
     .adv-btn-gold {
       box-shadow: 0 6px 18px rgba(201, 162, 39, 0.25);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
