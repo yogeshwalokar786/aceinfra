@@ -95,10 +95,11 @@ class PageController extends Controller
     {
         try {
             $about = \App\Models\AboutSetting::current();
-            $teamMembers = TeamMember::where('is_active', 1)
-                ->orderBy('sort_order')
-                ->orderByDesc('id')
-                ->get();
+            $teamQuery = TeamMember::query();
+            if (\Illuminate\Support\Facades\Schema::hasColumn('team_members', 'is_active')) {
+                $teamQuery->where('is_active', 1);
+            }
+            $teamMembers = $teamQuery->orderBy('sort_order')->orderByDesc('id')->get();
             if ($teamMembers->isEmpty() && TeamMember::count() === 0) {
                 $teamMembers = $this->staticTeamMembers();
             }
@@ -328,6 +329,7 @@ class PageController extends Controller
                 'id' => 1,
                 'name' => 'Mr. Mahesh Balpande',
                 'role' => 'Managing Director',
+                'education' => 'B.E. Civil, MBA',
                 'bio' => '18+ years spearheading land acquisition, township planning, and statutory governance.',
                 'photo' => 'assets/img/director-placeholder.svg',
             ],
@@ -335,6 +337,7 @@ class PageController extends Controller
                 'id' => 2,
                 'name' => 'Arjun Kulkarni',
                 'role' => 'Head of Civil Engineering',
+                'education' => 'M.Tech Structural Engineering',
                 'bio' => 'Oversees 40ft & 60ft RCC roads, underground power grids, and STP infrastructure.',
                 'photo' => 'assets/img/director-placeholder.svg',
             ],
@@ -342,6 +345,7 @@ class PageController extends Controller
                 'id' => 3,
                 'name' => 'Priya Deshmukh',
                 'role' => 'VP — Legal & RERA',
+                'education' => 'B.Com, LL.B (Real Estate Law)',
                 'bio' => 'Leads 30-year parent-deed audits, NMRDA/MahaRERA approvals, and bank empanelment.',
                 'photo' => 'assets/img/director-placeholder.svg',
             ],
@@ -349,7 +353,32 @@ class PageController extends Controller
                 'id' => 4,
                 'name' => 'Rohan Sharma',
                 'role' => 'Director — Advisory',
+                'education' => 'MBA Finance & Real Estate',
                 'bio' => 'Guides plot buyers and NRI investors on corridor appreciation and site selection.',
+                'photo' => 'assets/img/director-placeholder.svg',
+            ],
+            [
+                'id' => 5,
+                'name' => 'Sneha Joshi',
+                'role' => 'Chief Urban Planner',
+                'education' => 'B.Arch, M.Plan (Urban Design)',
+                'bio' => 'Designs Town Planning compliant layout master plans, green belts, and road networks.',
+                'photo' => 'assets/img/director-placeholder.svg',
+            ],
+            [
+                'id' => 6,
+                'name' => 'Vikram Patil',
+                'role' => 'Head of Land Acquisition',
+                'education' => 'MBA Operations',
+                'bio' => 'Evaluates growth corridors around Butibori, MIHAN, and Samruddhi Expressway.',
+                'photo' => 'assets/img/director-placeholder.svg',
+            ],
+            [
+                'id' => 7,
+                'name' => 'Neha Choudhary',
+                'role' => 'Head — Client Relations',
+                'education' => 'BBA, PGDM Marketing',
+                'bio' => 'Manages buyer onboarding, bank loan disbursements, and sub-registrar handover.',
                 'photo' => 'assets/img/director-placeholder.svg',
             ],
         ])->mapInto(Fluent::class);
