@@ -95,6 +95,67 @@
     </div>
   </section>
 
+  <!-- Zero-Travel Online & PoA Registry Process (Maharashtra IGR) -->
+  <section class="sec-pad" style="background: var(--c-surface); border-bottom: 1px solid var(--c-border);">
+    <div class="container">
+      <div class="row align-items-end mb-5 gy-3">
+        <div class="col-lg-6">
+          <div class="eyebrow">No India Visit Required</div>
+          <h2 class="sec-title mb-lg-0">100% Remote &amp; <span>Online Registry Process</span></h2>
+        </div>
+        <div class="col-lg-5 offset-lg-1">
+          <p class="mb-0">Under Maharashtra's IGR &amp; GRAS digital framework, NRIs can legally book, pay stamp duty online, and complete plot registration from abroad without travelling to India.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+          <div class="p-4 rounded-4 bg-white h-100 border" style="border-color: var(--c-border) !important;">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="cap-icon"><i class="fa-solid fa-laptop-file"></i></span>
+              <span class="cap-num">STEP 01</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">Online Booking &amp; KYC</h3>
+            <p class="small text-muted mb-0">Verify 30-year title deeds, 7/12 extracts, and TP sanctions digitally. Reserve your plot from abroad via NRE/NRO transfer and e-KYC.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="p-4 rounded-4 bg-white h-100 border" style="border-color: var(--c-border) !important;">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="cap-icon"><i class="fa-solid fa-stamp"></i></span>
+              <span class="cap-num">STEP 02</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">Embassy / Apostille PoA</h3>
+            <p class="small text-muted mb-0">Sign a Special Power of Attorney (SPA) for a trusted representative in India and get it Apostilled (US/UK/EU) or Indian Embassy attested (UAE/Gulf).</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="p-4 rounded-4 bg-white h-100 border" style="border-color: var(--c-border) !important;">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="cap-icon"><i class="fa-solid fa-credit-card"></i></span>
+              <span class="cap-num">STEP 03</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">IGR &amp; GRAS Online Payment</h3>
+            <p class="small text-muted mb-0">Our legal desk handles PoA adjudication, Public Data Entry (PDE) on IGR Maharashtra, online GRAS stamp duty payment, and SRO slot booking.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="p-4 rounded-4 bg-white h-100 border" style="border-color: var(--c-border) !important;">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="cap-icon"><i class="fa-solid fa-file-circle-check"></i></span>
+              <span class="cap-num">STEP 04</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">Digital Index II &amp; 7/12</h3>
+            <p class="small text-muted mb-0">Your PoA holder completes Sub-Registrar biometrics on your behalf. Receive your registered Sale Deed, online Index II, and 7/12 mutation digitally.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- NRI Documentation & Banking Checklist (White) -->
   <section class="sec-pad">
     <div class="container">
