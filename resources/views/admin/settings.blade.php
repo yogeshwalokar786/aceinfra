@@ -6,28 +6,108 @@
 @push('styles')
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
-    .st-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #c59b27; }
-    .st-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px 24px; box-shadow: 0 1px 3px rgba(15,23,42,0.03); }
+    .st-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-radius: 16px;
+      padding: 22px 26px;
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+    }
+    .st-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #e5c158; }
+    .st-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .st-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .st-card-title { font-size: 15px; font-weight: 700; color: #0f172a; margin: 0; display: flex; align-items: center; gap: 9px; }
+    .st-card-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(201, 162, 39, 0.12); color: #b48a14;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 13px;
+    }
     .st-label { font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 6px; display: block; }
+    .st-tabs {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 6px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    }
     .st-tabs .nav-link {
-      color: #475569; font-weight: 600; font-size: 13.5px; border-radius: 10px;
-      padding: 10px 18px; border: 1px solid transparent;
+      color: #475569; font-weight: 600; font-size: 13px; border-radius: 10px;
+      padding: 9px 18px; border: none; transition: all 0.15s ease;
     }
+    .st-tabs .nav-link:hover { color: #0f172a; background: #f8fafc; }
     .st-tabs .nav-link.active {
-      background: #0f172a; color: #ffffff; border-color: #0f172a;
+      background: #0f172a; color: #ffffff; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
     }
+    .st-tabs .nav-link.active i { color: #e5c158; }
     .st-preview {
-      width: 100%; height: 96px; border-radius: 10px; border: 1px dashed #cbd5e1;
-      background: #0f172a; display: flex; align-items: center; justify-content: center;
-      overflow: hidden; margin-bottom: 10px; padding: 10px; color: #94a3b8; font-size: 12px;
+      width: 100%; height: 100px; border-radius: 12px; border: 1px dashed #cbd5e1;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; margin-bottom: 10px; padding: 12px; color: #94a3b8; font-size: 12px;
     }
     .st-preview img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
     #stOfficeMap {
-      height: 290px;
-      border-radius: 10px;
+      height: 300px;
+      border-radius: 12px;
       border: 1px solid #cbd5e1;
       z-index: 1;
     }
+    .seo-rail-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .seo-rail-btn:hover { background: #f8fafc; color: #0f172a; }
+    .seo-rail-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    }
+    .seo-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #cbd5e1; flex-shrink: 0;
+    }
+    .seo-dot.is-set { background: #22c55e; }
+    .serp-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #c59b27;
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .cnt-pill {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: #f1f5f9; color: #64748b;
+    }
+    .cnt-pill.is-good { background: #dcfce7; color: #15803d; }
+    .cnt-pill.is-warn { background: #fef3c7; color: #b45309; }
   </style>
 @endpush
 
@@ -36,10 +116,12 @@
     @csrf
     @method('PUT')
 
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+    <!-- Top Banner -->
+    <div class="st-hero d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
       <div>
-        <div class="st-eyebrow mb-1">Configuration</div>
-        <h1 class="h4 fw-bold mb-0">Site Settings, Contact Map &amp; All Pages SEO</h1>
+        <div class="st-eyebrow mb-1">Workspace Configuration</div>
+        <h1 class="h4 fw-bold text-white mb-1">Site Settings, Contact Map &amp; SEO</h1>
+        <p class="small mb-0" style="color:#94a3b8;">Manage global brand logos, office contact channels, map pin, and search engine metadata across every page.</p>
       </div>
       <button type="submit" class="adv-btn-gold">
         <i class="fa-solid fa-floppy-disk"></i> Save All Settings
@@ -58,46 +140,52 @@
       </div>
     @endif
 
-    <!-- Tabs -->
-    <ul class="nav nav-pills st-tabs gap-2 mb-4" id="settingsTabs" role="tablist">
-      <li class="nav-item" role="presentation">
-        <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabBrand" type="button" role="tab">
-          <i class="fa-solid fa-palette me-1"></i> Brand &amp; Logos
-        </button>
-      </li>
-      <li class="nav-item" role="presentation">
-        <button class="nav-link" id="tabContactBtn" data-bs-toggle="pill" data-bs-target="#tabContact" type="button" role="tab">
-          <i class="fa-solid fa-address-book me-1"></i> Contact Page, Map &amp; Socials
-        </button>
-      </li>
-      <li class="nav-item" role="presentation">
-        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabSeo" type="button" role="tab">
-          <i class="fa-solid fa-magnifying-glass-chart me-1"></i> All Pages SEO
-        </button>
-      </li>
-    </ul>
+    <!-- Segmented Tabs -->
+    <div class="mb-4">
+      <ul class="nav nav-pills st-tabs" id="settingsTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabBrand" type="button" role="tab">
+            <i class="fa-solid fa-palette me-2"></i>Brand &amp; Logos
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tabContactBtn" data-bs-toggle="pill" data-bs-target="#tabContact" type="button" role="tab">
+            <i class="fa-solid fa-map-location-dot me-2"></i>Contact, Map &amp; Socials
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabSeo" type="button" role="tab">
+            <i class="fa-solid fa-magnifying-glass-chart me-2"></i>All Pages SEO
+          </button>
+        </li>
+      </ul>
+    </div>
 
     <div class="tab-content">
       <!-- TAB 1: BRAND & LOGOS -->
       <div class="tab-pane fade show active" id="tabBrand" role="tabpanel">
         <div class="row g-4">
           <div class="col-lg-8">
-            <div class="st-card mb-4">
-              <h2 class="h6 fw-bold mb-3">General &amp; Footer Text</h2>
+            <div class="st-card">
+              <div class="st-card-head">
+                <h2 class="st-card-title"><span class="st-card-icon"><i class="fa-solid fa-building"></i></span> Site Identity &amp; Footer</h2>
+              </div>
               <div class="row g-3">
                 <div class="col-md-8">
                   <label class="st-label">Site / Company Name</label>
                   <input type="text" name="site_name" class="form-control" value="{{ old('site_name', $settings->site_name ?? 'Ace Infra Private Limited') }}" />
                 </div>
                 <div class="col-md-4 d-flex align-items-end">
-                  <div class="form-check form-switch mb-2">
-                    <input class="form-check-input" type="checkbox" id="stPreloader" name="preloader_active" value="1" @checked($settings->preloader_active ?? true) />
-                    <label class="form-check-label small fw-semibold" for="stPreloader">Show Page Preloader</label>
+                  <div class="w-100 p-2 px-3 rounded-3 border bg-light d-flex align-items-center justify-content-between">
+                    <label class="small fw-semibold mb-0" for="stPreloader">Page Preloader</label>
+                    <div class="form-check form-switch m-0">
+                      <input class="form-check-input" type="checkbox" id="stPreloader" name="preloader_active" value="1" @checked($settings->preloader_active ?? true) />
+                    </div>
                   </div>
                 </div>
                 <div class="col-12">
                   <label class="st-label">Footer About Description</label>
-                  <textarea name="footer_about" class="form-control" rows="2">{{ old('footer_about', $settings->footer_about ?? '') }}</textarea>
+                  <textarea name="footer_about" class="form-control" rows="3">{{ old('footer_about', $settings->footer_about ?? '') }}</textarea>
                 </div>
                 <div class="col-md-6">
                   <label class="st-label">Footer Compliance Badge</label>
@@ -113,27 +201,31 @@
 
           <div class="col-lg-4 d-grid gap-4">
             <div class="st-card">
-              <h2 class="h6 fw-bold mb-3">Header Logo</h2>
+              <div class="st-card-head">
+                <h2 class="st-card-title"><span class="st-card-icon"><i class="fa-regular fa-image"></i></span> Header Logo</h2>
+              </div>
               <div class="st-preview" id="prev_headerLogo"></div>
               <input type="text" name="header_logo" id="stHeaderLogo" class="form-control form-control-sm mb-2" value="{{ old('header_logo', $settings->header_logo ?? 'assets/img/Ace-logo.webp') }}" oninput="syncLogo('stHeaderLogo','prev_headerLogo')" />
-              <button type="button" class="btn btn-sm btn-outline-dark w-100" onclick="pickImg('stHeaderLogo','prev_headerLogo')">Select via File Manager</button>
+              <button type="button" class="btn btn-sm btn-outline-dark w-100" onclick="pickImg('stHeaderLogo','prev_headerLogo')"><i class="fa-regular fa-folder-open me-1"></i> Select via File Manager</button>
             </div>
 
             <div class="st-card">
-              <h2 class="h6 fw-bold mb-3">Footer Logo</h2>
+              <div class="st-card-head">
+                <h2 class="st-card-title"><span class="st-card-icon"><i class="fa-regular fa-image"></i></span> Footer Logo</h2>
+              </div>
               <div class="st-preview" id="prev_footerLogo"></div>
               <input type="text" name="footer_logo" id="stFooterLogo" class="form-control form-control-sm mb-2" value="{{ old('footer_logo', $settings->footer_logo ?? 'assets/img/Ace-logo.webp') }}" oninput="syncLogo('stFooterLogo','prev_footerLogo')" />
-              <button type="button" class="btn btn-sm btn-outline-dark w-100" onclick="pickImg('stFooterLogo','prev_footerLogo')">Select via File Manager</button>
+              <button type="button" class="btn btn-sm btn-outline-dark w-100" onclick="pickImg('stFooterLogo','prev_footerLogo')"><i class="fa-regular fa-folder-open me-1"></i> Select via File Manager</button>
             </div>
 
             <div class="st-card">
-              <div class="d-flex justify-content-between align-items-center mb-2">
-                <h2 class="h6 fw-bold mb-0">Favicon (Optional)</h2>
+              <div class="st-card-head">
+                <h2 class="st-card-title"><span class="st-card-icon"><i class="fa-solid fa-icons"></i></span> Favicon</h2>
                 <button type="button" class="btn btn-link btn-sm text-secondary p-0 text-decoration-none" onclick="clearLogo('stFavicon','prev_favicon')">Clear</button>
               </div>
-              <div class="st-preview" style="height:70px;" id="prev_favicon"></div>
+              <div class="st-preview" style="height:72px;" id="prev_favicon"></div>
               <input type="text" name="favicon" id="stFavicon" class="form-control form-control-sm mb-2" value="{{ old('favicon', $settings->favicon ?? '') }}" oninput="syncLogo('stFavicon','prev_favicon')" />
-              <button type="button" class="btn btn-sm btn-outline-dark w-100" onclick="pickImg('stFavicon','prev_favicon')">Select via File Manager</button>
+              <button type="button" class="btn btn-sm btn-outline-dark w-100" onclick="pickImg('stFavicon','prev_favicon')"><i class="fa-regular fa-folder-open me-1"></i> Select via File Manager</button>
             </div>
           </div>
         </div>
@@ -144,42 +236,56 @@
         <div class="row g-4">
           <div class="col-lg-6 d-grid gap-4">
             <div class="st-card">
-              <h2 class="h6 fw-bold mb-3">Phone, Email, WhatsApp &amp; Office</h2>
+              <div class="st-card-head">
+                <h2 class="st-card-title"><span class="st-card-icon"><i class="fa-solid fa-phone"></i></span> Direct Contact Channels</h2>
+              </div>
               <div class="row g-3">
                 <div class="col-md-6">
                   <label class="st-label">Primary Phone</label>
-                  <input type="text" name="phone" class="form-control" value="{{ old('phone', $settings->phone ?? '+91 84469 15896') }}" />
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text"><i class="fa-solid fa-phone"></i></span>
+                    <input type="text" name="phone" class="form-control" value="{{ old('phone', $settings->phone ?? '+91 84469 15896') }}" />
+                  </div>
                 </div>
                 <div class="col-md-6">
-                  <label class="st-label">WhatsApp Number (with country code)</label>
-                  <input type="text" name="whatsapp" class="form-control" placeholder="918446915896" value="{{ old('whatsapp', $settings->whatsapp ?? '918446915896') }}" />
+                  <label class="st-label">WhatsApp Number</label>
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text"><i class="fa-brands fa-whatsapp text-success"></i></span>
+                    <input type="text" name="whatsapp" class="form-control" placeholder="918446915896" value="{{ old('whatsapp', $settings->whatsapp ?? '918446915896') }}" />
+                  </div>
                 </div>
                 <div class="col-md-6">
                   <label class="st-label">Official Email</label>
-                  <input type="email" name="email" class="form-control" value="{{ old('email', $settings->email ?? '') }}" />
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
+                    <input type="email" name="email" class="form-control" value="{{ old('email', $settings->email ?? '') }}" />
+                  </div>
                 </div>
                 <div class="col-md-6">
                   <label class="st-label">NRI Desk Email</label>
-                  <input type="email" name="nri_email" class="form-control" value="{{ old('nri_email', $settings->nri_email ?? '') }}" />
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text"><i class="fa-solid fa-globe"></i></span>
+                    <input type="email" name="nri_email" class="form-control" value="{{ old('nri_email', $settings->nri_email ?? '') }}" />
+                  </div>
                 </div>
                 <div class="col-12">
                   <label class="st-label">Office Address</label>
-                  <input type="text" name="office_address" class="form-control" value="{{ old('office_address', $settings->office_address ?? '') }}" />
+                  <input type="text" name="office_address" class="form-control form-control-sm" value="{{ old('office_address', $settings->office_address ?? '') }}" />
                 </div>
                 <div class="col-12">
                   <label class="st-label">Visiting Hours</label>
-                  <input type="text" name="office_hours" class="form-control" value="{{ old('office_hours', $settings->office_hours ?? '') }}" />
+                  <input type="text" name="office_hours" class="form-control form-control-sm" value="{{ old('office_hours', $settings->office_hours ?? '') }}" />
                 </div>
               </div>
             </div>
 
             <!-- Interactive Office Map Pin Picker -->
             <div class="st-card">
-              <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-                <h2 class="h6 fw-bold mb-0">Office Map Pin (Contact Page)</h2>
+              <div class="st-card-head">
+                <h2 class="st-card-title"><span class="st-card-icon"><i class="fa-solid fa-location-dot"></i></span> Office Map Pin</h2>
                 <div class="d-flex gap-2">
-                  <button type="button" class="btn btn-sm btn-outline-secondary" onclick="resetOfficeNagpur()">Center on Nagpur</button>
-                  <a href="#" target="_blank" id="stGmapOpen" class="btn btn-sm btn-outline-primary">Open Google Maps &rarr;</a>
+                  <button type="button" class="btn btn-sm btn-outline-secondary" onclick="resetOfficeNagpur()">Nagpur</button>
+                  <a href="#" target="_blank" id="stGmapOpen" class="btn btn-sm btn-outline-primary">Google Maps &rarr;</a>
                 </div>
               </div>
               <div class="row g-2 mb-2">
@@ -204,14 +310,16 @@
                   </div>
                 </div>
               </div>
-              <div class="small text-secondary mb-2">Click Map or Drag Pin to Set Office Location</div>
+              <div class="small text-secondary mb-2">Click on the map or drag the marker to update the Contact page map pin.</div>
               <div id="stOfficeMap"></div>
             </div>
           </div>
 
           <div class="col-lg-6 d-grid gap-4">
             <div class="st-card">
-              <h2 class="h6 fw-bold mb-3">Contact Page Content</h2>
+              <div class="st-card-head">
+                <h2 class="st-card-title"><span class="st-card-icon"><i class="fa-solid fa-align-left"></i></span> Contact Page Copy</h2>
+              </div>
               <div class="row g-3">
                 <div class="col-md-5">
                   <label class="st-label">HQ Eyebrow</label>
@@ -223,7 +331,7 @@
                 </div>
                 <div class="col-12">
                   <label class="st-label">HQ Intro Text</label>
-                  <textarea name="contact_intro" class="form-control form-control-sm" rows="2">{{ old('contact_intro', $settings->contact_intro ?? '') }}</textarea>
+                  <textarea name="contact_intro" class="form-control form-control-sm" rows="3">{{ old('contact_intro', $settings->contact_intro ?? '') }}</textarea>
                 </div>
                 <div class="col-md-5">
                   <label class="st-label">Direct Panel Eyebrow</label>
@@ -235,29 +343,43 @@
                 </div>
                 <div class="col-12">
                   <label class="st-label">Direct Panel Intro</label>
-                  <textarea name="direct_intro" class="form-control form-control-sm" rows="2">{{ old('direct_intro', $settings->direct_intro ?? '') }}</textarea>
+                  <textarea name="direct_intro" class="form-control form-control-sm" rows="3">{{ old('direct_intro', $settings->direct_intro ?? '') }}</textarea>
                 </div>
               </div>
             </div>
 
             <div class="st-card">
-              <h2 class="h6 fw-bold mb-3">Social Media Links</h2>
+              <div class="st-card-head">
+                <h2 class="st-card-title"><span class="st-card-icon"><i class="fa-solid fa-share-nodes"></i></span> Social Media Profiles</h2>
+              </div>
               <div class="row g-3">
-                <div class="col-md-6">
+                <div class="col-12">
                   <label class="st-label">Instagram URL</label>
-                  <input type="text" name="instagram_url" class="form-control form-control-sm" placeholder="https://instagram.com/..." value="{{ old('instagram_url', $settings->instagram_url ?? '') }}" />
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text"><i class="fa-brands fa-instagram"></i></span>
+                    <input type="text" name="instagram_url" class="form-control" placeholder="https://instagram.com/..." value="{{ old('instagram_url', $settings->instagram_url ?? '') }}" />
+                  </div>
                 </div>
-                <div class="col-md-6">
+                <div class="col-12">
                   <label class="st-label">LinkedIn URL</label>
-                  <input type="text" name="linkedin_url" class="form-control form-control-sm" placeholder="https://linkedin.com/..." value="{{ old('linkedin_url', $settings->linkedin_url ?? '') }}" />
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text"><i class="fa-brands fa-linkedin-in"></i></span>
+                    <input type="text" name="linkedin_url" class="form-control" placeholder="https://linkedin.com/..." value="{{ old('linkedin_url', $settings->linkedin_url ?? '') }}" />
+                  </div>
                 </div>
-                <div class="col-md-6">
+                <div class="col-12">
                   <label class="st-label">YouTube URL</label>
-                  <input type="text" name="youtube_url" class="form-control form-control-sm" placeholder="https://youtube.com/..." value="{{ old('youtube_url', $settings->youtube_url ?? '') }}" />
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text"><i class="fa-brands fa-youtube"></i></span>
+                    <input type="text" name="youtube_url" class="form-control" placeholder="https://youtube.com/..." value="{{ old('youtube_url', $settings->youtube_url ?? '') }}" />
+                  </div>
                 </div>
-                <div class="col-md-6">
+                <div class="col-12">
                   <label class="st-label">Facebook URL</label>
-                  <input type="text" name="facebook_url" class="form-control form-control-sm" placeholder="https://facebook.com/..." value="{{ old('facebook_url', $settings->facebook_url ?? '') }}" />
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text"><i class="fa-brands fa-facebook-f"></i></span>
+                    <input type="text" name="facebook_url" class="form-control" placeholder="https://facebook.com/..." value="{{ old('facebook_url', $settings->facebook_url ?? '') }}" />
+                  </div>
                 </div>
               </div>
             </div>
@@ -265,99 +387,108 @@
         </div>
       </div>
 
-      <!-- TAB 3: ALL PAGES SEO (Page-wise Sub-Tabs) -->
+      <!-- TAB 3: ALL PAGES SEO (Vertical Page Rail + Advanced SEO Card) -->
       <div class="tab-pane fade" id="tabSeo" role="tabpanel">
-        <ul class="nav nav-pills gap-2 mb-3 flex-wrap" id="seoPageSubTabs" role="tablist">
-          @foreach ($seoPages as $key => $label)
-            <li class="nav-item" role="presentation">
-              <button class="btn btn-sm {{ $loop->first ? 'btn-dark active' : 'btn-outline-secondary' }}" data-bs-toggle="pill" data-bs-target="#seoSub_{{ $key }}" type="button" role="tab" onclick="setActiveSeoTab(this)">
-                {{ $label }}
-              </button>
-            </li>
-          @endforeach
-        </ul>
-
-        <div class="tab-content">
-          @foreach ($seoPages as $key => $label)
-            @php
-              $seo = old("pages_seo.$key", $settings->seoFor($key));
-              $slugPath = $key === 'home' ? '' : ($key === 'nri' ? 'nri-corner' : $key);
-              $pageUrl = url('/' . $slugPath);
-              $robots = $seo['meta_robots'] ?? 'index, follow';
-            @endphp
-            <div class="tab-pane fade {{ $loop->first ? 'show active' : '' }}" id="seoSub_{{ $key }}" role="tabpanel">
-            <div class="st-card">
-              <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-                <div class="d-flex align-items-center gap-2">
-                  <h2 class="h6 fw-bold mb-0">{{ $label }} — SEO &amp; Open Graph</h2>
-                  <span class="badge bg-light text-secondary border">/{{ $slugPath }}</span>
-                </div>
-                <span class="badge bg-success-subtle text-success border border-success-subtle" style="font-size:11px;">SERP Preview</span>
-              </div>
-
-              <!-- Live SERP Preview -->
-              <div class="p-3 rounded-3 border bg-light mb-3">
-                <div class="text-uppercase text-secondary fw-bold mb-1" style="font-size:10px;letter-spacing:0.06em;">Google Search Preview</div>
-                <div class="text-success small mb-1">{{ $pageUrl }}</div>
-                <div class="fw-bold mb-1" style="color:#1a0dab;font-size:15px;" id="serpT_{{ $key }}">{{ !empty($seo['meta_title']) ? $seo['meta_title'] : ($label . ' — Ace Infra Private Limited') }}</div>
-                <div class="text-secondary small" id="serpD_{{ $key }}">{{ !empty($seo['meta_description']) ? $seo['meta_description'] : 'Add a concise meta description (140–160 characters) to improve click-through rate in search results.' }}</div>
-              </div>
-
-              <div class="row g-3">
-                <div class="col-md-7">
-                  <div class="d-flex justify-content-between">
-                    <label class="st-label">Meta Title</label>
-                    <span class="text-secondary" style="font-size:11px;" id="cntT_{{ $key }}">0 / 60</span>
-                  </div>
-                  <input type="text" id="inpT_{{ $key }}" name="pages_seo[{{ $key }}][meta_title]" class="form-control form-control-sm" placeholder="Recommended 50–60 characters" value="{{ $seo['meta_title'] ?? '' }}" oninput="updatePageSerp('{{ $key }}', '{{ $label }}')" />
-                </div>
-                <div class="col-md-5">
-                  <label class="st-label">Search Engine Indexing (Robots)</label>
-                  <select name="pages_seo[{{ $key }}][meta_robots]" class="form-select form-select-sm">
-                    <option value="index, follow" @selected($robots === 'index, follow')>index, follow (Recommended)</option>
-                    <option value="noindex, follow" @selected($robots === 'noindex, follow')>noindex, follow</option>
-                    <option value="index, nofollow" @selected($robots === 'index, nofollow')>index, nofollow</option>
-                    <option value="noindex, nofollow" @selected($robots === 'noindex, nofollow')>noindex, nofollow</option>
-                  </select>
-                </div>
-                <div class="col-12">
-                  <div class="d-flex justify-content-between">
-                    <label class="st-label">Meta Description</label>
-                    <span class="text-secondary" style="font-size:11px;" id="cntD_{{ $key }}">0 / 160</span>
-                  </div>
-                  <textarea id="inpD_{{ $key }}" name="pages_seo[{{ $key }}][meta_description]" class="form-control form-control-sm" rows="2" placeholder="Recommended 140–160 characters summarizing this page" oninput="updatePageSerp('{{ $key }}', '{{ $label }}')">{{ $seo['meta_description'] ?? '' }}</textarea>
-                </div>
-                <div class="col-md-6">
-                  <label class="st-label">Focus &amp; Meta Keywords</label>
-                  <input type="text" name="pages_seo[{{ $key }}][meta_keywords]" class="form-control form-control-sm" placeholder="Comma-separated keywords" value="{{ $seo['meta_keywords'] ?? '' }}" />
-                </div>
-                <div class="col-md-6">
-                  <label class="st-label">Canonical URL</label>
-                  <input type="text" name="pages_seo[{{ $key }}][canonical_url]" class="form-control form-control-sm" placeholder="{{ $pageUrl }}" value="{{ $seo['canonical_url'] ?? '' }}" />
-                </div>
-                <div class="col-md-6">
-                  <label class="st-label">Open Graph (Social) Title</label>
-                  <input type="text" name="pages_seo[{{ $key }}][og_title]" class="form-control form-control-sm" placeholder="Defaults to Meta Title if blank" value="{{ $seo['og_title'] ?? '' }}" />
-                </div>
-                <div class="col-md-6">
-                  <label class="st-label">Open Graph (Social) Description</label>
-                  <input type="text" name="pages_seo[{{ $key }}][og_description]" class="form-control form-control-sm" placeholder="Defaults to Meta Description if blank" value="{{ $seo['og_description'] ?? '' }}" />
-                </div>
-                <div class="col-md-8">
-                  <label class="st-label">Open Graph Image</label>
-                  <div class="input-group input-group-sm">
-                    <input type="text" id="seoOg_{{ $key }}" name="pages_seo[{{ $key }}][og_image]" class="form-control" placeholder="Select image via File Manager" value="{{ $seo['og_image'] ?? '' }}" />
-                    <button type="button" class="btn btn-outline-dark" onclick="pickImg('seoOg_{{ $key }}')">File Manager</button>
-                  </div>
-                </div>
-                <div class="col-12">
-                  <label class="st-label">Custom JSON-LD Schema (Optional)</label>
-                  <textarea name="pages_seo[{{ $key }}][schema_json]" class="form-control form-control-sm" rows="2" style="font-family:monospace;font-size:12px;" placeholder='{"&#64;context":"https://schema.org","&#64;type":"WebPage",...}'>{{ $seo['schema_json'] ?? '' }}</textarea>
-                </div>
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-3">
+            <div class="st-card p-3">
+              <div class="small fw-bold text-uppercase text-secondary px-2 mb-2" style="font-size:10.5px;letter-spacing:0.08em;">Select Page</div>
+              <div class="d-grid gap-1" id="seoPageSubTabs" role="tablist">
+                @foreach ($seoPages as $key => $label)
+                  @php $hasSeo = !empty(old("pages_seo.$key.meta_title", $settings->seoFor($key)['meta_title'] ?? '')); @endphp
+                  <button class="seo-rail-btn {{ $loop->first ? 'active' : '' }}" data-bs-toggle="pill" data-bs-target="#seoSub_{{ $key }}" type="button" role="tab" onclick="setActiveSeoTab(this)">
+                    <span>{{ $label }}</span>
+                    <span class="seo-dot {{ $hasSeo ? 'is-set' : '' }}" title="{{ $hasSeo ? 'Configured' : 'Using default' }}"></span>
+                  </button>
+                @endforeach
               </div>
             </div>
+          </div>
+
+          <div class="col-lg-9">
+            <div class="tab-content">
+              @foreach ($seoPages as $key => $label)
+                @php
+                  $seo = old("pages_seo.$key", $settings->seoFor($key));
+                  $slugPath = $key === 'home' ? '' : ($key === 'nri' ? 'nri-corner' : $key);
+                  $pageUrl = url('/' . $slugPath);
+                  $robots = $seo['meta_robots'] ?? 'index, follow';
+                @endphp
+                <div class="tab-pane fade {{ $loop->first ? 'show active' : '' }}" id="seoSub_{{ $key }}" role="tabpanel">
+                  <div class="st-card">
+                    <div class="st-card-head">
+                      <h2 class="st-card-title">
+                        <span class="st-card-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        {{ $label }} — SEO &amp; Open Graph
+                      </h2>
+                      <span class="badge bg-light text-secondary border">/{{ $slugPath }}</span>
+                    </div>
+
+                    <!-- Live SERP Preview -->
+                    <div class="serp-box mb-4">
+                      <div class="text-uppercase text-secondary fw-bold mb-1" style="font-size:10px;letter-spacing:0.08em;">Google Search Preview</div>
+                      <div class="text-success small mb-1">{{ $pageUrl }}</div>
+                      <div class="fw-bold mb-1" style="color:#1a0dab;font-size:16px;" id="serpT_{{ $key }}">{{ !empty($seo['meta_title']) ? $seo['meta_title'] : ($label . ' — Ace Infra Private Limited') }}</div>
+                      <div class="text-secondary small" id="serpD_{{ $key }}">{{ !empty($seo['meta_description']) ? $seo['meta_description'] : 'Add a concise meta description (140–160 characters) to improve click-through rate in search results.' }}</div>
+                    </div>
+
+                    <div class="row g-3">
+                      <div class="col-md-7">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                          <label class="st-label mb-0">Meta Title</label>
+                          <span class="cnt-pill" id="cntT_{{ $key }}">0 / 60</span>
+                        </div>
+                        <input type="text" id="inpT_{{ $key }}" name="pages_seo[{{ $key }}][meta_title]" class="form-control form-control-sm" placeholder="Recommended 50–60 characters" value="{{ $seo['meta_title'] ?? '' }}" oninput="updatePageSerp('{{ $key }}', '{{ $label }}')" />
+                      </div>
+                      <div class="col-md-5">
+                        <label class="st-label">Search Engine Indexing (Robots)</label>
+                        <select name="pages_seo[{{ $key }}][meta_robots]" class="form-select form-select-sm">
+                          <option value="index, follow" @selected($robots === 'index, follow')>index, follow (Recommended)</option>
+                          <option value="noindex, follow" @selected($robots === 'noindex, follow')>noindex, follow</option>
+                          <option value="index, nofollow" @selected($robots === 'index, nofollow')>index, nofollow</option>
+                          <option value="noindex, nofollow" @selected($robots === 'noindex, nofollow')>noindex, nofollow</option>
+                        </select>
+                      </div>
+                      <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                          <label class="st-label mb-0">Meta Description</label>
+                          <span class="cnt-pill" id="cntD_{{ $key }}">0 / 160</span>
+                        </div>
+                        <textarea id="inpD_{{ $key }}" name="pages_seo[{{ $key }}][meta_description]" class="form-control form-control-sm" rows="2" placeholder="Recommended 140–160 characters summarizing this page" oninput="updatePageSerp('{{ $key }}', '{{ $label }}')">{{ $seo['meta_description'] ?? '' }}</textarea>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="st-label">Focus &amp; Meta Keywords</label>
+                        <input type="text" name="pages_seo[{{ $key }}][meta_keywords]" class="form-control form-control-sm" placeholder="Comma-separated keywords" value="{{ $seo['meta_keywords'] ?? '' }}" />
+                      </div>
+                      <div class="col-md-6">
+                        <label class="st-label">Canonical URL</label>
+                        <input type="text" name="pages_seo[{{ $key }}][canonical_url]" class="form-control form-control-sm" placeholder="{{ $pageUrl }}" value="{{ $seo['canonical_url'] ?? '' }}" />
+                      </div>
+                      <div class="col-md-6">
+                        <label class="st-label">Open Graph (Social) Title</label>
+                        <input type="text" name="pages_seo[{{ $key }}][og_title]" class="form-control form-control-sm" placeholder="Defaults to Meta Title if blank" value="{{ $seo['og_title'] ?? '' }}" />
+                      </div>
+                      <div class="col-md-6">
+                        <label class="st-label">Open Graph (Social) Description</label>
+                        <input type="text" name="pages_seo[{{ $key }}][og_description]" class="form-control form-control-sm" placeholder="Defaults to Meta Description if blank" value="{{ $seo['og_description'] ?? '' }}" />
+                      </div>
+                      <div class="col-md-8">
+                        <label class="st-label">Open Graph Image</label>
+                        <div class="input-group input-group-sm">
+                          <input type="text" id="seoOg_{{ $key }}" name="pages_seo[{{ $key }}][og_image]" class="form-control" placeholder="Select image via File Manager" value="{{ $seo['og_image'] ?? '' }}" />
+                          <button type="button" class="btn btn-outline-dark" onclick="pickImg('seoOg_{{ $key }}')">File Manager</button>
+                        </div>
+                      </div>
+                      <div class="col-12">
+                        <label class="st-label">Custom JSON-LD Schema (Optional)</label>
+                        <textarea name="pages_seo[{{ $key }}][schema_json]" class="form-control form-control-sm" rows="3" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;" placeholder='{"&#64;context":"https://schema.org","&#64;type":"WebPage",...}'>{{ $seo['schema_json'] ?? '' }}</textarea>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              @endforeach
             </div>
-          @endforeach
+          </div>
         </div>
       </div>
     </div>
@@ -401,7 +532,6 @@
     });
   }
 
-  // Interactive Office Map Pin Picker
   var stMap, stMarker;
   (function initOfficeMap() {
     var lat = parseFloat(document.getElementById('stLat').value) || 21.114222;
@@ -480,19 +610,27 @@
   }
 
   function setActiveSeoTab(btn) {
-    document.querySelectorAll('#seoPageSubTabs button').forEach(function (b) {
-      b.classList.remove('btn-dark', 'active');
-      b.classList.add('btn-outline-secondary');
+    document.querySelectorAll('#seoPageSubTabs .seo-rail-btn').forEach(function (b) {
+      b.classList.remove('active');
     });
-    btn.classList.remove('btn-outline-secondary');
-    btn.classList.add('btn-dark', 'active');
+    btn.classList.add('active');
+  }
+
+  function updateCntClass(el, len, minGood, maxGood) {
+    el.classList.remove('is-good', 'is-warn');
+    if (len >= minGood && len <= maxGood) el.classList.add('is-good');
+    else if (len > maxGood) el.classList.add('is-warn');
   }
 
   function updatePageSerp(key, label) {
     var mt = (document.getElementById('inpT_' + key).value || '').trim();
     var md = (document.getElementById('inpD_' + key).value || '').trim();
-    document.getElementById('cntT_' + key).textContent = mt.length + ' / 60';
-    document.getElementById('cntD_' + key).textContent = md.length + ' / 160';
+    var cntT = document.getElementById('cntT_' + key);
+    var cntD = document.getElementById('cntD_' + key);
+    cntT.textContent = mt.length + ' / 60';
+    cntD.textContent = md.length + ' / 160';
+    updateCntClass(cntT, mt.length, 40, 60);
+    updateCntClass(cntD, md.length, 120, 160);
     document.getElementById('serpT_' + key).textContent = mt || (label + ' — Ace Infra Private Limited');
     document.getElementById('serpD_' + key).textContent = md || 'Add a concise meta description (140–160 characters) to improve click-through rate in search results.';
   }
