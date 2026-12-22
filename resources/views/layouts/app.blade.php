@@ -272,6 +272,7 @@
           <ul class="footer-links">
             <li><a href="{{ route('project.details', 'amrutsiddhi') }}">Amrutsiddhi Township</a></li>
             <li><a href="{{ route('projects') }}">All Projects</a></li>
+            <li><a href="{{ route('acee.inclusive') }}">ACEE Inclusive App</a></li>
             <li><a href="{{ route('home') }}#specs">Infrastructure Standards</a></li>
             <li><a href="{{ route('home') }}#director">Director's Desk</a></li>
           </ul>

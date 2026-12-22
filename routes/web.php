@@ -27,6 +27,7 @@ Route::get('/media', [PageController::class, 'media'])->name('media');
 Route::get('/careers', [PageController::class, 'careers'])->name('careers');
 Route::post('/careers/apply', [PageController::class, 'applyCareer'])->name('careers.apply');
 Route::get('/nri-corner', [PageController::class, 'nri'])->name('nri');
+Route::get('/acee-inclusive', [PageController::class, 'aceeInclusive'])->name('acee.inclusive');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::get('/policy/{slug}', [PageController::class, 'policy'])->name('policy.show');
 

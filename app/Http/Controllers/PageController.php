@@ -261,6 +261,11 @@ class PageController extends Controller
         ]);
     }
 
+    public function aceeInclusive()
+    {
+        return view('pages.acee-inclusive');
+    }
+
     private function staticProjects(): Collection
     {
         return collect([

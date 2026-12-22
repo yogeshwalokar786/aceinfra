@@ -145,6 +145,9 @@
                 <i class="fa-brands fa-apple"></i>
                 <div><span>Coming Soon on</span><strong>App Store</strong></div>
               </a>
+              <a href="{{ route('acee.inclusive') }}" class="slick-btn gold">
+                Explore ACEE Inclusive <i class="fa-solid fa-arrow-right"></i>
+              </a>
             </div>
           </div>
 
