@@ -129,6 +129,54 @@
     .adv-nav-link.is-active i {
       color: #c9a227;
     }
+    .adv-nav-group-btn {
+      width: 100%;
+      background: transparent;
+      cursor: pointer;
+      justify-content: space-between;
+    }
+    .adv-nav-group-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .adv-nav-caret {
+      font-size: 11px !important;
+      width: auto !important;
+      color: #64748b;
+      transition: transform 0.2s ease;
+    }
+    .adv-nav-group-btn[aria-expanded="true"] .adv-nav-caret {
+      transform: rotate(180deg);
+      color: #e5c158;
+    }
+    .adv-subnav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 4px 0 6px 22px;
+      margin-left: 20px;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .adv-subnav-link {
+      display: block;
+      padding: 7px 12px;
+      border-radius: 8px;
+      color: #94a3b8;
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .adv-subnav-link:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .adv-subnav-link.is-active {
+      color: #e5c158;
+      font-weight: 700;
+      background: rgba(201, 162, 39, 0.1);
+    }
     .adv-sidebar-foot {
       padding: 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -409,61 +457,94 @@
         <span>Dashboard</span>
       </a>
 
-      <div class="adv-nav-label mt-3">Portfolio &amp; Content</div>
-      <a href="{{ route('admin.projects.index') }}" class="adv-nav-link {{ request()->routeIs('admin.projects.*') ? 'is-active' : '' }}">
-        <i class="fa-solid fa-map-location-dot"></i>
-        <span>Projects</span>
-      </a>
-      <a href="{{ route('admin.about.index') }}" class="adv-nav-link {{ request()->routeIs('admin.about.*') ? 'is-active' : '' }}">
-        <i class="fa-solid fa-building-columns"></i>
-        <span>About Page</span>
-      </a>
-      <a href="{{ route('admin.media.index') }}" class="adv-nav-link {{ request()->routeIs('admin.media.*') ? 'is-active' : '' }}">
-        <i class="fa-regular fa-newspaper"></i>
-        <span>Media &amp; Press</span>
-      </a>
-      <a href="{{ route('admin.hero.index') }}" class="adv-nav-link {{ request()->routeIs('admin.hero.*') ? 'is-active' : '' }}">
-        <i class="fa-solid fa-film"></i>
-        <span>Hero Slider</span>
-      </a>
-      <a href="{{ route('admin.headers.index') }}" class="adv-nav-link {{ request()->routeIs('admin.headers.*') ? 'is-active' : '' }}">
-        <i class="fa-solid fa-panorama"></i>
-        <span>Page Headers</span>
-      </a>
-      <a href="{{ route('admin.testimonials.index') }}" class="adv-nav-link {{ request()->routeIs('admin.testimonials.*') ? 'is-active' : '' }}">
-        <i class="fa-solid fa-quote-left"></i>
-        <span>Testimonials</span>
-      </a>
-      <a href="{{ route('admin.brands.index') }}" class="adv-nav-link {{ request()->routeIs('admin.brands.*') ? 'is-active' : '' }}">
-        <i class="fa-solid fa-award"></i>
-        <span>Brand Logos</span>
-      </a>
-      <a href="{{ route('admin.team.index') }}" class="adv-nav-link {{ request()->routeIs('admin.team.*') ? 'is-active' : '' }}">
-        <i class="fa-solid fa-users"></i>
-        <span>Team Members</span>
-      </a>
-      <a href="{{ route('admin.policies.index') }}" class="adv-nav-link {{ request()->routeIs('admin.policies.*') ? 'is-active' : '' }}">
-        <i class="fa-solid fa-file-contract"></i>
-        <span>Policy Pages</span>
-      </a>
+      @php
+        $projOpen = request()->routeIs('admin.projects.*');
+        $mediaOpen = request()->routeIs('admin.media.*');
+        $aboutOpen = request()->routeIs('admin.about.*', 'admin.team.*');
+        $pagesOpen = request()->routeIs('admin.hero.*', 'admin.headers.*', 'admin.testimonials.*', 'admin.brands.*', 'admin.policies.*');
+        $careersOpen = request()->routeIs('admin.careers.*', 'admin.applications.*');
+      @endphp
 
-      <div class="adv-nav-label mt-3">Marketing &amp; Tracking</div>
+      <div class="adv-nav-label mt-3">Portfolio &amp; Content</div>
+
+      <!-- Projects Dropdown -->
+      <div>
+        <button type="button" class="adv-nav-link adv-nav-group-btn {{ $projOpen ? 'is-active' : '' }}" data-bs-toggle="collapse" data-bs-target="#navProjects" aria-expanded="{{ $projOpen ? 'true' : 'false' }}">
+          <span class="adv-nav-group-left"><i class="fa-solid fa-map-location-dot"></i><span>Projects</span></span>
+          <i class="fa-solid fa-chevron-down adv-nav-caret"></i>
+        </button>
+        <div class="collapse {{ $projOpen ? 'show' : '' }}" id="navProjects">
+          <div class="adv-subnav">
+            <a href="{{ route('admin.projects.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.projects.index', 'admin.projects.edit') ? 'is-active' : '' }}">All Projects</a>
+            <a href="{{ route('admin.projects.create') }}" class="adv-subnav-link {{ request()->routeIs('admin.projects.create') ? 'is-active' : '' }}">Add Project</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Media & Press Dropdown -->
+      <div>
+        <button type="button" class="adv-nav-link adv-nav-group-btn {{ $mediaOpen ? 'is-active' : '' }}" data-bs-toggle="collapse" data-bs-target="#navMedia" aria-expanded="{{ $mediaOpen ? 'true' : 'false' }}">
+          <span class="adv-nav-group-left"><i class="fa-regular fa-newspaper"></i><span>Media &amp; Press</span></span>
+          <i class="fa-solid fa-chevron-down adv-nav-caret"></i>
+        </button>
+        <div class="collapse {{ $mediaOpen ? 'show' : '' }}" id="navMedia">
+          <div class="adv-subnav">
+            <a href="{{ route('admin.media.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.media.index', 'admin.media.edit') ? 'is-active' : '' }}">All Media</a>
+            <a href="{{ route('admin.media.create') }}" class="adv-subnav-link {{ request()->routeIs('admin.media.create') ? 'is-active' : '' }}">Add Media</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- About & Team Dropdown -->
+      <div>
+        <button type="button" class="adv-nav-link adv-nav-group-btn {{ $aboutOpen ? 'is-active' : '' }}" data-bs-toggle="collapse" data-bs-target="#navAbout" aria-expanded="{{ $aboutOpen ? 'true' : 'false' }}">
+          <span class="adv-nav-group-left"><i class="fa-solid fa-building-columns"></i><span>About &amp; Team</span></span>
+          <i class="fa-solid fa-chevron-down adv-nav-caret"></i>
+        </button>
+        <div class="collapse {{ $aboutOpen ? 'show' : '' }}" id="navAbout">
+          <div class="adv-subnav">
+            <a href="{{ route('admin.about.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.about.*') ? 'is-active' : '' }}">About Page</a>
+            <a href="{{ route('admin.team.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.team.*') ? 'is-active' : '' }}">Director &amp; Team</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Website Sections Dropdown -->
+      <div>
+        <button type="button" class="adv-nav-link adv-nav-group-btn {{ $pagesOpen ? 'is-active' : '' }}" data-bs-toggle="collapse" data-bs-target="#navSections" aria-expanded="{{ $pagesOpen ? 'true' : 'false' }}">
+          <span class="adv-nav-group-left"><i class="fa-solid fa-layer-group"></i><span>Site Sections</span></span>
+          <i class="fa-solid fa-chevron-down adv-nav-caret"></i>
+        </button>
+        <div class="collapse {{ $pagesOpen ? 'show' : '' }}" id="navSections">
+          <div class="adv-subnav">
+            <a href="{{ route('admin.hero.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.hero.*') ? 'is-active' : '' }}">Hero Slider</a>
+            <a href="{{ route('admin.headers.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.headers.*') ? 'is-active' : '' }}">Page Headers</a>
+            <a href="{{ route('admin.testimonials.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.testimonials.*') ? 'is-active' : '' }}">Testimonials</a>
+            <a href="{{ route('admin.brands.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.brands.*') ? 'is-active' : '' }}">Brand Logos</a>
+            <a href="{{ route('admin.policies.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.policies.*') ? 'is-active' : '' }}">Policy Pages</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Careers Dropdown -->
+      <div>
+        <button type="button" class="adv-nav-link adv-nav-group-btn {{ $careersOpen ? 'is-active' : '' }}" data-bs-toggle="collapse" data-bs-target="#navCareers" aria-expanded="{{ $careersOpen ? 'true' : 'false' }}">
+          <span class="adv-nav-group-left"><i class="fa-solid fa-briefcase"></i><span>Careers</span></span>
+          <i class="fa-solid fa-chevron-down adv-nav-caret"></i>
+        </button>
+        <div class="collapse {{ $careersOpen ? 'show' : '' }}" id="navCareers">
+          <div class="adv-subnav">
+            <a href="{{ route('admin.careers.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.careers.*') ? 'is-active' : '' }}">Job Postings</a>
+            <a href="{{ route('admin.applications.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.applications.*') ? 'is-active' : '' }}">Applications</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="adv-nav-label mt-3">Marketing &amp; Settings</div>
       <a href="{{ route('admin.tracking.index') }}" class="adv-nav-link {{ request()->routeIs('admin.tracking.*') ? 'is-active' : '' }}">
         <i class="fa-solid fa-chart-line"></i>
         <span>Analytics &amp; Pixels</span>
       </a>
-
-      <div class="adv-nav-label mt-3">Careers &amp; Hiring</div>
-      <a href="{{ route('admin.careers.index') }}" class="adv-nav-link {{ request()->routeIs('admin.careers.*') ? 'is-active' : '' }}">
-        <i class="fa-solid fa-briefcase"></i>
-        <span>Job Postings</span>
-      </a>
-      <a href="{{ route('admin.applications.index') }}" class="adv-nav-link {{ request()->routeIs('admin.applications.*') ? 'is-active' : '' }}">
-        <i class="fa-solid fa-file-signature"></i>
-        <span>Applications</span>
-      </a>
-
-      <div class="adv-nav-label mt-3">Assets &amp; Settings</div>
       <a href="{{ route('admin.files.index') }}" class="adv-nav-link {{ request()->routeIs('admin.files.*') ? 'is-active' : '' }}">
         <i class="fa-regular fa-images"></i>
         <span>File Manager</span>
