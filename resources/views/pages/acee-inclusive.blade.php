@@ -179,34 +179,27 @@
       margin-bottom: 16px;
     }
 
-    /* Interactive Phone Mockup */
-    .ai-phone {
-      max-width: 340px;
-      margin: 0 auto;
-      background: #121316;
-      border-radius: 36px;
-      padding: 24px 20px;
-      border: 6px solid #27292e;
-      box-shadow: 0 30px 64px rgba(15, 23, 42, 0.25);
-      color: #ffffff;
+    /* Interactive Live Build Tracker Card */
+    .ai-tracker-card {
+      background: #ffffff;
+      border: 1px solid rgba(201, 162, 39, 0.38);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
     }
-    .ai-phone-notch {
-      width: 88px; height: 6px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      margin: 0 auto 18px;
-    }
-    .ai-phone-row {
+    .ai-tracker-row {
       width: 100%; text-align: left;
-      display: flex; align-items: center; gap: 12px;
-      padding: 12px 14px; border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      color: #fff; cursor: pointer;
+      display: flex; align-items: center; gap: 14px;
+      padding: 13px 16px; border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #0f172a; cursor: pointer;
       transition: all 0.2s ease;
     }
-    .ai-phone-row:hover, .ai-phone-row.is-active {
-      background: rgba(201, 162, 39, 0.14);
-      border-color: rgba(201, 162, 39, 0.5);
+    .ai-tracker-row:hover, .ai-tracker-row.is-active {
+      background: #fffbeb;
+      border-color: #c9a227;
+      box-shadow: 0 6px 16px rgba(201, 162, 39, 0.12);
     }
   </style>
 @endpush
@@ -380,16 +373,15 @@
       </div>
 
       <div class="row gy-5 align-items-center pt-4">
-        <div class="col-lg-5 ai-wf-radar">
-          <div class="ai-phone">
-            <div class="ai-phone-notch"></div>
-            <div class="d-flex align-items-center justify-content-between mb-1">
-              <span class="small fw-bold" style="color: #e5c158; letter-spacing: 0.1em;">ACEE INCLUSIVE</span>
-              <span class="badge rounded-pill" style="background: rgba(34,197,94,0.16); color: #4ade80; font-size: 10px;">LIVE SYNC</span>
+        <div class="col-lg-5">
+          <div class="ai-tracker-card ai-wf-card">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="small fw-bold" style="color: #9a7412; letter-spacing: 0.1em;">ACEE INCLUSIVE</span>
+              <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle" style="font-size: 10.5px;">LIVE TRACKER</span>
             </div>
-            <div class="h5 fw-bold text-white mb-2">Your build status</div>
-            <div class="progress mb-3" style="height: 6px; background: rgba(255,255,255,0.08);">
-              <div class="progress-bar" id="aiPhoneProg" style="width: 65%; background: #e5c158; transition: width 0.3s ease;"></div>
+            <div class="h5 fw-bold text-dark mb-2">Your build status</div>
+            <div class="progress mb-3" style="height: 7px; background: #e2e8f0;">
+              <div class="progress-bar" id="aiPhoneProg" style="width: 65%; background: linear-gradient(90deg, #c9a227, #e5c158); transition: width 0.3s ease;"></div>
             </div>
             <div class="d-grid gap-2 mb-3">
               @foreach ([
@@ -398,20 +390,19 @@
                 ['Foundation', 'In progress', '65', 'PCC & footing reinforcement inspected on site today.'],
                 ['Plinth', 'Upcoming', '20', 'Scheduled next with approved civil contractor team.'],
               ] as $idx => $row)
-                <button type="button" class="ai-phone-row {{ $idx === 2 ? 'is-active' : '' }}" onclick="selectPhoneStep(this, '{{ $row[2] }}', '{{ $row[3] }}')">
-                  <span class="rounded-circle" style="width:12px;height:12px;flex-shrink:0;background:{{ $row[1] === 'Done' ? '#e5c158' : ($row[1] === 'In progress' ? 'transparent' : 'transparent') }};border:2px solid {{ $row[1] === 'Upcoming' ? '#64748b' : '#e5c158' }};"></span>
+                <button type="button" class="ai-tracker-row {{ $idx === 2 ? 'is-active' : '' }}" onclick="selectPhoneStep(this, '{{ $row[2] }}', '{{ $row[3] }}')">
+                  <span class="rounded-circle" style="width:12px;height:12px;flex-shrink:0;background:{{ $row[1] === 'Done' ? '#c9a227' : 'transparent' }};border:2px solid {{ $row[1] === 'Upcoming' ? '#94a3b8' : '#c9a227' }};"></span>
                   <div class="flex-fill">
-                    <div class="small fw-bold text-white">{{ $row[0] }}</div>
-                    <div style="font-size: 11px; color: #94a3b8;">{{ $row[1] }}</div>
+                    <div class="small fw-bold text-dark">{{ $row[0] }}</div>
+                    <div style="font-size: 11px; color: #64748b;">{{ $row[1] }}</div>
                   </div>
                   <i class="fa-solid fa-chevron-right small text-secondary"></i>
                 </button>
               @endforeach
             </div>
-            <div class="p-2 px-3 rounded-3 small mb-2" id="aiPhoneNote" style="background: rgba(201,162,39,0.12); color: #f8fafc; font-size: 11.5px;">
+            <div class="p-3 rounded-3 small mb-1" id="aiPhoneNote" style="background: #faf7f0; border: 1px solid rgba(201,162,39,0.3); color: #334155; font-size: 12px;">
               PCC &amp; footing reinforcement inspected on site today.
             </div>
-            <div class="text-center" style="font-size: 10.5px; color: #64748b;">Tap any stage to inspect live status</div>
           </div>
         </div>
 
@@ -464,42 +455,45 @@
           </div>
         @endforeach
       </div>
-      <p class="small mb-5" style="color: rgba(255,255,255,0.55);">Services are provided by independent ACEE-approved partners. Final scope and price are agreed with the partner.</p>
+      <p class="small mb-0" style="color: rgba(255,255,255,0.55);">Services are provided by independent ACEE-approved partners. Final scope and price are agreed with the partner.</p>
+    </div>
+  </section>
 
-      <div class="pt-5 border-top" style="border-color: rgba(255,255,255,0.1) !important;">
-        <div class="row gy-5 align-items-center">
-          <div class="col-lg-7">
-            <div class="eyebrow mb-2" style="color: #e5c158;">Who It Serves</div>
-            <h2 class="sec-title text-white mb-4">Built for <span>everyone in the chain.</span></h2>
-            <div class="row g-3">
-              @foreach ([
-                ['01', 'Plot owner', 'End-to-end support after the purchase.'],
-                ['02', 'Referrer', 'Tracks the live status of the plot they referred.'],
-                ['03', 'Approved partner', 'Steady, verified work from ACEE families.'],
-                ['04', 'ACEE team', 'Business handled without hassle, from papers to service.'],
-              ] as $wh)
-                <div class="col-sm-6">
-                  <div class="p-4 rounded-4 h-100" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(201,162,39,0.25);">
-                    <div class="small fw-bold mb-2" style="color: #e5c158;">{{ $wh[0] }}</div>
-                    <h3 class="h5 text-white fw-bold">{{ $wh[1] }}</h3>
-                    <p class="small mb-0" style="color: rgba(255,255,255,0.7);">{{ $wh[2] }}</p>
-                  </div>
+  <!-- 6. Who It Serves + Our Promise (Light Section before Dark Footer) -->
+  <section class="sec-pad bg-white">
+    <div class="container">
+      <div class="row gy-5 align-items-center">
+        <div class="col-lg-7">
+          <div class="eyebrow mb-2">Who It Serves</div>
+          <h2 class="sec-title mb-4">Built for <span>everyone in the chain.</span></h2>
+          <div class="row g-3">
+            @foreach ([
+              ['01', 'Plot owner', 'End-to-end support after the purchase.'],
+              ['02', 'Referrer', 'Tracks the live status of the plot they referred.'],
+              ['03', 'Approved partner', 'Steady, verified work from ACEE families.'],
+              ['04', 'ACEE team', 'Business handled without hassle, from papers to service.'],
+            ] as $wh)
+              <div class="col-sm-6">
+                <div class="p-4 rounded-4 h-100 ai-wf-card" style="background-color: #faf7f0; border: 1px solid rgba(201,162,39,0.3);">
+                  <div class="small fw-bold mb-2" style="color: #9a7412;">{{ $wh[0] }}</div>
+                  <h3 class="h5 text-dark fw-bold">{{ $wh[1] }}</h3>
+                  <p class="small text-muted mb-0">{{ $wh[2] }}</p>
                 </div>
-              @endforeach
-            </div>
-          </div>
-
-          <div class="col-lg-5">
-            <div class="p-4 p-lg-5 rounded-4 ai-wf-card" style="background-color: rgba(201,162,39,0.08); border: 1px solid rgba(201,162,39,0.35);">
-              <div class="eyebrow mb-2" style="color: #e5c158;">Our Promise</div>
-              <h2 class="h2 fw-bold text-white mb-4">Trust. <span style="color:#e5c158;">Reliability.</span></h2>
-              <div class="d-grid gap-3 mb-4">
-                <div class="ps-3" style="border-left: 3px solid #e5c158;"><strong class="text-white">We tell you where things stand.</strong></div>
-                <div class="ps-3" style="border-left: 3px solid #e5c158;"><strong class="text-white">We send only approved experts.</strong></div>
-                <div class="ps-3" style="border-left: 3px solid #e5c158;"><strong class="text-white">We stay after the sale.</strong></div>
               </div>
-              <div class="fw-bold" style="color: #e5c158; font-style: italic;">When everyone is included, everyone wins.</div>
+            @endforeach
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="p-4 p-lg-5 rounded-4 ai-wf-card" style="background-color: #141518; color: #ffffff; border: 1px solid rgba(201,162,39,0.4);">
+            <div class="eyebrow mb-2" style="color: #e5c158;">Our Promise</div>
+            <h2 class="h2 fw-bold text-white mb-4">Trust. <span style="color:#e5c158;">Reliability.</span></h2>
+            <div class="d-grid gap-3 mb-4">
+              <div class="ps-3" style="border-left: 3px solid #e5c158;"><strong class="text-white">We tell you where things stand.</strong></div>
+              <div class="ps-3" style="border-left: 3px solid #e5c158;"><strong class="text-white">We send only approved experts.</strong></div>
+              <div class="ps-3" style="border-left: 3px solid #e5c158;"><strong class="text-white">We stay after the sale.</strong></div>
             </div>
+            <div class="fw-bold" style="color: #e5c158; font-style: italic;">When everyone is included, everyone wins.</div>
           </div>
         </div>
       </div>
@@ -508,7 +502,7 @@
 
   <script>
     function selectPhoneStep(btn, pct, note) {
-      document.querySelectorAll('.ai-phone-row').forEach(function (el) { el.classList.remove('is-active'); });
+      document.querySelectorAll('.ai-tracker-row').forEach(function (el) { el.classList.remove('is-active'); });
       btn.classList.add('is-active');
       document.getElementById('aiPhoneProg').style.width = pct + '%';
       document.getElementById('aiPhoneNote').textContent = note;
