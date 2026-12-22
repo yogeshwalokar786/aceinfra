@@ -5,11 +5,63 @@
 
 @push('styles')
   <style>
-    .ai-cream { background: #faf7f0; }
+    .ai-cream {
+      position: relative;
+      background-color: #faf7f0;
+      background-image:
+        linear-gradient(rgba(154, 116, 18, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(154, 116, 18, 0.055) 1px, transparent 1px),
+        linear-gradient(rgba(154, 116, 18, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(154, 116, 18, 0.09) 1px, transparent 1px);
+      background-size: 28px 28px, 28px 28px, 112px 112px, 112px 112px;
+    }
     .ai-dark {
-      background: radial-gradient(circle at 82% 22%, rgba(201, 162, 39, 0.14), transparent 46%), #121316;
+      position: relative;
+      overflow: hidden;
+      background-color: #121316;
+      background-image:
+        radial-gradient(circle at 82% 22%, rgba(201, 162, 39, 0.14), transparent 46%),
+        linear-gradient(rgba(201, 162, 39, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201, 162, 39, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
       color: #ffffff;
     }
+    .ai-wf-radar {
+      position: relative;
+    }
+    .ai-wf-radar::before {
+      content: "";
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 440px; height: 440px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, transparent 28%, rgba(201,162,39,0.16) 28.5%, transparent 29%),
+        radial-gradient(circle, transparent 46%, rgba(201,162,39,0.12) 46.5%, transparent 47%),
+        radial-gradient(circle, transparent 64%, rgba(201,162,39,0.08) 64.5%, transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .ai-wf-radar > * { position: relative; z-index: 1; }
+    .ai-wf-card {
+      position: relative;
+      background-image:
+        linear-gradient(135deg, rgba(201, 162, 39, 0.04) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(201, 162, 39, 0.04) 25%, transparent 25%);
+      background-size: 24px 24px;
+    }
+    .ai-wf-card::before, .ai-wf-card::after {
+      content: "+";
+      position: absolute;
+      font-family: ui-monospace, monospace;
+      font-size: 13px;
+      color: rgba(201, 162, 39, 0.45);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .ai-wf-card::before { top: 10px; right: 12px; }
+    .ai-wf-card::after { bottom: 10px; left: 12px; }
     .ai-big-eight {
       font-size: clamp(64px, 8vw, 92px);
       font-weight: 800;
@@ -223,7 +275,7 @@
   <section class="sec-pad ai-dark">
     <div class="container">
       <div class="row gy-5 align-items-center">
-        <div class="col-lg-5">
+        <div class="col-lg-5 ai-wf-radar">
           <div class="ai-passport-card">
             <div class="d-flex align-items-center justify-content-between mb-4">
               <span class="fw-bold small" style="letter-spacing: 0.14em;">ACEE INCLUSIVE</span>
@@ -290,7 +342,7 @@
           ['4', 'Style it', 'Modular kitchens, wardrobes, ceilings and finishing', 'ai-stair-4'],
           ['5', 'Keep it like new', 'Plumbing, paint and waterproofing, even if you built elsewhere', 'ai-stair-5'],
         ] as $st)
-          <div class="ai-stair-card {{ $st[3] }}">
+          <div class="ai-stair-card ai-wf-card {{ $st[3] }}">
             <div class="h2 fw-bold mb-4" style="color: #e5c158;">{{ $st[0] }}</div>
             <div>
               <h3 class="h6 fw-bold text-white mb-2">{{ $st[1] }}</h3>
@@ -318,7 +370,7 @@
           ['4', 'Get it done', 'An approved partner delivers. You track it.'],
         ] as $hw)
           <div class="col-lg-3 col-sm-6">
-            <div class="ai-step-box">
+            <div class="ai-step-box ai-wf-card">
               <span class="ai-step-dot">{{ $hw[0] }}</span>
               <h3 class="h5 fw-bold mb-2">{{ $hw[1] }}</h3>
               <p class="small text-muted mb-0">{{ $hw[2] }}</p>
@@ -328,7 +380,7 @@
       </div>
 
       <div class="row gy-5 align-items-center pt-4">
-        <div class="col-lg-5">
+        <div class="col-lg-5 ai-wf-radar">
           <div class="ai-phone">
             <div class="ai-phone-notch"></div>
             <div class="d-flex align-items-center justify-content-between mb-1">
@@ -404,7 +456,7 @@
           ['Rated by you', 'Every job is tracked and rated.'],
         ] as $tr)
           <div class="col-md-6">
-            <div class="p-4 rounded-4 h-100" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(201,162,39,0.28);">
+            <div class="p-4 rounded-4 h-100 ai-wf-card" style="background-color: rgba(255,255,255,0.03); border: 1px solid rgba(201,162,39,0.28);">
               <span class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width: 30px; height: 30px; background: #e5c158; color: #111827;"><i class="fa-solid fa-check"></i></span>
               <h3 class="h5 text-white fw-bold">{{ $tr[0] }}</h3>
               <p class="small mb-0" style="color: rgba(255,255,255,0.72);">{{ $tr[1] }}</p>
@@ -438,7 +490,7 @@
           </div>
 
           <div class="col-lg-5">
-            <div class="p-4 p-lg-5 rounded-4" style="background: rgba(201,162,39,0.08); border: 1px solid rgba(201,162,39,0.35);">
+            <div class="p-4 p-lg-5 rounded-4 ai-wf-card" style="background-color: rgba(201,162,39,0.08); border: 1px solid rgba(201,162,39,0.35);">
               <div class="eyebrow mb-2" style="color: #e5c158;">Our Promise</div>
               <h2 class="h2 fw-bold text-white mb-4">Trust. <span style="color:#e5c158;">Reliability.</span></h2>
               <div class="d-grid gap-3 mb-4">
