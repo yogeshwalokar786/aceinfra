@@ -107,34 +107,118 @@
   @endif
 
   @if (count($onlineList))
-    <!-- Zero-Travel Online & PoA Registry Process (Maharashtra IGR) -->
+    <!-- Zero-Travel Online & PoA Registry Process (2-Column Sticky + Vertical Timeline) -->
     <section class="sec-pad" style="background: var(--c-surface); border-bottom: 1px solid var(--c-border);">
       <div class="container">
-        <div class="row align-items-end mb-5 gy-3">
-          <div class="col-lg-6">
-            <div class="eyebrow">{{ $nr->online_eyebrow ?? 'No India Visit Required' }}</div>
-            <h2 class="sec-title mb-lg-0">{!! $nr->online_title ?? '100% Remote &amp; <span>Online Registry Process</span>' !!}</h2>
-          </div>
-          <div class="col-lg-5 offset-lg-1">
-            <p class="mb-0">{{ $nr->online_subtitle ?? "Under Maharashtra's IGR & GRAS digital framework, NRIs can legally book, pay stamp duty online, and complete plot registration from abroad without travelling to India." }}</p>
-          </div>
-        </div>
+        <div class="row gy-5 align-items-start">
+          <div class="col-lg-5">
+            <div style="position: sticky; top: 100px;">
+              <div class="eyebrow">{{ $nr->online_eyebrow ?? 'No India Visit Required' }}</div>
+              <h2 class="sec-title mb-3">{!! $nr->online_title ?? '100% Remote &amp; <span>Online Registry Process</span>' !!}</h2>
+              <p class="mb-4">{{ $nr->online_subtitle ?? "Under Maharashtra's IGR & GRAS digital framework, NRIs can legally book, pay stamp duty online, and complete plot registration from abroad without travelling to India." }}</p>
 
-        <div class="row g-4">
-          @foreach ($onlineList as $os)
-            <div class="col-lg-3 col-md-6">
-              <div class="p-4 rounded-4 bg-white h-100 border" style="border-color: var(--c-border) !important;">
-                <div class="d-flex align-items-center justify-content-between mb-3">
-                  <span class="cap-icon"><i class="fa-solid {{ $os['icon'] ?? 'fa-laptop-file' }}"></i></span>
-                  @if (!empty($os['step_label']))<span class="cap-num">{{ $os['step_label'] }}</span>@endif
+              <div class="p-4 rounded-4 mb-4" style="background: #18191c; color: #fff;">
+                <div class="d-flex align-items-center gap-2 mb-2" style="color: #e5c158; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;">
+                  <i class="fa-solid fa-plane-slash"></i> Zero-Travel Execution
                 </div>
-                <h3 class="h5 fw-bold mb-2">{{ $os['title'] ?? '' }}</h3>
-                <p class="small text-muted mb-0">{{ $os['desc'] ?? '' }}</p>
+                <p class="small mb-3" style="color: rgba(255,255,255,0.75);">From digital title audit to online GRAS stamp duty and Index II handover — our Nagpur legal desk handles every step while you stay abroad.</p>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge rounded-pill px-3 py-2" style="background: rgba(201,162,39,0.16); color: #e5c158; font-weight: 600;">IGR &amp; GRAS Portal</span>
+                  <span class="badge rounded-pill px-3 py-2" style="background: rgba(255,255,255,0.08); color: #e2e8f0; font-weight: 600;">Embassy / Apostille PoA</span>
+                </div>
               </div>
+
+              <a href="https://wa.me/{{ $nWa }}?text=Hello%20Ace%20Infra%2C%20please%20explain%20the%20NRI%20online%20plot%20registry%20process." target="_blank" rel="noopener noreferrer" class="slick-btn gold">
+                <i class="fa-brands fa-whatsapp"></i> Ask Legal Desk on WhatsApp
+              </a>
             </div>
-          @endforeach
+          </div>
+
+          <div class="col-lg-7">
+            <div class="nri-timeline">
+              @foreach ($onlineList as $idx => $os)
+                <div class="nri-tl-item">
+                  <div class="nri-tl-node">
+                    <i class="fa-solid {{ $os['icon'] ?? 'fa-laptop-file' }}"></i>
+                  </div>
+                  <div class="nri-tl-card">
+                    <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                      <span class="nri-tl-badge">{{ $os['step_label'] ?: ('STEP 0' . ($idx + 1)) }}</span>
+                      <span class="text-muted small fw-semibold">{{ str_pad((string)($idx + 1), 2, '0', STR_PAD_LEFT) }} / {{ str_pad((string)count($onlineList), 2, '0', STR_PAD_LEFT) }}</span>
+                    </div>
+                    <h3 class="h5 fw-bold mb-2">{{ $os['title'] ?? '' }}</h3>
+                    <p class="small text-muted mb-0" style="line-height: 1.65;">{{ $os['desc'] ?? '' }}</p>
+                  </div>
+                </div>
+              @endforeach
+            </div>
+          </div>
         </div>
       </div>
+
+      <style>
+        .nri-timeline {
+          position: relative;
+          padding-left: 34px;
+          display: grid;
+          gap: 20px;
+        }
+        .nri-timeline::before {
+          content: "";
+          position: absolute;
+          left: 19px;
+          top: 22px;
+          bottom: 22px;
+          width: 2px;
+          background: linear-gradient(180deg, #c9a227, rgba(201, 162, 39, 0.15));
+        }
+        .nri-tl-item {
+          position: relative;
+          display: flex;
+          align-items: flex-start;
+        }
+        .nri-tl-node {
+          position: absolute;
+          left: -34px;
+          top: 18px;
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background: #18191c;
+          color: #e5c158;
+          border: 3px solid #ffffff;
+          box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+          z-index: 2;
+        }
+        .nri-tl-card {
+          flex: 1;
+          margin-left: 20px;
+          background: #ffffff;
+          border: 1px solid var(--c-border);
+          border-radius: 16px;
+          padding: 22px 24px;
+          transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .nri-tl-card:hover {
+          transform: translateY(-2px);
+          border-color: rgba(201, 162, 39, 0.55);
+          box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+        }
+        .nri-tl-badge {
+          font-size: 11px;
+          font-weight: 800;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          padding: 4px 10px;
+          border-radius: 999px;
+          background: rgba(201, 162, 39, 0.14);
+          color: #9a7412;
+        }
+      </style>
     </section>
   @endif
 
