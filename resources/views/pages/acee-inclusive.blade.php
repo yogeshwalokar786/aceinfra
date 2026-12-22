@@ -546,6 +546,47 @@
     </div>
   </section>
 
+  <!-- 7. Main App Download CTA Banner (Warm Cream Wireframe before Dark Footer) -->
+  @php
+    $hm = \App\Models\HomeSetting::current();
+    $waNotify = 'https://wa.me/918446915896?text=Hi%2C%20please%20share%20the%20ACEE%20Inclusive%20App%20download%20link.';
+    $playHref = !empty($hm?->app_play_url) ? $hm->app_play_url : $waNotify;
+    $storeHref = !empty($hm?->app_store_url) ? $hm->app_store_url : $waNotify;
+  @endphp
+  <section class="sec-pad ai-cream" style="border-top: 1px solid var(--c-border);">
+    <div class="container">
+      <div class="p-4 p-lg-5 rounded-4 ai-wf-card" style="background-color: #141518; color: #ffffff; border: 1px solid rgba(201,162,39,0.45); box-shadow: 0 24px 54px rgba(15,23,42,0.14);">
+        <div class="row gy-4 align-items-center">
+          <div class="col-lg-7">
+            <div class="eyebrow mb-2" style="color: #e5c158;">Download ACEE Inclusive</div>
+            <h2 class="sec-title text-white mb-3">Ready to unlock your <span>ACEE ID?</span></h2>
+            <p class="mb-4" style="color: rgba(255,255,255,0.75); max-width: 540px;">Download the ACEE Inclusive App on Android or iOS — exclusively for ACEE plot owners to track documents, live construction, and approved partners.</p>
+            <div class="app-store-row">
+              <a href="{{ $playHref }}" target="_blank" rel="noopener noreferrer" class="app-store-btn">
+                <i class="fa-brands fa-google-play"></i>
+                <div><span>Get it on</span><strong>Google Play</strong></div>
+              </a>
+              <a href="{{ $storeHref }}" target="_blank" rel="noopener noreferrer" class="app-store-btn">
+                <i class="fa-brands fa-apple"></i>
+                <div><span>Download on the</span><strong>App Store</strong></div>
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-5 text-lg-end">
+            <div class="d-inline-flex flex-column align-items-lg-end gap-3">
+              <span class="badge rounded-pill px-3 py-2" style="background: rgba(201,162,39,0.14); color: #e5c158; border: 1px solid rgba(201,162,39,0.35);">
+                <i class="fa-solid fa-shield-halved me-1"></i> Plot Owner Access Only
+              </span>
+              <a href="{{ route('contact') }}" class="slick-btn gold">
+                Request Your ACEE ID <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <script>
     function switchAppFeature(btn, title, badge, desc, foot, icon) {
       document.querySelectorAll('#aiFeatTabs .ai-tracker-row').forEach(function (el) { el.classList.remove('is-active'); });
