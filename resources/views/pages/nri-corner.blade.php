@@ -119,18 +119,24 @@
 
               <div class="p-4 rounded-4 mb-4" style="background: #18191c; color: #fff;">
                 <div class="d-flex align-items-center gap-2 mb-2" style="color: #e5c158; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;">
-                  <i class="fa-solid fa-plane-slash"></i> Zero-Travel Execution
+                  <i class="fa-solid fa-plane-slash"></i> {{ $nr->online_box_eyebrow ?? 'Zero-Travel Execution' }}
                 </div>
-                <p class="small mb-3" style="color: rgba(255,255,255,0.75);">From digital title audit to online GRAS stamp duty and Index II handover — our Nagpur legal desk handles every step while you stay abroad.</p>
+                <p class="small mb-3" style="color: rgba(255,255,255,0.75);">{{ $nr->online_box_desc ?? 'From digital title audit to online GRAS stamp duty and Index II handover — our Nagpur legal desk handles every step while you stay abroad.' }}</p>
                 <div class="d-flex flex-wrap gap-2">
-                  <span class="badge rounded-pill px-3 py-2" style="background: rgba(201,162,39,0.16); color: #e5c158; font-weight: 600;">IGR &amp; GRAS Portal</span>
-                  <span class="badge rounded-pill px-3 py-2" style="background: rgba(255,255,255,0.08); color: #e2e8f0; font-weight: 600;">Embassy / Apostille PoA</span>
+                  @if (($nr->online_badge1 ?? 'IGR & GRAS Portal') !== '')
+                    <span class="badge rounded-pill px-3 py-2" style="background: rgba(201,162,39,0.16); color: #e5c158; font-weight: 600;">{{ $nr->online_badge1 ?? 'IGR & GRAS Portal' }}</span>
+                  @endif
+                  @if (($nr->online_badge2 ?? 'Embassy / Apostille PoA') !== '')
+                    <span class="badge rounded-pill px-3 py-2" style="background: rgba(255,255,255,0.08); color: #e2e8f0; font-weight: 600;">{{ $nr->online_badge2 ?? 'Embassy / Apostille PoA' }}</span>
+                  @endif
                 </div>
               </div>
 
-              <a href="https://wa.me/{{ $nWa }}?text=Hello%20Ace%20Infra%2C%20please%20explain%20the%20NRI%20online%20plot%20registry%20process." target="_blank" rel="noopener noreferrer" class="slick-btn gold">
-                <i class="fa-brands fa-whatsapp"></i> Ask Legal Desk on WhatsApp
-              </a>
+              @if (($nr->online_btn_text ?? 'Ask Legal Desk on WhatsApp') !== '')
+                <a href="https://wa.me/{{ $nWa }}?text=Hello%20Ace%20Infra%2C%20please%20explain%20the%20NRI%20online%20plot%20registry%20process." target="_blank" rel="noopener noreferrer" class="slick-btn gold">
+                  <i class="fa-brands fa-whatsapp"></i> {{ $nr->online_btn_text ?? 'Ask Legal Desk on WhatsApp' }}
+                </a>
+              @endif
             </div>
           </div>
 
