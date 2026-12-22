@@ -569,4 +569,24 @@ INSERT INTO `director_settings` (`id`, `is_active`, `name`, `role`, `education`,
 (1, 1, 'Mr. Mahesh Balpande', 'Managing Director', NULL, 'assets/img/director-placeholder.svg', 'From The Director''s Desk', 'Building land assets with <span>integrity &amp; clarity</span>', '“At Ace Infra Private Limited, every plotted layout begins with one non-negotiable promise — 30-year vetted legal titles, infrastructure completed before handover, and growth corridors built for generational value.”', 'Our engineering and legal teams personally audit every parcel before launch so families and investors can register with complete confidence.', '18+ Years', 'Land & Infra Leadership', '24+ Layouts', 'Zero-Dispute Handover', '650+ Acres', 'Master-Planned', NOW(), NOW())
 ON DUPLICATE KEY UPDATE `updated_at` = NOW();
 
+CREATE TABLE IF NOT EXISTS `policy_pages` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `slug` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `subtitle` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `effective_date` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `content` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `policy_pages_slug_unique` (`slug`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `policy_pages` (`id`, `slug`, `title`, `subtitle`, `effective_date`, `content`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, 'rera-disclosures', 'RERA Disclosures', 'Statutory disclosures, layout sanctions, and buyer transparency by Ace Infra Private Limited.', 'Updated December 2026', '<h3>1. Statutory Compliance &amp; Sanctions</h3><p>Ace Infra Private Limited develops residential plotted layouts in compliance with applicable Town Planning, NMRDA, and MahaRERA regulations. Layout sanctions, Khasra numbers, and non-agricultural (NA) conversion orders are made available for buyer inspection prior to booking.</p><h3>2. Title Due Diligence</h3><p>Every project undergoes a 30-year title search, 7/12 extract verification, and independent legal opinion. Copies of mother deeds and approved layout plans are shared at our Nagpur office and during scheduled site visits.</p><h3>3. Representations &amp; Project Details</h3><p>Layout visuals, dimensions, and infrastructure specifications on this website are indicative of planned development. Final plot dimensions, boundaries, and terms are governed strictly by the registered Agreement for Sale / Sale Deed.</p>', 1, NOW(), NOW()),
+(2, 'privacy-policy', 'Privacy Policy', 'How Ace Infra Private Limited collects, uses, and safeguards your contact and inquiry information.', 'Updated December 2026', '<h3>1. Information We Collect</h3><p>When you submit a site-visit request, brochure download inquiry, or career application on our website, we may collect your name, phone number, email address, city, and inquiry preferences.</p><h3>2. How We Use Your Information</h3><p>Your details are used solely to respond to your property or career inquiries, schedule guided site visits, share sanctioned layout documents, and coordinate bank loan assistance when requested. We never sell or rent your personal data to third-party marketers.</p><h3>3. Data Security &amp; Contact</h3><p>We implement reasonable administrative and technical safeguards to protect submitted information. To update or request deletion of your inquiry data, write to us at <a href="mailto:info@aceinfrapvtltd.com">info@aceinfrapvtltd.com</a> or call +91 84469 15896.</p>', 1, NOW(), NOW()),
+(3, 'terms-of-use', 'Terms of Use', 'Terms governing your access to and use of the Ace Infra Private Limited website.', 'Updated December 2026', '<h3>1. Acceptance of Terms</h3><p>By accessing this website, you agree to be bound by these Terms of Use and all applicable laws. If you do not agree, please discontinue use of the site.</p><h3>2. Informational Purpose</h3><p>All layout descriptions, pricing indications, connectivity timings, and visuals are provided for general informational purposes and do not constitute a binding offer or contract. Plot availability and pricing are subject to change without prior notice.</p><h3>3. Intellectual Property</h3><p>All logos, layout maps, photography, videos, and text on this website belong to Ace Infra Private Limited and may not be reproduced or redistributed without prior written consent.</p>', 1, NOW(), NOW())
+ON DUPLICATE KEY UPDATE `updated_at` = NOW();
+
 SET FOREIGN_KEY_CHECKS = 1;

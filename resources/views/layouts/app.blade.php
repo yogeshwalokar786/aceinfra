@@ -234,9 +234,22 @@
       <div class="footer-bottom">
         <span>&copy; 2026 Ace Infra Private Limited. All Rights Reserved.</span>
         <div class="footer-legal">
-          <a href="{{ route('about') }}">RERA Disclosures</a>
-          <a href="{{ route('contact') }}">Privacy Policy</a>
-          <a href="{{ route('careers') }}">Terms of Use</a>
+          @php
+            try {
+              $footerPolicies = \App\Models\PolicyPage::where('is_active', 1)->orderBy('id')->get();
+            } catch (\Throwable $e) {
+              $footerPolicies = collect();
+            }
+          @endphp
+          @if ($footerPolicies->count())
+            @foreach ($footerPolicies as $fp)
+              <a href="{{ route('policy.show', $fp->slug) }}">{{ $fp->title }}</a>
+            @endforeach
+          @else
+            <a href="{{ route('policy.show', 'rera-disclosures') }}">RERA Disclosures</a>
+            <a href="{{ route('policy.show', 'privacy-policy') }}">Privacy Policy</a>
+            <a href="{{ route('policy.show', 'terms-of-use') }}">Terms of Use</a>
+          @endif
           <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="footer-top-link">Back to Top <i class="fa-solid fa-arrow-up"></i></a>
         </div>
       </div>

@@ -7,6 +7,7 @@ use App\Http\Controllers\AdminFileManagerController;
 use App\Http\Controllers\AdminHeroSlideController;
 use App\Http\Controllers\AdminMediaController;
 use App\Http\Controllers\AdminPageHeaderController;
+use App\Http\Controllers\AdminPolicyController;
 use App\Http\Controllers\AdminProjectController;
 use App\Http\Controllers\AdminTeamController;
 use App\Http\Controllers\AdminTestimonialController;
@@ -23,6 +24,7 @@ Route::get('/careers', [PageController::class, 'careers'])->name('careers');
 Route::post('/careers/apply', [PageController::class, 'applyCareer'])->name('careers.apply');
 Route::get('/nri-corner', [PageController::class, 'nri'])->name('nri');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+Route::get('/policy/{slug}', [PageController::class, 'policy'])->name('policy.show');
 
 Route::prefix('admin')->group(function () {
     Route::get('/', fn () => redirect()->route('admin.login'));
@@ -85,6 +87,13 @@ Route::prefix('admin')->group(function () {
     Route::get('/team/{member}/edit', [AdminTeamController::class, 'edit'])->name('admin.team.edit');
     Route::put('/team/{member}', [AdminTeamController::class, 'update'])->name('admin.team.update');
     Route::delete('/team/{member}', [AdminTeamController::class, 'destroy'])->name('admin.team.destroy');
+
+    Route::get('/policies', [AdminPolicyController::class, 'index'])->name('admin.policies.index');
+    Route::get('/policies/create', [AdminPolicyController::class, 'create'])->name('admin.policies.create');
+    Route::post('/policies', [AdminPolicyController::class, 'store'])->name('admin.policies.store');
+    Route::get('/policies/{policy}/edit', [AdminPolicyController::class, 'edit'])->name('admin.policies.edit');
+    Route::put('/policies/{policy}', [AdminPolicyController::class, 'update'])->name('admin.policies.update');
+    Route::delete('/policies/{policy}', [AdminPolicyController::class, 'destroy'])->name('admin.policies.destroy');
 
     Route::get('/files', [AdminFileManagerController::class, 'index'])->name('admin.files.index');
     Route::get('/files/list', [AdminFileManagerController::class, 'list'])->name('admin.files.list');

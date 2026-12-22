@@ -438,6 +438,10 @@
         <i class="fa-solid fa-users"></i>
         <span>Team Members</span>
       </a>
+      <a href="{{ route('admin.policies.index') }}" class="adv-nav-link {{ request()->routeIs('admin.policies.*') ? 'is-active' : '' }}">
+        <i class="fa-solid fa-file-contract"></i>
+        <span>Policy Pages</span>
+      </a>
 
       <div class="adv-nav-label mt-3">Marketing &amp; Tracking</div>
       <a href="{{ route('admin.tracking.index') }}" class="adv-nav-link {{ request()->routeIs('admin.tracking.*') ? 'is-active' : '' }}">

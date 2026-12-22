@@ -223,6 +223,22 @@ class PageController extends Controller
         ]);
     }
 
+    public function policy(string $slug)
+    {
+        $policy = \App\Models\PolicyPage::where('slug', $slug)
+            ->where('is_active', 1)
+            ->firstOrFail();
+
+        $allPolicies = \App\Models\PolicyPage::where('is_active', 1)
+            ->orderBy('id')
+            ->get();
+
+        return view('pages.policy', [
+            'policy' => $policy,
+            'allPolicies' => $allPolicies,
+        ]);
+    }
+
     public function contact()
     {
         return view('pages.contact');
