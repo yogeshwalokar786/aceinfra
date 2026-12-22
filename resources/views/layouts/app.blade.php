@@ -172,7 +172,7 @@
 
         <div class="header-right-wrap">
           <a href="{{ route('acee.inclusive') }}" class="slick-btn white d-none d-sm-inline-flex">
-            <i class="fa-solid fa-mobile-screen-button"></i> Get ACEE App
+            ACEE Inclusive
           </a>
           <button type="button" class="header-icon-btn mobile-menu-trigger" id="mobileMenuBtn" aria-label="Open menu">
             <i class="fa-solid fa-bars"></i>
@@ -218,8 +218,8 @@
     </div>
 
     <div class="drawer-actions">
-      <a href="{{ route('acee.inclusive') }}" class="slick-btn gold w-100 justify-content-between">
-        Get ACEE App <i class="fa-solid fa-mobile-screen-button"></i>
+      <a href="{{ route('acee.inclusive') }}" class="slick-btn gold w-100 justify-content-center">
+        ACEE Inclusive
       </a>
       <a href="tel:{{ $siteTel }}" class="slick-btn white w-100 justify-content-between">
         Call {{ $sitePhone }} <i class="fa-solid fa-phone"></i>
