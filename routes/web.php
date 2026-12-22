@@ -9,6 +9,7 @@ use App\Http\Controllers\AdminMediaController;
 use App\Http\Controllers\AdminPageHeaderController;
 use App\Http\Controllers\AdminPolicyController;
 use App\Http\Controllers\AdminProjectController;
+use App\Http\Controllers\AdminSettingsController;
 use App\Http\Controllers\AdminTeamController;
 use App\Http\Controllers\AdminTestimonialController;
 use App\Http\Controllers\AdminTrackingController;
@@ -94,6 +95,9 @@ Route::prefix('admin')->group(function () {
     Route::get('/policies/{policy}/edit', [AdminPolicyController::class, 'edit'])->name('admin.policies.edit');
     Route::put('/policies/{policy}', [AdminPolicyController::class, 'update'])->name('admin.policies.update');
     Route::delete('/policies/{policy}', [AdminPolicyController::class, 'destroy'])->name('admin.policies.destroy');
+
+    Route::get('/settings', [AdminSettingsController::class, 'index'])->name('admin.settings.index');
+    Route::put('/settings', [AdminSettingsController::class, 'update'])->name('admin.settings.update');
 
     Route::get('/files', [AdminFileManagerController::class, 'index'])->name('admin.files.index');
     Route::get('/files/list', [AdminFileManagerController::class, 'list'])->name('admin.files.list');

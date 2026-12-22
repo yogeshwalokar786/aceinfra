@@ -1,10 +1,39 @@
+@php
+  $site = \App\Models\SiteSetting::current();
+  $siteName = $site->site_name ?? 'Ace Infra Private Limited';
+  $headerLogo = asset($site->header_logo ?? 'assets/img/Ace-logo.webp');
+  $footerLogo = asset($site->footer_logo ?? 'assets/img/Ace-logo.webp');
+  $sitePhone = $site->phone ?? '+91 84469 15896';
+  $siteTel = preg_replace('/[^+\d]/', '', $sitePhone) ?: '+918446915896';
+  $siteWa = preg_replace('/\D/', '', $site->whatsapp ?? '918446915896') ?: '918446915896';
+  $siteEmail = $site->email ?? 'aceeinfrapvtltd@gmail.com';
+  $siteAddress = $site->office_address ?? 'Plot No. 57A, Navjeevan Colony, Wardha Road, Nagpur - 440015';
+  $siteHours = $site->office_hours ?? 'Mon – Sun · 9:30 AM – 7:00 PM';
+  $siteAbout = $site->footer_about ?? 'Ace Infra Private Limited develops MahaRERA-sanctioned residential and commercial plotted layouts engineered for clear titles and lasting value.';
+  $siteReraNote = $site->footer_rera_note ?? 'MahaRERA & NMRDA Compliant Developments';
+  $siteCopyright = $site->footer_copyright ?? '© 2026 Ace Infra Private Limited. All Rights Reserved.';
+
+  $routeKey = request()->route()?->getName() ?? '';
+  $pageSeo = ($site && $routeKey && !request()->routeIs('project.details')) ? $site->seoFor($routeKey) : [];
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="@yield('meta_description', 'Ace Infra Private Limited — MahaRERA-approved plotted developments and land infrastructure in Nagpur.')" />
-  <title>@yield('title', 'Ace Infra Private Limited — Plotted Layouts & Land Development')</title>
+  <meta name="description" content="{{ !empty($pageSeo['meta_description']) ? $pageSeo['meta_description'] : View::yieldContent('meta_description', 'Ace Infra Private Limited — MahaRERA-approved plotted developments and land infrastructure in Nagpur.') }}" />
+  <title>{{ !empty($pageSeo['meta_title']) ? $pageSeo['meta_title'] : View::yieldContent('title', $siteName . ' — Plotted Layouts & Land Development') }}</title>
+  @if (!empty($pageSeo['meta_keywords']))
+    <meta name="keywords" content="{{ $pageSeo['meta_keywords'] }}" />
+  @endif
+  @if (!empty($pageSeo['og_image']))
+    <meta property="og:title" content="{{ !empty($pageSeo['meta_title']) ? $pageSeo['meta_title'] : View::yieldContent('title', $siteName) }}" />
+    <meta property="og:description" content="{{ !empty($pageSeo['meta_description']) ? $pageSeo['meta_description'] : View::yieldContent('meta_description', '') }}" />
+    <meta property="og:image" content="{{ asset($pageSeo['og_image']) }}" />
+  @endif
+  @if (!empty($site?->favicon))
+    <link rel="icon" href="{{ asset($site->favicon) }}" />
+  @endif
   @stack('head_seo')
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -78,26 +107,28 @@
     @endif
   @endif
 
-  <!-- Site Preloader -->
-  <div id="pageLoader" class="site-loader" aria-hidden="true">
-    <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra" class="site-loader-logo" width="260" height="87" />
-  </div>
-  <script>
-    (function(){
-      var hide=function(){var l=document.getElementById('pageLoader');if(l)l.classList.add('is-hidden');};
-      if(document.readyState==='complete'||document.readyState==='interactive'){setTimeout(hide,220);}
-      else{document.addEventListener('DOMContentLoaded',function(){setTimeout(hide,220);});}
-      window.addEventListener('pageshow',hide);
-      setTimeout(hide,750);
-    })();
-  </script>
+  @if ($site->preloader_active ?? true)
+    <!-- Site Preloader -->
+    <div id="pageLoader" class="site-loader" aria-hidden="true">
+      <img src="{{ $headerLogo }}" alt="{{ $siteName }}" class="site-loader-logo" width="260" height="87" />
+    </div>
+    <script>
+      (function(){
+        var hide=function(){var l=document.getElementById('pageLoader');if(l)l.classList.add('is-hidden');};
+        if(document.readyState==='complete'||document.readyState==='interactive'){setTimeout(hide,220);}
+        else{document.addEventListener('DOMContentLoaded',function(){setTimeout(hide,220);});}
+        window.addEventListener('pageshow',hide);
+        setTimeout(hide,750);
+      })();
+    </script>
+  @endif
 
   <!-- Header -->
   <header class="header {{ (!request()->routeIs('home') || (isset($heroSlides) && $heroSlides->isEmpty())) ? 'is-sticky' : '' }}" id="mainHeader">
     <div class="container">
       <div class="primary-header-inner">
         <a href="{{ route('home') }}" class="brand-logo">
-          <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra Private Limited" class="brand-logo-img" width="246" height="82" decoding="async" />
+          <img src="{{ $headerLogo }}" alt="{{ $siteName }}" class="brand-logo-img" width="246" height="82" decoding="async" />
         </a>
 
         <nav class="header-menu-wrap" aria-label="Primary Navigation">
@@ -128,7 +159,7 @@
   <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
     <div class="drawer-head">
       <a href="{{ route('home') }}" class="brand-logo">
-        <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra Private Limited" class="brand-logo-img" width="204" height="68" loading="lazy" decoding="async" />
+        <img src="{{ $headerLogo }}" alt="{{ $siteName }}" class="brand-logo-img" width="204" height="68" loading="lazy" decoding="async" />
       </a>
       <button type="button" class="header-icon-btn" id="drawerCloseBtn" aria-label="Close menu">
         <i class="fa-solid fa-xmark"></i>
@@ -162,17 +193,18 @@
       <a href="{{ route('contact') }}" class="slick-btn gold w-100 justify-content-between">
         Book Site Visit <i class="fa-solid fa-arrow-right"></i>
       </a>
-      <a href="tel:+918446915896" class="slick-btn white w-100 justify-content-between">
-        Call +91 84469 15896 <i class="fa-solid fa-phone"></i>
+      <a href="tel:{{ $siteTel }}" class="slick-btn white w-100 justify-content-between">
+        Call {{ $sitePhone }} <i class="fa-solid fa-phone"></i>
       </a>
     </div>
 
     <div class="drawer-foot">
-      <a href="mailto:aceeinfrapvtltd@gmail.com" class="drawer-mail">aceeinfrapvtltd@gmail.com</a>
+      <a href="mailto:{{ $siteEmail }}" class="drawer-mail">{{ $siteEmail }}</a>
       <div class="drawer-socials">
-        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        @if (!empty($site?->instagram_url))<a href="{{ $site->instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>@endif
+        @if (!empty($site?->linkedin_url))<a href="{{ $site->linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>@endif
+        @if (!empty($site?->youtube_url))<a href="{{ $site->youtube_url }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>@endif
+        @if (!empty($site?->facebook_url))<a href="{{ $site->facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>@endif
       </div>
     </div>
   </aside>
@@ -185,14 +217,14 @@
       <div class="row gx-lg-5 gy-4 align-items-start">
         <div class="col-12 col-lg-4 col-md-6">
           <a href="{{ route('home') }}" class="brand-logo mb-3">
-            <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra Private Limited" class="footer-logo-img" width="228" height="76" loading="lazy" decoding="async" />
+            <img src="{{ $footerLogo }}" alt="{{ $siteName }}" class="footer-logo-img" width="228" height="76" loading="lazy" decoding="async" />
           </a>
-          <p class="footer-desc">Ace Infra Private Limited develops MahaRERA-sanctioned residential and commercial plotted layouts engineered for clear titles and lasting value.</p>
+          <p class="footer-desc">{{ $siteAbout }}</p>
           <div class="footer-office-box">
             <i class="fa-solid fa-location-dot"></i>
-            <span>Plot No. 57A, Navjeevan Colony, Wardha Road, Nagpur - 440015</span>
+            <span>{{ $siteAddress }}</span>
           </div>
-          <div class="footer-rera-note">MahaRERA &amp; NMRDA Compliant Developments</div>
+          <div class="footer-rera-note">{{ $siteReraNote }}</div>
         </div>
 
         <div class="col-6 col-lg-2 col-md-6">
@@ -219,20 +251,21 @@
 
         <div class="col-12 col-lg-3 col-md-6" id="contact">
           <h3 class="footer-col-title">Advisory Desk</h3>
-          <a class="footer-contact-line" href="tel:+918446915896">+91 84469 15896</a>
-          <a class="footer-contact-line" href="mailto:aceeinfrapvtltd@gmail.com">aceeinfrapvtltd@gmail.com</a>
-          <div class="footer-hours">Mon – Sun &middot; 9:30 AM – 7:00 PM</div>
+          <a class="footer-contact-line" href="tel:{{ $siteTel }}">{{ $sitePhone }}</a>
+          <a class="footer-contact-line" href="mailto:{{ $siteEmail }}">{{ $siteEmail }}</a>
+          <div class="footer-hours">{{ $siteHours }}</div>
           <div class="footer-socials">
-            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-            <a href="https://wa.me/918446915896" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            @if (!empty($site?->instagram_url))<a href="{{ $site->instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>@endif
+            @if (!empty($site?->linkedin_url))<a href="{{ $site->linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>@endif
+            @if (!empty($site?->youtube_url))<a href="{{ $site->youtube_url }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>@endif
+            @if (!empty($site?->facebook_url))<a href="{{ $site->facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>@endif
+            <a href="https://wa.me/{{ $siteWa }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 Ace Infra Private Limited. All Rights Reserved.</span>
+        <span>{{ $siteCopyright }}</span>
         <div class="footer-legal">
           @php
             try {
@@ -260,12 +293,12 @@
 
   <!-- Floating Call & WhatsApp Widget -->
   <div class="floating-contact-widget" aria-label="Quick Contact">
-    <a href="tel:+918446915896" class="fcw-btn fcw-call" aria-label="Call +91 84469 15896">
+    <a href="tel:{{ $siteTel }}" class="fcw-btn fcw-call" aria-label="Call {{ $sitePhone }}">
       <i class="fa-solid fa-phone"></i>
-      <span class="fcw-tooltip">Call +91 84469 15896</span>
+      <span class="fcw-tooltip">Call {{ $sitePhone }}</span>
     </a>
     <a
-      href="https://wa.me/918446915896?text=Hello%20Ace%20Infra%2C%20I%20would%20like%20details%20about%20your%20plotted%20layouts."
+      href="https://wa.me/{{ $siteWa }}?text=Hello%20Ace%20Infra%2C%20I%20would%20like%20details%20about%20your%20plotted%20layouts."
       target="_blank"
       rel="noopener noreferrer"
       class="fcw-btn fcw-whatsapp"

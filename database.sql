@@ -589,4 +589,42 @@ INSERT INTO `policy_pages` (`id`, `slug`, `title`, `subtitle`, `effective_date`,
 (3, 'terms-of-use', 'Terms of Use', 'Terms governing your access to and use of the Ace Infra Private Limited website.', 'Updated December 2026', '<h3>1. Acceptance of Terms</h3><p>By accessing this website, you agree to be bound by these Terms of Use and all applicable laws. If you do not agree, please discontinue use of the site.</p><h3>2. Informational Purpose</h3><p>All layout descriptions, pricing indications, connectivity timings, and visuals are provided for general informational purposes and do not constitute a binding offer or contract. Plot availability and pricing are subject to change without prior notice.</p><h3>3. Intellectual Property</h3><p>All logos, layout maps, photography, videos, and text on this website belong to Ace Infra Private Limited and may not be reproduced or redistributed without prior written consent.</p>', 1, NOW(), NOW())
 ON DUPLICATE KEY UPDATE `updated_at` = NOW();
 
+CREATE TABLE IF NOT EXISTS `site_settings` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `site_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Ace Infra Private Limited',
+  `header_logo` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT 'assets/img/Ace-logo.webp',
+  `footer_logo` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT 'assets/img/Ace-logo.webp',
+  `favicon` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `preloader_active` tinyint(1) NOT NULL DEFAULT 1,
+  `footer_about` text COLLATE utf8mb4_unicode_ci,
+  `footer_rera_note` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `footer_copyright` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `phone` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT '+91 84469 15896',
+  `whatsapp` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT '918446915896',
+  `email` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT 'aceeinfrapvtltd@gmail.com',
+  `nri_email` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT 'aceeinfrapvtltd@gmail.com',
+  `office_address` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `office_hours` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `office_lat` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT '21.114222',
+  `office_lng` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT '79.073417',
+  `contact_eyebrow` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `contact_heading` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `contact_intro` text COLLATE utf8mb4_unicode_ci,
+  `direct_eyebrow` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `direct_heading` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `direct_intro` text COLLATE utf8mb4_unicode_ci,
+  `instagram_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `linkedin_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `youtube_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `facebook_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `pages_seo` longtext COLLATE utf8mb4_unicode_ci,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `site_settings` (`id`, `site_name`, `header_logo`, `footer_logo`, `preloader_active`, `footer_about`, `footer_rera_note`, `footer_copyright`, `phone`, `whatsapp`, `email`, `nri_email`, `office_address`, `office_hours`, `office_lat`, `office_lng`, `contact_eyebrow`, `contact_heading`, `contact_intro`, `direct_eyebrow`, `direct_heading`, `direct_intro`, `created_at`, `updated_at`) VALUES
+(1, 'Ace Infra Private Limited', 'assets/img/Ace-logo.webp', 'assets/img/Ace-logo.webp', 1, 'Ace Infra Private Limited develops MahaRERA-sanctioned residential and commercial plotted layouts engineered for clear titles and lasting value.', 'MahaRERA & NMRDA Compliant Developments', '© 2026 Ace Infra Private Limited. All Rights Reserved.', '+91 84469 15896', '918446915896', 'aceeinfrapvtltd@gmail.com', 'aceeinfrapvtltd@gmail.com', 'Plot No. 57A, Navjeevan Colony, Wardha Road, Nagpur - 440015', 'Mon – Sun · 9:30 AM – 7:00 PM', '21.114222', '79.073417', 'Corporate Headquarters', 'Ace Infra Private Limited', 'Visit our Nagpur office for one-on-one consultations, title verification reviews, and complimentary chauffeured site tours.', 'Direct Assistance', 'Schedule a visit <span>without waiting</span>', 'We believe in instant human connection. Skip lengthy web forms—reach our property advisors directly for live plot availability, legal title papers, and site visit pickups.', NOW(), NOW())
+ON DUPLICATE KEY UPDATE `updated_at` = NOW();
+
 SET FOREIGN_KEY_CHECKS = 1;

@@ -464,6 +464,10 @@
         <i class="fa-regular fa-images"></i>
         <span>File Manager</span>
       </a>
+      <a href="{{ route('admin.settings.index') }}" class="adv-nav-link {{ request()->routeIs('admin.settings.*') ? 'is-active' : '' }}">
+        <i class="fa-solid fa-sliders"></i>
+        <span>Site Settings</span>
+      </a>
       <a href="{{ route('admin.profile') }}" class="adv-nav-link {{ request()->routeIs('admin.profile*') ? 'is-active' : '' }}">
         <i class="fa-solid fa-user-gear"></i>
         <span>Profile &amp; Password</span>
