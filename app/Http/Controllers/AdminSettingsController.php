@@ -71,7 +71,12 @@ class AdminSettingsController extends Controller
                 'meta_title' => trim((string) ($row['meta_title'] ?? '')) ?: null,
                 'meta_description' => trim((string) ($row['meta_description'] ?? '')) ?: null,
                 'meta_keywords' => trim((string) ($row['meta_keywords'] ?? '')) ?: null,
+                'meta_robots' => trim((string) ($row['meta_robots'] ?? '')) ?: 'index, follow',
+                'canonical_url' => trim((string) ($row['canonical_url'] ?? '')) ?: null,
+                'og_title' => trim((string) ($row['og_title'] ?? '')) ?: null,
+                'og_description' => trim((string) ($row['og_description'] ?? '')) ?: null,
                 'og_image' => trim((string) ($row['og_image'] ?? '')) ?: null,
+                'schema_json' => trim((string) ($row['schema_json'] ?? '')) ?: null,
             ];
         }
 

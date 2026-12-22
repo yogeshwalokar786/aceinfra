@@ -465,7 +465,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // 12. Contact Page Custom Branded Office Map (No GMB / No API Key)
   const mapEl = document.getElementById("aceOfficeMap");
   if (mapEl && typeof L !== "undefined") {
-    const coords = [21.114222, 79.073417];
+    const lat = parseFloat(mapEl.dataset.lat) || 21.114222;
+    const lng = parseFloat(mapEl.dataset.lng) || 79.073417;
+    const officeName = mapEl.dataset.name || "Ace Infra Private Limited";
+    const officeAddr = mapEl.dataset.address || "Plot No. 57A, Navjeevan Colony, Wardha Road, Nagpur - 440015";
+    const coords = [lat, lng];
     const map = L.map("aceOfficeMap", {
       center: coords,
       zoom: 16,
@@ -489,9 +493,9 @@ document.addEventListener("DOMContentLoaded", () => {
     marker
       .bindPopup(
         '<div style="font-family: Plus Jakarta Sans, sans-serif; min-width: 210px;">' +
-          '<strong style="color:#0b111e; font-size:14px; display:block; margin-bottom:4px;">Ace Infra Private Limited</strong>' +
-          '<span style="color:#5c5e63; font-size:12px; display:block; line-height:1.45; margin-bottom:8px;">Plot No. 57A, Navjeevan Colony,<br>Wardha Road, Nagpur - 440015</span>' +
-          '<a href="https://maps.google.com/?q=21.114222,79.073417" target="_blank" rel="noopener" style="color:#b38945; font-weight:700; font-size:12px;">Open Directions &rarr;</a>' +
+          '<strong style="color:#0b111e; font-size:14px; display:block; margin-bottom:4px;">' + officeName + '</strong>' +
+          '<span style="color:#5c5e63; font-size:12px; display:block; line-height:1.45; margin-bottom:8px;">' + officeAddr + '</span>' +
+          '<a href="https://maps.google.com/?q=' + lat + ',' + lng + '" target="_blank" rel="noopener" style="color:#b38945; font-weight:700; font-size:12px;">Open Directions &rarr;</a>' +
         "</div>"
       )
       .openPopup();

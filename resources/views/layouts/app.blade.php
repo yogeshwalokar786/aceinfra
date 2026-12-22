@@ -21,15 +21,43 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="{{ !empty($pageSeo['meta_description']) ? $pageSeo['meta_description'] : View::yieldContent('meta_description', 'Ace Infra Private Limited — MahaRERA-approved plotted developments and land infrastructure in Nagpur.') }}" />
-  <title>{{ !empty($pageSeo['meta_title']) ? $pageSeo['meta_title'] : View::yieldContent('title', $siteName . ' — Plotted Layouts & Land Development') }}</title>
-  @if (!empty($pageSeo['meta_keywords']))
-    <meta name="keywords" content="{{ $pageSeo['meta_keywords'] }}" />
-  @endif
-  @if (!empty($pageSeo['og_image']))
-    <meta property="og:title" content="{{ !empty($pageSeo['meta_title']) ? $pageSeo['meta_title'] : View::yieldContent('title', $siteName) }}" />
-    <meta property="og:description" content="{{ !empty($pageSeo['meta_description']) ? $pageSeo['meta_description'] : View::yieldContent('meta_description', '') }}" />
-    <meta property="og:image" content="{{ asset($pageSeo['og_image']) }}" />
+  @php
+    $resolvedTitle = !empty($pageSeo['meta_title']) ? $pageSeo['meta_title'] : View::yieldContent('title', $siteName . ' — Plotted Layouts & Land Development');
+    $resolvedDesc = !empty($pageSeo['meta_description']) ? $pageSeo['meta_description'] : View::yieldContent('meta_description', 'Ace Infra Private Limited — MahaRERA-approved plotted developments and land infrastructure in Nagpur.');
+  @endphp
+  <meta name="description" content="{{ $resolvedDesc }}" />
+  <title>{{ $resolvedTitle }}</title>
+  @if (!request()->routeIs('project.details'))
+    @if (!empty($pageSeo['meta_robots']))
+      <meta name="robots" content="{{ $pageSeo['meta_robots'] }}" />
+    @endif
+    @if (!empty($pageSeo['meta_keywords']))
+      <meta name="keywords" content="{{ $pageSeo['meta_keywords'] }}" />
+    @endif
+    <link rel="canonical" href="{{ !empty($pageSeo['canonical_url']) ? $pageSeo['canonical_url'] : url()->current() }}" />
+    @if (!empty($pageSeo['og_title']) || !empty($pageSeo['og_description']) || !empty($pageSeo['og_image']) || !empty($pageSeo['meta_title']))
+      @php
+        $ogT = !empty($pageSeo['og_title']) ? $pageSeo['og_title'] : $resolvedTitle;
+        $ogD = !empty($pageSeo['og_description']) ? $pageSeo['og_description'] : $resolvedDesc;
+        $ogU = !empty($pageSeo['canonical_url']) ? $pageSeo['canonical_url'] : url()->current();
+      @endphp
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content="{{ $ogU }}" />
+      <meta property="og:title" content="{{ $ogT }}" />
+      <meta property="og:description" content="{{ $ogD }}" />
+      @if (!empty($pageSeo['og_image']))
+        <meta property="og:image" content="{{ asset($pageSeo['og_image']) }}" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content="{{ asset($pageSeo['og_image']) }}" />
+      @else
+        <meta name="twitter:card" content="summary" />
+      @endif
+      <meta name="twitter:title" content="{{ $ogT }}" />
+      <meta name="twitter:description" content="{{ $ogD }}" />
+    @endif
+    @if (!empty($pageSeo['schema_json']))
+      <script type="application/ld+json">{!! $pageSeo['schema_json'] !!}</script>
+    @endif
   @endif
   @if (!empty($site?->favicon))
     <link rel="icon" href="{{ asset($site->favicon) }}" />

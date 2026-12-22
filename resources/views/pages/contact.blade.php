@@ -190,7 +190,7 @@
       </div>
 
       <div class="map-frame-wrap">
-        <div id="aceOfficeMap" class="contact-leaflet-map" data-lat="{{ $cLat }}" data-lng="{{ $cLng }}" aria-label="{{ $cName }} Office Map"></div>
+        <div id="aceOfficeMap" class="contact-leaflet-map" data-lat="{{ $cLat }}" data-lng="{{ $cLng }}" data-name="{{ $cName }}" data-address="{{ $cAddress }}" aria-label="{{ $cName }} Office Map"></div>
         <div class="map-floating-card">
           <div class="map-card-badge"><i class="fa-solid fa-building"></i> Head Office</div>
           <h4>{{ $cName }}</h4>
