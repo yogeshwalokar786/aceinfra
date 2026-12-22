@@ -359,12 +359,15 @@ INSERT INTO `careers` (`id`, `title`, `department`, `department_label`, `descrip
 (6, 'Land Acquisition Manager', 'acquisition', 'Land Acquisition', 'Identify high-growth urban land parcels, evaluate zoning norms, and structure joint development terms.', 'Full-Time', 'Nagpur', '6+ Years Exp', 'land acquisition manager joint development nagpur', 1, 6, NOW(), NOW())
 ON DUPLICATE KEY UPDATE `department` = VALUES(`department`), `department_label` = VALUES(`department_label`), `description` = VALUES(`description`), `location` = VALUES(`location`), `experience` = VALUES(`experience`), `search_keywords` = VALUES(`search_keywords`), `is_active` = VALUES(`is_active`), `sort_order` = VALUES(`sort_order`), `updated_at` = NOW();
 
-INSERT INTO `team_members` (`id`, `name`, `role`, `bio`, `photo`, `sort_order`, `created_at`, `updated_at`) VALUES
-(1, 'Mr. Mahesh Balpande', 'Managing Director', '18+ years spearheading land acquisition, township planning, and statutory governance.', 'assets/img/director-placeholder.svg', 1, NOW(), NOW()),
-(2, 'Arjun Kulkarni', 'Head of Civil Engineering', 'Oversees 40ft & 60ft RCC roads, underground power grids, and STP infrastructure.', 'assets/img/director-placeholder.svg', 2, NOW(), NOW()),
-(3, 'Priya Deshmukh', 'VP — Legal & RERA', 'Leads 30-year parent-deed audits, NMRDA/MahaRERA approvals, and bank empanelment.', 'assets/img/director-placeholder.svg', 3, NOW(), NOW()),
-(4, 'Rohan Sharma', 'Director — Advisory', 'Guides plot buyers and NRI investors on corridor appreciation and site selection.', 'assets/img/director-placeholder.svg', 4, NOW(), NOW())
-ON DUPLICATE KEY UPDATE `role` = VALUES(`role`), `bio` = VALUES(`bio`), `photo` = VALUES(`photo`), `sort_order` = VALUES(`sort_order`), `updated_at` = NOW();
+INSERT INTO `team_members` (`id`, `name`, `role`, `education`, `bio`, `photo`, `is_active`, `sort_order`, `created_at`, `updated_at`) VALUES
+(1, 'Mr. Mahesh Balpande', 'Managing Director', 'B.E. Civil, MBA', '18+ years spearheading land acquisition, township planning, and statutory governance.', 'assets/img/director-placeholder.svg', 1, 1, NOW(), NOW()),
+(2, 'Arjun Kulkarni', 'Head of Civil Engineering', 'M.Tech Structural Engineering', 'Oversees 40ft & 60ft RCC roads, underground power grids, and STP infrastructure.', 'assets/img/director-placeholder.svg', 1, 2, NOW(), NOW()),
+(3, 'Priya Deshmukh', 'VP — Legal & RERA', 'B.Com, LL.B (Real Estate Law)', 'Leads 30-year parent-deed audits, NMRDA/MahaRERA approvals, and bank empanelment.', 'assets/img/director-placeholder.svg', 1, 3, NOW(), NOW()),
+(4, 'Rohan Sharma', 'Director — Advisory', 'MBA Finance & Real Estate', 'Guides plot buyers and NRI investors on corridor appreciation and site selection.', 'assets/img/director-placeholder.svg', 1, 4, NOW(), NOW()),
+(5, 'Sneha Joshi', 'Chief Urban Planner', 'B.Arch, M.Plan (Urban Design)', 'Designs Town Planning compliant layout master plans, green belts, and road networks.', 'assets/img/director-placeholder.svg', 1, 5, NOW(), NOW()),
+(6, 'Vikram Patil', 'Head of Land Acquisition', 'MBA Operations', 'Evaluates growth corridors around Butibori, MIHAN, and Samruddhi Expressway.', 'assets/img/director-placeholder.svg', 1, 6, NOW(), NOW()),
+(7, 'Neha Choudhary', 'Head — Client Relations', 'BBA, PGDM Marketing', 'Manages buyer onboarding, bank loan disbursements, and sub-registrar handover.', 'assets/img/director-placeholder.svg', 1, 7, NOW(), NOW())
+ON DUPLICATE KEY UPDATE `role` = VALUES(`role`), `education` = VALUES(`education`), `bio` = VALUES(`bio`), `photo` = VALUES(`photo`), `is_active` = VALUES(`is_active`), `sort_order` = VALUES(`sort_order`), `updated_at` = NOW();
 
 INSERT INTO `faqs` (`id`, `question`, `answer`, `sort_order`, `created_at`, `updated_at`) VALUES
 (1, 'Are all Ace Infra layouts MahaRERA and NMRDA approved?', 'Yes. Every active township developed by Ace Infra Private Limited carries valid MahaRERA registration along with statutory NMRDA layout sanction and NA conversion orders.', 1, NOW(), NOW()),

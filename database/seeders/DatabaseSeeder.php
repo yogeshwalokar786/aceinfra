@@ -71,10 +71,13 @@ class DatabaseSeeder extends Seeder
         }
 
         $team = [
-            ['name' => 'Mr. Mahesh Balpande', 'role' => 'Managing Director', 'bio' => '18+ years spearheading land acquisition, township planning, and statutory governance.', 'sort_order' => 1],
-            ['name' => 'Arjun Kulkarni', 'role' => 'Head of Civil Engineering', 'bio' => 'Oversees 40ft & 60ft RCC roads, underground power grids, and STP infrastructure.', 'sort_order' => 2],
-            ['name' => 'Priya Deshmukh', 'role' => 'VP — Legal & RERA', 'bio' => 'Leads 30-year parent-deed audits, NMRDA/MahaRERA approvals, and bank empanelment.', 'sort_order' => 3],
-            ['name' => 'Rohan Sharma', 'role' => 'Director — Advisory', 'bio' => 'Guides plot buyers and NRI investors on corridor appreciation and site selection.', 'sort_order' => 4],
+            ['name' => 'Mr. Mahesh Balpande', 'role' => 'Managing Director', 'education' => 'B.E. Civil, MBA', 'bio' => '18+ years spearheading land acquisition, township planning, and statutory governance.', 'is_active' => 1, 'sort_order' => 1],
+            ['name' => 'Arjun Kulkarni', 'role' => 'Head of Civil Engineering', 'education' => 'M.Tech Structural Engineering', 'bio' => 'Oversees 40ft & 60ft RCC roads, underground power grids, and STP infrastructure.', 'is_active' => 1, 'sort_order' => 2],
+            ['name' => 'Priya Deshmukh', 'role' => 'VP — Legal & RERA', 'education' => 'B.Com, LL.B (Real Estate Law)', 'bio' => 'Leads 30-year parent-deed audits, NMRDA/MahaRERA approvals, and bank empanelment.', 'is_active' => 1, 'sort_order' => 3],
+            ['name' => 'Rohan Sharma', 'role' => 'Director — Advisory', 'education' => 'MBA Finance & Real Estate', 'bio' => 'Guides plot buyers and NRI investors on corridor appreciation and site selection.', 'is_active' => 1, 'sort_order' => 4],
+            ['name' => 'Sneha Joshi', 'role' => 'Chief Urban Planner', 'education' => 'B.Arch, M.Plan (Urban Design)', 'bio' => 'Designs Town Planning compliant layout master plans, green belts, and road networks.', 'is_active' => 1, 'sort_order' => 5],
+            ['name' => 'Vikram Patil', 'role' => 'Head of Land Acquisition', 'education' => 'MBA Operations', 'bio' => 'Evaluates growth corridors around Butibori, MIHAN, and Samruddhi Expressway.', 'is_active' => 1, 'sort_order' => 6],
+            ['name' => 'Neha Choudhary', 'role' => 'Head — Client Relations', 'education' => 'BBA, PGDM Marketing', 'bio' => 'Manages buyer onboarding, bank loan disbursements, and sub-registrar handover.', 'is_active' => 1, 'sort_order' => 7],
         ];
         foreach ($team as $item) {
             TeamMember::updateOrCreate(['name' => $item['name']], $item);
