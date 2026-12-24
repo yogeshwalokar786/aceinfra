@@ -56,7 +56,48 @@ class AdminAuthController extends Controller
             return redirect()->route('admin.login');
         }
 
-        return view('admin.dashboard');
+        $safeCount = function (callable $fn, int $default = 0): int {
+            try {
+                return (int) $fn();
+            } catch (\Throwable $e) {
+                return $default;
+            }
+        };
+
+        $safeList = function (callable $fn) {
+            try {
+                return $fn();
+            } catch (\Throwable $e) {
+                return collect();
+            }
+        };
+
+        $stats = [
+            'projects_total' => $safeCount(fn () => \App\Models\Project::count()),
+            'projects_ongoing' => $safeCount(fn () => \App\Models\Project::where('status', 'like', '%ongoing%')->orWhere('status', 'like', '%current%')->count()),
+            'careers_total' => $safeCount(fn () => \App\Models\Career::count()),
+            'careers_active' => $safeCount(fn () => \App\Models\Career::where('is_active', 1)->count()),
+            'applications_total' => $safeCount(fn () => \App\Models\CareerApplication::count()),
+            'applications_new' => $safeCount(fn () => \App\Models\CareerApplication::whereIn('status', ['new', 'pending', 'New'])->count()),
+            'media_total' => $safeCount(fn () => \App\Models\PressClipping::count()),
+            'team_total' => $safeCount(fn () => \App\Models\TeamMember::count()),
+            'hero_active' => $safeCount(fn () => \App\Models\HeroSlide::where('is_active', 1)->count()),
+            'testimonials_total' => $safeCount(fn () => \App\Models\Testimonial::where('is_active', 1)->count()),
+            'brands_total' => $safeCount(fn () => \App\Models\BrandLogo::where('is_active', 1)->count()),
+            'policies_total' => $safeCount(fn () => \App\Models\PolicyPage::count()),
+        ];
+
+        $recentProjects = $safeList(fn () => \App\Models\Project::orderByDesc('updated_at')->limit(5)->get(['id', 'slug', 'name', 'category', 'status', 'location', 'updated_at']));
+        $recentApplications = $safeList(fn () => \App\Models\CareerApplication::orderByDesc('created_at')->limit(5)->get(['id', 'full_name', 'role_title', 'phone', 'email', 'status', 'created_at']));
+
+        $trackingEnabled = false;
+        try {
+            $trackingEnabled = (bool) (\App\Models\TrackingSetting::first()?->master_enabled ?? false);
+        } catch (\Throwable $e) {
+            $trackingEnabled = false;
+        }
+
+        return view('admin.dashboard', compact('stats', 'recentProjects', 'recentApplications', 'trackingEnabled'));
     }
 
     public function profile(Request $request)
