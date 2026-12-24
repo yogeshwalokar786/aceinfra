@@ -13,7 +13,7 @@ class AdminAceeInclusiveController extends Controller
             return redirect()->route('admin.login');
         }
 
-        $ai = AceeInclusiveSetting::first() ?? new AceeInclusiveSetting();
+        $ai = AceeInclusiveSetting::current() ?? new AceeInclusiveSetting();
 
         return view('admin.acee-inclusive', compact('ai'));
     }

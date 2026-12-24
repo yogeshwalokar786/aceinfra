@@ -99,7 +99,7 @@
         <p class="small mb-0" style="color:#94a3b8;">Manage all 7 sections of the ACEE Inclusive page — The Gap, ACEE ID Passport, 5-Stage Journey, App Features, Trust, Roles, Promise &amp; Download CTA.</p>
       </div>
       <div class="d-flex gap-2">
-        <a href="{{ route('acee-inclusive') }}" target="_blank" class="adv-btn-ghost text-decoration-none" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.16);">
+        <a href="{{ route('acee.inclusive') }}" target="_blank" class="adv-btn-ghost text-decoration-none" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.16);">
           <i class="fa-solid fa-arrow-up-right-from-square"></i> View Live
         </a>
         <button type="submit" class="adv-btn-gold">
