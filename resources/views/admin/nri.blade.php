@@ -45,8 +45,7 @@
     <div class="adv-hero d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
       <div>
         <div class="adv-eyebrow mb-1">Global Investment Desk</div>
-        <h1 class="h4 fw-bold text-white mb-1">NRI Corner Content</h1>
-        <p class="small mb-0" style="color:#94a3b8;">Manage NRI advantage cards, remote execution steps, Maharashtra IGR/GRAS online registry timeline, and checklist.</p>
+        <h1 class="h4 fw-bold text-white mb-0">NRI Corner Content</h1>
       </div>
       <div class="d-flex gap-2">
         <a href="{{ route('nri') }}" target="_blank" class="adv-btn-ghost text-decoration-none" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.16);">

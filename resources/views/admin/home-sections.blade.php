@@ -43,8 +43,7 @@
     <div class="adv-hero d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
       <div>
         <div class="adv-eyebrow mb-1">Homepage Builder</div>
-        <h1 class="h4 fw-bold text-white mb-1">Home Page Sections</h1>
-        <p class="small mb-0" style="color:#94a3b8;">Manage Capabilities, Mobile App Download, Track Record Counters, Buying Process, Walkthrough Banner &amp; Approvals.</p>
+        <h1 class="h4 fw-bold text-white mb-0">Home Page Sections</h1>
       </div>
       <div class="d-flex gap-2">
         <a href="{{ route('home') }}" target="_blank" class="adv-btn-ghost text-decoration-none" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.16);">

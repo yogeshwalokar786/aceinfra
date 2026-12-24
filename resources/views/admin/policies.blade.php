@@ -6,8 +6,7 @@
 @section('content')
   <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
     <div>
-      <h1 class="h4 fw-bold mb-1">Policy &amp; Legal Pages</h1>
-      <p class="text-secondary small mb-0">Manage RERA Disclosures, Privacy Policy, Terms of Use, and custom legal pages shown in the website footer.</p>
+      <h1 class="h4 fw-bold mb-0">Policy &amp; Legal Pages</h1>
     </div>
     <a href="{{ route('admin.policies.create') }}" class="adv-btn-gold text-decoration-none">
       <i class="fa-solid fa-plus"></i> Add Policy Page

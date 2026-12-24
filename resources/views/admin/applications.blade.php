@@ -6,8 +6,7 @@
 @section('content')
   <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
     <div>
-      <h1 class="h4 fw-bold mb-1">Candidate Applications</h1>
-      <p class="text-secondary small mb-0">Review submitted applications, download resumes, and update candidate status.</p>
+      <h1 class="h4 fw-bold mb-0">Candidate Applications</h1>
     </div>
     <a href="{{ route('admin.careers.index') }}" class="adv-btn-ghost">
       <i class="fa-solid fa-briefcase"></i> Manage Job Postings

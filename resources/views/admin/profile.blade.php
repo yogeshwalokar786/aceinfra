@@ -5,8 +5,7 @@
 
 @section('content')
   <div class="mb-4">
-    <h1 class="h4 fw-bold mb-1">Admin Profile &amp; Security</h1>
-    <p class="text-secondary small mb-0">Update your administrator details and account password.</p>
+    <h1 class="h4 fw-bold mb-0">Admin Profile &amp; Security</h1>
   </div>
 
   <div class="row g-4">

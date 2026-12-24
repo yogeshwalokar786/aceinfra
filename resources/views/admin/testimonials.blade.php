@@ -6,8 +6,7 @@
 @section('content')
   <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
     <div>
-      <h1 class="h4 fw-bold mb-1">Client Testimonials</h1>
-      <p class="text-secondary small mb-0">Manage verified plot owner reviews displayed on the home page.</p>
+      <h1 class="h4 fw-bold mb-0">Client Testimonials</h1>
     </div>
     <button type="button" class="adv-btn-gold" data-bs-toggle="modal" data-bs-target="#addTestimonialModal">
       <i class="fa-solid fa-plus"></i> Add Testimonial

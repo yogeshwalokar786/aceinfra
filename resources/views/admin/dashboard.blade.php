@@ -79,8 +79,7 @@
   <div class="adv-hero d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
     <div>
       <div class="adv-eyebrow mb-1">ACE Infra CMS Workspace</div>
-      <h1 class="h4 fw-bold text-white mb-1">Welcome back, {{ session('admin_name', 'Admin') }}</h1>
-      <p class="small mb-0" style="color:#94a3b8;">Manage projects, job applications, media press, landing pages, and site settings from one place.</p>
+      <h1 class="h4 fw-bold text-white mb-0">Welcome back, {{ session('admin_name', 'Admin') }}</h1>
     </div>
     <div class="d-flex flex-wrap gap-2">
       <a href="{{ route('home') }}" target="_blank" class="adv-btn-ghost text-decoration-none" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.16);">
@@ -149,7 +148,6 @@
             <div class="adv-card-icon"><i class="fa-solid fa-layer-group"></i></div>
             <div>
               <h2 class="h6 fw-bold mb-0">Recent Projects</h2>
-              <div class="small text-muted">Latest updated layouts &amp; developments</div>
             </div>
           </div>
           <a href="{{ route('admin.projects.index') }}" class="adv-btn-ghost text-decoration-none">View All</a>
@@ -203,7 +201,6 @@
             <div class="adv-card-icon"><i class="fa-solid fa-inbox"></i></div>
             <div>
               <h2 class="h6 fw-bold mb-0">Recent Job Applications</h2>
-              <div class="small text-muted">Latest candidate submissions from Careers page</div>
             </div>
           </div>
           <a href="{{ route('admin.applications.index') }}" class="adv-btn-ghost text-decoration-none">Manage All</a>
@@ -250,7 +247,6 @@
             <div class="adv-card-icon"><i class="fa-solid fa-bolt"></i></div>
             <div>
               <h2 class="h6 fw-bold mb-0">Quick Shortcuts</h2>
-              <div class="small text-muted">Jump directly to any page editor</div>
             </div>
           </div>
         </div>
@@ -300,7 +296,6 @@
             <div class="adv-card-icon"><i class="fa-solid fa-sliders"></i></div>
             <div>
               <h2 class="h6 fw-bold mb-0">Site Modules Status</h2>
-              <div class="small text-muted">Active content &amp; tracking overview</div>
             </div>
           </div>
         </div>

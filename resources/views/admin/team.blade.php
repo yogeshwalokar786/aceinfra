@@ -6,8 +6,7 @@
 @section('content')
   <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
     <div>
-      <h1 class="h4 fw-bold mb-1">Leadership &amp; Core Team</h1>
-      <p class="text-secondary small mb-0">Manage team members, roles, education qualifications, and photos shown on the About page.</p>
+      <h1 class="h4 fw-bold mb-0">Leadership &amp; Core Team</h1>
     </div>
     <a href="{{ route('admin.team.create') }}" class="adv-btn-gold text-decoration-none">
       <i class="fa-solid fa-plus"></i> Add Team Member

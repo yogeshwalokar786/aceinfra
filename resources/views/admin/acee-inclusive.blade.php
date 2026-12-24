@@ -95,8 +95,7 @@
     <div class="adv-hero d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
       <div>
         <div class="adv-eyebrow mb-1">Digital Ecosystem &amp; App Page</div>
-        <h1 class="h4 fw-bold text-white mb-1">ACEE Inclusive Content</h1>
-        <p class="small mb-0" style="color:#94a3b8;">Manage all 7 sections of the ACEE Inclusive page — The Gap, ACEE ID Passport, 5-Stage Journey, App Features, Trust, Roles, Promise &amp; Download CTA.</p>
+        <h1 class="h4 fw-bold text-white mb-0">ACEE Inclusive Content</h1>
       </div>
       <div class="d-flex gap-2">
         <a href="{{ route('acee.inclusive') }}" target="_blank" class="adv-btn-ghost text-decoration-none" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.16);">
@@ -153,7 +152,6 @@
               <div class="adv-card-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
               <div>
                 <h2 class="h6 fw-bold mb-0">Section 1: The Gap</h2>
-                <div class="small text-muted">Headline, stat highlight, legacy badges, and pain-point cards.</div>
               </div>
             </div>
             <button type="button" class="adv-btn-ghost" onclick="addGapItemRow()"><i class="fa-solid fa-plus"></i> Add Gap Card</button>
@@ -238,7 +236,6 @@
               <div class="adv-card-icon"><i class="fa-solid fa-id-badge"></i></div>
               <div>
                 <h2 class="h6 fw-bold mb-0">Section 2: ACEE ID Passport</h2>
-                <div class="small text-muted">Digital passport card copy and 4 identity pillar cards.</div>
               </div>
             </div>
             <button type="button" class="adv-btn-ghost" onclick="addIdPillarRow()"><i class="fa-solid fa-plus"></i> Add Pillar</button>
@@ -317,7 +314,6 @@
               <div class="adv-card-icon"><i class="fa-solid fa-route"></i></div>
               <div>
                 <h2 class="h6 fw-bold mb-0">Section 3: 5-Stage Ownership Journey</h2>
-                <div class="small text-muted">Step-by-step lifecycle from discovery to possession.</div>
               </div>
             </div>
             <button type="button" class="adv-btn-ghost" onclick="addStageRow()"><i class="fa-solid fa-plus"></i> Add Stage</button>
@@ -369,7 +365,6 @@
               <div class="adv-card-icon"><i class="fa-solid fa-list-check"></i></div>
               <div>
                 <h2 class="h6 fw-bold mb-0">Section 4A: How It Works</h2>
-                <div class="small text-muted">3 onboarding steps shown above the interactive app feature switcher.</div>
               </div>
             </div>
             <button type="button" class="adv-btn-ghost" onclick="addHwStepRow()"><i class="fa-solid fa-plus"></i> Add Step</button>
@@ -426,7 +421,6 @@
               <div class="adv-card-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
               <div>
                 <h2 class="h6 fw-bold mb-0">Section 4B: Interactive App Modules</h2>
-                <div class="small text-muted">Interactive tabs &amp; module showcase cards on the live page.</div>
               </div>
             </div>
             <button type="button" class="adv-btn-ghost" onclick="addAppFeatureRow()"><i class="fa-solid fa-plus"></i> Add Module</button>
@@ -508,7 +502,6 @@
               <div class="adv-card-icon"><i class="fa-solid fa-shield-halved"></i></div>
               <div>
                 <h2 class="h6 fw-bold mb-0">Section 5: Trust Framework</h2>
-                <div class="small text-muted">4 trust pillars + legal transparency disclaimer.</div>
               </div>
             </div>
             <button type="button" class="adv-btn-ghost" onclick="addTrustItemRow()"><i class="fa-solid fa-plus"></i> Add Trust Card</button>
@@ -571,7 +564,6 @@
               <div class="adv-card-icon"><i class="fa-solid fa-users"></i></div>
               <div>
                 <h2 class="h6 fw-bold mb-0">Section 6A: Who It Serves (Role Tabs)</h2>
-                <div class="small text-muted">Role switcher tabs for Homebuyers, NRI Investors, and Channel Partners.</div>
               </div>
             </div>
             <button type="button" class="adv-btn-ghost" onclick="addRoleRow()"><i class="fa-solid fa-plus"></i> Add Role</button>
@@ -637,7 +629,6 @@
               <div class="adv-card-icon"><i class="fa-solid fa-handshake"></i></div>
               <div>
                 <h2 class="h6 fw-bold mb-0">Section 6B: Our Promise</h2>
-                <div class="small text-muted">Promise statement, bullet points, quote, and action link.</div>
               </div>
             </div>
             <button type="button" class="adv-btn-ghost" onclick="addStringRow('promisePointsWrap', 'promise_points', 'Promise bullet point...')"><i class="fa-solid fa-plus"></i> Add Point</button>
@@ -685,7 +676,6 @@
               <div class="adv-card-icon"><i class="fa-solid fa-download"></i></div>
               <div>
                 <h2 class="h6 fw-bold mb-0">Section 7: Download App CTA</h2>
-                <div class="small text-muted">Bottom download call-to-action, Play Store &amp; App Store links.</div>
               </div>
             </div>
           </div>

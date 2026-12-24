@@ -120,8 +120,7 @@
     <div class="st-hero d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
       <div>
         <div class="st-eyebrow mb-1">Workspace Configuration</div>
-        <h1 class="h4 fw-bold text-white mb-1">Site Settings, Contact Map &amp; SEO</h1>
-        <p class="small mb-0" style="color:#94a3b8;">Manage global brand logos, office contact channels, map pin, and search engine metadata across every page.</p>
+        <h1 class="h4 fw-bold text-white mb-0">Site Settings, Contact Map &amp; SEO</h1>
       </div>
       <button type="submit" class="adv-btn-gold">
         <i class="fa-solid fa-floppy-disk"></i> Save All Settings

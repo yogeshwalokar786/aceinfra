@@ -6,8 +6,7 @@
 @section('content')
   <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
     <div>
-      <h1 class="h4 fw-bold mb-1">Media &amp; Image File Manager</h1>
-      <p class="text-secondary small mb-0">Upload, crop, edit, copy paths, or delete site images across all modules.</p>
+      <h1 class="h4 fw-bold mb-0">Media &amp; Image File Manager</h1>
     </div>
     <button type="button" class="adv-btn-gold" onclick="openFileManager({ tab: 'upload' })">
       <i class="fa-solid fa-cloud-arrow-up"></i> Upload &amp; Crop Image
