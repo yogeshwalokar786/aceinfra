@@ -598,7 +598,7 @@
         $projOpen = request()->routeIs('admin.projects.*');
         $mediaOpen = request()->routeIs('admin.media.*');
         $aboutOpen = request()->routeIs('admin.about.*', 'admin.team.*');
-        $pagesOpen = request()->routeIs('admin.hero.*', 'admin.headers.*', 'admin.testimonials.*', 'admin.brands.*', 'admin.policies.*', 'admin.nri.*', 'admin.home.*');
+        $pagesOpen = request()->routeIs('admin.hero.*', 'admin.headers.*', 'admin.testimonials.*', 'admin.brands.*', 'admin.policies.*', 'admin.nri.*', 'admin.home.*', 'admin.acee.*');
         $careersOpen = request()->routeIs('admin.careers.*', 'admin.applications.*');
       @endphp
 
@@ -655,6 +655,7 @@
         <div class="collapse {{ $pagesOpen ? 'show' : '' }}" id="navSections">
           <div class="adv-subnav">
             <a href="{{ route('admin.home.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.home.*') ? 'is-active' : '' }}">Home Sections</a>
+            <a href="{{ route('admin.acee.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.acee.*') ? 'is-active' : '' }}">ACEE Inclusive</a>
             <a href="{{ route('admin.hero.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.hero.*') ? 'is-active' : '' }}">Hero Slider</a>
             <a href="{{ route('admin.headers.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.headers.*') ? 'is-active' : '' }}">Page Headers</a>
             <a href="{{ route('admin.testimonials.index') }}" class="adv-subnav-link {{ request()->routeIs('admin.testimonials.*') ? 'is-active' : '' }}">Testimonials</a>

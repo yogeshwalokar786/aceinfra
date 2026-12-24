@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminAboutController;
+use App\Http\Controllers\AdminAceeInclusiveController;
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminBrandLogoController;
 use App\Http\Controllers\AdminCareerController;
@@ -111,6 +112,9 @@ Route::prefix('admin')->group(function () {
 
     Route::get('/home-sections', [AdminHomeController::class, 'index'])->name('admin.home.index');
     Route::put('/home-sections', [AdminHomeController::class, 'update'])->name('admin.home.update');
+
+    Route::get('/acee-inclusive', [AdminAceeInclusiveController::class, 'index'])->name('admin.acee.index');
+    Route::put('/acee-inclusive', [AdminAceeInclusiveController::class, 'update'])->name('admin.acee.update');
 
     Route::get('/files', [AdminFileManagerController::class, 'index'])->name('admin.files.index');
     Route::get('/files/list', [AdminFileManagerController::class, 'list'])->name('admin.files.list');

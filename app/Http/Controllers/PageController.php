@@ -263,7 +263,9 @@ class PageController extends Controller
 
     public function aceeInclusive()
     {
-        return view('pages.acee-inclusive');
+        return view('pages.acee-inclusive', [
+            'ai' => \App\Models\AceeInclusiveSetting::current(),
+        ]);
     }
 
     private function staticProjects(): Collection

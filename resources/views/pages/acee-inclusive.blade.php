@@ -212,49 +212,100 @@
     'defaultSubtitle' => 'Buying a plot from ACEE Infra is just the beginning. We stay with you until you are home — from registry and sanctions to turnkey construction and care.',
   ])
 
+  @php
+    $gapBadges = !empty($ai?->gap_badges) ? $ai->gap_badges : ['Plot', 'Home', 'Care'];
+    $gapBadgeIcons = ['fa-map-pin', 'fa-house-chimney', 'fa-screwdriver-wrench'];
+    $gapItems = !empty($ai?->gap_items) ? $ai->gap_items : [
+      ['title' => 'Fencing', 'icon' => 'fa-border-all'],
+      ['title' => 'Architecture', 'icon' => 'fa-compass-drafting'],
+      ['title' => 'Sanction liaison', 'icon' => 'fa-file-signature'],
+      ['title' => 'Contractor', 'icon' => 'fa-helmet-safety'],
+      ['title' => 'Plumber', 'icon' => 'fa-faucet-drip'],
+      ['title' => 'Waterproofing expert', 'icon' => 'fa-droplet'],
+      ['title' => 'Painter', 'icon' => 'fa-paint-roller'],
+      ['title' => 'Interior designer', 'icon' => 'fa-couch'],
+    ];
+    $idPillars = !empty($ai?->id_pillars) ? $ai->id_pillars : [
+      ['title' => 'Documents', 'desc' => 'Every step of the paperwork, tracked.', 'icon' => 'fa-folder-open'],
+      ['title' => 'Construction', 'desc' => 'Live status, whenever you want to look.', 'icon' => 'fa-chart-line'],
+      ['title' => 'Services', 'desc' => 'Approved partners, booked in a few taps.', 'icon' => 'fa-handshake'],
+      ['title' => 'Support', 'desc' => 'ACEE is one message away.', 'icon' => 'fa-headset'],
+    ];
+    $stages = !empty($ai?->stages) ? $ai->stages : [
+      ['title' => 'Secure your land', 'desc' => 'Fencing and compound walls'],
+      ['title' => 'Design it. Sanction it.', 'desc' => 'Architecture, structure and approvals, with liaisoning done for you'],
+      ['title' => 'Build it, turnkey', 'desc' => 'One team, from plot to bungalow'],
+      ['title' => 'Style it', 'desc' => 'Modular kitchens, wardrobes, ceilings and finishing'],
+      ['title' => 'Keep it like new', 'desc' => 'Plumbing, paint and waterproofing, even if you built elsewhere'],
+    ];
+    $hwSteps = !empty($ai?->hw_steps) ? $ai->hw_steps : [
+      ['title' => 'Buy from ACEE', 'desc' => 'Your plot is your entry ticket.', 'icon' => 'fa-key'],
+      ['title' => 'Get your ACEE ID', 'desc' => 'We share your ID and password.', 'icon' => 'fa-id-badge'],
+      ['title' => 'Choose a service', 'desc' => 'Pick a stage or search.', 'icon' => 'fa-sliders'],
+      ['title' => 'Get it done', 'desc' => 'An approved partner delivers. You track it.', 'icon' => 'fa-circle-check'],
+    ];
+    $appFeatures = !empty($ai?->app_features) ? $ai->app_features : [
+      ['tab_label' => 'Track every document and approval', 'icon' => 'fa-file-circle-check', 'module_title' => 'Digital Document Vault', 'badge' => '100% Verified', 'desc' => '7/12 extracts, Town Planning sanction, Sale Deed, and mutation copies — organized and downloadable 24/7.', 'foot' => 'Documents verified · Ready'],
+      ['tab_label' => 'See live construction status', 'icon' => 'fa-bars-progress', 'module_title' => 'Live Site Progress', 'badge' => '65% Complete', 'desc' => 'Follow Foundation, Plinth, Slab, and Finishing milestones with timestamped engineer inspection updates.', 'foot' => 'Foundation · In Progress'],
+      ['tab_label' => 'Book approved partners in a few taps', 'icon' => 'fa-calendar-check', 'module_title' => 'Verified Partner Booking', 'badge' => '8 Categories', 'desc' => 'Schedule fencing, architecture, sanction liaison, turnkey civil build, waterproofing, or interiors with one tap.', 'foot' => 'Partner Assigned · 24h SLA'],
+      ['tab_label' => 'Rate every job you receive', 'icon' => 'fa-star', 'module_title' => 'Quality & Rating System', 'badge' => '4.9 / 5 Avg', 'desc' => 'Every completed job is reviewed and rated by ACEE plot owners to keep partner quality consistently high.', 'foot' => 'Verified Family Review'],
+      ['tab_label' => 'Message ACEE support any time', 'icon' => 'fa-comments', 'module_title' => 'Dedicated ACEE Desk', 'badge' => 'Direct Chat', 'desc' => 'Need clarification on sanctions, timelines, or partner scope? Message your ACEE coordinator directly in-app.', 'foot' => 'Avg Response · Under 15m'],
+    ];
+    $trustItems = !empty($ai?->trust_items) ? $ai->trust_items : [
+      ['title' => 'Registered', 'desc' => 'Every partner is registered with ACEE.', 'icon' => 'fa-id-card-clip'],
+      ['title' => 'Checked', 'desc' => 'Verified by ACEE before approval.', 'icon' => 'fa-user-check'],
+      ['title' => 'Approved only', 'desc' => 'Only approved experts, only for ACEE families.', 'icon' => 'fa-shield-halved'],
+      ['title' => 'Rated by you', 'desc' => 'Every job is tracked and rated.', 'icon' => 'fa-star'],
+    ];
+    $roles = !empty($ai?->roles) ? $ai->roles : [
+      ['tab_label' => '01 · Plot Owner', 'title' => 'Plot Owner', 'subtitle' => 'End-to-end support after the purchase.', 'desc' => 'Access your digital 7/12 & sanction vault, track live construction milestones, and book verified contractors without chasing.', 'icon' => 'fa-house-user'],
+      ['tab_label' => '02 · Referrer', 'title' => 'Referrer', 'subtitle' => 'Tracks the live status of the plot they referred.', 'desc' => 'Stay updated on booking, registration, and milestone progress for every family you introduce to ACEE Infra.', 'icon' => 'fa-user-group'],
+      ['tab_label' => '03 · Approved Partner', 'title' => 'Approved Partner', 'subtitle' => 'Steady, verified work from ACEE families.', 'desc' => 'Connect directly with verified ACEE plot owners for fencing, architecture, turnkey build, and maintenance contracts.', 'icon' => 'fa-handshake'],
+      ['tab_label' => '04 · ACEE Team', 'title' => 'ACEE Team', 'subtitle' => 'Business handled without hassle, from papers to service.', 'desc' => 'Coordinate documentation, sanction updates, and partner quality audits cleanly from one unified workspace.', 'icon' => 'fa-building-shield'],
+    ];
+    $promisePoints = !empty($ai?->promise_points) ? $ai->promise_points : [
+      'We tell you where things stand.',
+      'We send only approved experts.',
+      'We stay after the sale.',
+    ];
+    $firstFeat = $appFeatures[0] ?? ['module_title' => '', 'badge' => '', 'desc' => '', 'foot' => '', 'icon' => 'fa-file-circle-check'];
+    $firstRole = $roles[0] ?? ['title' => '', 'subtitle' => '', 'desc' => '', 'icon' => 'fa-house-user'];
+  @endphp
+
   <!-- 1. The Gap: 8 Strangers vs Plot · Home · Care -->
   <section class="sec-pad ai-cream">
     <div class="container">
       <div class="row gy-5 align-items-center">
         <div class="col-lg-5">
-          <div class="eyebrow">The Gap</div>
-          <h2 class="sec-title mb-3">After the plot, <span>who do you call?</span></h2>
-          <p class="mb-4">Today a plot owner meets a new stranger at every stage and has to trust each one alone.</p>
+          <div class="eyebrow">{{ $ai->gap_eyebrow ?? 'The Gap' }}</div>
+          <h2 class="sec-title mb-3">{!! $ai->gap_title ?? 'After the plot, <span>who do you call?</span>' !!}</h2>
+          <p class="mb-4">{{ $ai->gap_subtitle ?? 'Today a plot owner meets a new stranger at every stage and has to trust each one alone.' }}</p>
 
           <div class="p-4 rounded-4 bg-white border mb-4" style="border-color: rgba(201,162,39,0.4) !important; box-shadow: 0 10px 28px rgba(15,23,42,0.04);">
             <div class="d-flex align-items-center gap-3">
-              <span class="ai-big-eight">8</span>
+              <span class="ai-big-eight">{{ $ai->gap_number ?? '8' }}</span>
               <div>
-                <strong class="d-block fs-5 text-dark">calls. Eight strangers.</strong>
-                <span class="small text-muted">No single point of trust — until ACEE Inclusive unites Plot, Home &amp; Care.</span>
+                <strong class="d-block fs-5 text-dark">{{ $ai->gap_stat_title ?? 'calls. Eight strangers.' }}</strong>
+                <span class="small text-muted">{{ $ai->gap_stat_desc ?? 'No single point of trust — until ACEE Inclusive unites Plot, Home & Care.' }}</span>
               </div>
             </div>
           </div>
 
           <div class="d-flex flex-wrap gap-2">
-            <span class="ai-orbit-chip"><i class="fa-solid fa-map-pin"></i> Plot</span>
-            <span class="ai-orbit-chip"><i class="fa-solid fa-house-chimney"></i> Home</span>
-            <span class="ai-orbit-chip"><i class="fa-solid fa-screwdriver-wrench"></i> Care</span>
+            @foreach ($gapBadges as $bIdx => $badge)
+              <span class="ai-orbit-chip"><i class="fa-solid {{ $gapBadgeIcons[$bIdx % count($gapBadgeIcons)] }}"></i> {{ $badge }}</span>
+            @endforeach
           </div>
         </div>
 
         <div class="col-lg-7">
           <div class="row g-3">
-            @foreach ([
-              ['01', 'Fencing', 'fa-border-all'],
-              ['02', 'Architecture', 'fa-compass-drafting'],
-              ['03', 'Sanction liaison', 'fa-file-signature'],
-              ['04', 'Contractor', 'fa-helmet-safety'],
-              ['05', 'Plumber', 'fa-faucet-drip'],
-              ['06', 'Waterproofing expert', 'fa-droplet'],
-              ['07', 'Painter', 'fa-paint-roller'],
-              ['08', 'Interior designer', 'fa-couch'],
-            ] as $gap)
+            @foreach ($gapItems as $gIdx => $gap)
               <div class="col-sm-6">
                 <div class="ai-gap-pill">
-                  <span class="ai-gap-num">{{ $gap[0] }}</span>
-                  <span class="fw-semibold text-dark flex-fill">{{ $gap[1] }}</span>
-                  <i class="fa-solid {{ $gap[2] }} text-muted small"></i>
+                  <span class="ai-gap-num">{{ str_pad($gIdx + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                  <span class="fw-semibold text-dark flex-fill">{{ $gap['title'] ?? '' }}</span>
+                  <i class="fa-solid {{ $gap['icon'] ?? 'fa-circle-check' }} text-muted small"></i>
                 </div>
               </div>
             @endforeach
@@ -271,41 +322,36 @@
         <div class="col-lg-5 ai-wf-radar">
           <div class="ai-passport-card">
             <div class="d-flex align-items-center justify-content-between mb-4">
-              <span class="fw-bold small" style="letter-spacing: 0.14em;">ACEE INCLUSIVE</span>
-              <span class="badge bg-dark text-warning rounded-pill px-3 py-1" style="letter-spacing: 0.08em;">MEMBER</span>
+              <span class="fw-bold small" style="letter-spacing: 0.14em;">{{ $ai->id_brand ?? 'ACEE INCLUSIVE' }}</span>
+              <span class="badge bg-dark text-warning rounded-pill px-3 py-1" style="letter-spacing: 0.08em;">{{ $ai->id_member_badge ?? 'MEMBER' }}</span>
             </div>
             <div class="ai-chip-sim mb-4"></div>
             <div class="d-flex align-items-end justify-content-between">
               <div>
-                <div class="h2 fw-bold mb-1" style="letter-spacing: 0.04em;">ACEE ID</div>
-                <div class="small fw-semibold" style="opacity: 0.78; letter-spacing: 0.08em;">PLOT OWNER &middot; DIGITAL PASSPORT</div>
+                <div class="h2 fw-bold mb-1" style="letter-spacing: 0.04em;">{{ $ai->id_card_title ?? 'ACEE ID' }}</div>
+                <div class="small fw-semibold" style="opacity: 0.78; letter-spacing: 0.08em;">{{ $ai->id_card_sub ?? 'PLOT OWNER · DIGITAL PASSPORT' }}</div>
               </div>
               <i class="fa-solid fa-shield-halved fs-3" style="opacity: 0.55;"></i>
             </div>
           </div>
           <div class="text-center mt-3">
             <span class="badge rounded-pill px-3 py-2" style="background: rgba(201,162,39,0.12); color: #e5c158; border: 1px solid rgba(201,162,39,0.35);">
-              Exclusively for clients who bought a plot from ACEE
+              {{ $ai->id_exclusivity ?? 'Exclusively for clients who bought a plot from ACEE' }}
             </span>
           </div>
         </div>
 
         <div class="col-lg-6 offset-lg-1">
-          <div class="eyebrow" style="color: #e5c158;">The ACEE ID</div>
-          <h2 class="sec-title text-white mb-4">Your plot's <span>passport.</span></h2>
+          <div class="eyebrow" style="color: #e5c158;">{{ $ai->id_eyebrow ?? 'The ACEE ID' }}</div>
+          <h2 class="sec-title text-white mb-4">{!! $ai->id_title ?? 'Your plot\'s <span>passport.</span>' !!}</h2>
           <div class="d-grid gap-3">
-            @foreach ([
-              ['Documents', 'Every step of the paperwork, tracked.', 'fa-folder-open'],
-              ['Construction', 'Live status, whenever you want to look.', 'fa-chart-line'],
-              ['Services', 'Approved partners, booked in a few taps.', 'fa-handshake'],
-              ['Support', 'ACEE is one message away.', 'fa-headset'],
-            ] as $pass)
+            @foreach ($idPillars as $pass)
               <div class="ai-pass-row d-flex align-items-center justify-content-between gap-3">
                 <div>
-                  <h3 class="h5 text-white fw-bold mb-1">{{ $pass[0] }}</h3>
-                  <p class="small mb-0" style="color: rgba(255,255,255,0.72);">{{ $pass[1] }}</p>
+                  <h3 class="h5 text-white fw-bold mb-1">{{ $pass['title'] ?? '' }}</h3>
+                  <p class="small mb-0" style="color: rgba(255,255,255,0.72);">{{ $pass['desc'] ?? '' }}</p>
                 </div>
-                <i class="fa-solid {{ $pass[2] }} fs-5" style="color: #e5c158;"></i>
+                <i class="fa-solid {{ $pass['icon'] ?? 'fa-folder-open' }} fs-5" style="color: #e5c158;"></i>
               </div>
             @endforeach
           </div>
@@ -319,27 +365,22 @@
     <div class="container">
       <div class="row align-items-end mb-5 gy-3">
         <div class="col-lg-7">
-          <div class="eyebrow">The Journey</div>
-          <h2 class="sec-title mb-0">From plot to home, <span>in five stages.</span></h2>
+          <div class="eyebrow">{{ $ai->journey_eyebrow ?? 'The Journey' }}</div>
+          <h2 class="sec-title mb-0">{!! $ai->journey_title ?? 'From plot to home, <span>in five stages.</span>' !!}</h2>
         </div>
         <div class="col-lg-5">
-          <p class="mb-0">Step-by-step execution from boundary fencing to interior styling and lifelong home maintenance.</p>
+          <p class="mb-0">{{ $ai->journey_subtitle ?? 'Step-by-step execution from boundary fencing to interior styling and lifelong home maintenance.' }}</p>
         </div>
       </div>
 
       <div class="ai-stairs">
-        @foreach ([
-          ['1', 'Secure your land', 'Fencing and compound walls', 'ai-stair-1'],
-          ['2', 'Design it. Sanction it.', 'Architecture, structure and approvals, with liaisoning done for you', 'ai-stair-2'],
-          ['3', 'Build it, turnkey', 'One team, from plot to bungalow', 'ai-stair-3'],
-          ['4', 'Style it', 'Modular kitchens, wardrobes, ceilings and finishing', 'ai-stair-4'],
-          ['5', 'Keep it like new', 'Plumbing, paint and waterproofing, even if you built elsewhere', 'ai-stair-5'],
-        ] as $st)
-          <div class="ai-stair-card ai-wf-card {{ $st[3] }}">
-            <div class="h2 fw-bold mb-4" style="color: #e5c158;">{{ $st[0] }}</div>
+        @foreach ($stages as $sIdx => $st)
+          @php $stairClass = 'ai-stair-' . (($sIdx % 5) + 1); @endphp
+          <div class="ai-stair-card ai-wf-card {{ $stairClass }}">
+            <div class="h2 fw-bold mb-4" style="color: #e5c158;">{{ $sIdx + 1 }}</div>
             <div>
-              <h3 class="h6 fw-bold text-white mb-2">{{ $st[1] }}</h3>
-              <p class="small mb-0" style="color: rgba(255,255,255,0.72); line-height: 1.55;">{{ $st[2] }}</p>
+              <h3 class="h6 fw-bold text-white mb-2">{{ $st['title'] ?? '' }}</h3>
+              <p class="small mb-0" style="color: rgba(255,255,255,0.72); line-height: 1.55;">{{ $st['desc'] ?? '' }}</p>
             </div>
           </div>
         @endforeach
@@ -352,30 +393,25 @@
     <div class="container">
       <div class="row align-items-end mb-5 gy-3">
         <div class="col-lg-6">
-          <div class="eyebrow">How It Works</div>
-          <h2 class="sec-title mb-0">Four steps. <span>Zero chasing.</span></h2>
+          <div class="eyebrow">{{ $ai->hw_eyebrow ?? 'How It Works' }}</div>
+          <h2 class="sec-title mb-0">{!! $ai->hw_title ?? 'Four steps. <span>Zero chasing.</span>' !!}</h2>
         </div>
         <div class="col-lg-5 offset-lg-1">
-          <p class="mb-0">Your plot purchase unlocks your private ACEE ID — giving you instant access to every vetted partner and live milestone.</p>
+          <p class="mb-0">{{ $ai->hw_subtitle ?? 'Your plot purchase unlocks your private ACEE ID — giving you instant access to every vetted partner and live milestone.' }}</p>
         </div>
       </div>
 
       <!-- Horizontal Connected Stepper -->
       <div class="row g-4 mb-5">
-        @foreach ([
-          ['01', 'Buy from ACEE', 'Your plot is your entry ticket.', 'fa-key'],
-          ['02', 'Get your ACEE ID', 'We share your ID and password.', 'fa-id-badge'],
-          ['03', 'Choose a service', 'Pick a stage or search.', 'fa-sliders'],
-          ['04', 'Get it done', 'An approved partner delivers. You track it.', 'fa-circle-check'],
-        ] as $hw)
+        @foreach ($hwSteps as $hwIdx => $hw)
           <div class="col-lg-3 col-sm-6">
             <div class="step-card h-100 bg-white">
               <div class="d-flex align-items-center justify-content-between mb-3">
-                <span class="step-idx mb-0">{{ $hw[0] }}</span>
-                <i class="fa-solid {{ $hw[3] }} text-warning"></i>
+                <span class="step-idx mb-0">{{ str_pad($hwIdx + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                <i class="fa-solid {{ $hw['icon'] ?? 'fa-key' }} text-warning"></i>
               </div>
-              <h3>{{ $hw[1] }}</h3>
-              <p class="mb-0">{{ $hw[2] }}</p>
+              <h3>{{ $hw['title'] ?? '' }}</h3>
+              <p class="mb-0">{{ $hw['desc'] ?? '' }}</p>
             </div>
           </div>
         @endforeach
@@ -385,25 +421,24 @@
       <div class="p-4 p-lg-5 rounded-4 bg-white border shadow-sm" style="border-color: rgba(201,162,39,0.35) !important;">
         <div class="row gy-4 align-items-center">
           <div class="col-lg-5">
-            <div class="eyebrow">Inside Your ACEE ID</div>
-            <h3 class="sec-title fs-2 mb-3">Everything in <span>your pocket.</span></h3>
-            <p class="text-muted small mb-4">Select a capability to preview how ACEE Inclusive keeps you in full control after plot purchase.</p>
+            <div class="eyebrow">{{ $ai->app_eyebrow ?? 'Inside Your ACEE ID' }}</div>
+            <h3 class="sec-title fs-2 mb-3">{!! $ai->app_title ?? 'Everything in <span>your pocket.</span>' !!}</h3>
+            <p class="text-muted small mb-4">{{ $ai->app_subtitle ?? 'Select a capability to preview how ACEE Inclusive keeps you in full control after plot purchase.' }}</p>
 
             <div class="d-grid gap-2" id="aiFeatTabs">
-              @foreach ([
-                ['Track every document and approval', 'fa-file-circle-check', 'Digital Document Vault', '100% Verified', '7/12 extracts, Town Planning sanction, Sale Deed, and mutation copies — organized and downloadable 24/7.', 'Documents verified · Ready'],
-                ['See live construction status', 'fa-bars-progress', 'Live Site Progress', '65% Complete', 'Follow Foundation, Plinth, Slab, and Finishing milestones with timestamped engineer inspection updates.', 'Foundation · In Progress'],
-                ['Book approved partners in a few taps', 'fa-calendar-check', 'Verified Partner Booking', '8 Categories', 'Schedule fencing, architecture, sanction liaison, turnkey civil build, waterproofing, or interiors with one tap.', 'Partner Assigned · 24h SLA'],
-                ['Rate every job you receive', 'fa-star', 'Quality & Rating System', '4.9 / 5 Avg', 'Every completed job is reviewed and rated by ACEE plot owners to keep partner quality consistently high.', 'Verified Family Review'],
-                ['Message ACEE support any time', 'fa-comments', 'Dedicated ACEE Desk', 'Direct Chat', 'Need clarification on sanctions, timelines, or partner scope? Message your ACEE coordinator directly in-app.', 'Avg Response · Under 15m'],
-              ] as $idx => $ft)
+              @foreach ($appFeatures as $idx => $ft)
                 <button
                   type="button"
                   class="ai-tracker-row {{ $idx === 0 ? 'is-active' : '' }}"
-                  onclick="switchAppFeature(this, '{{ $ft[2] }}', '{{ $ft[3] }}', '{{ $ft[4] }}', '{{ $ft[5] }}', '{{ $ft[1] }}')"
+                  data-title="{{ $ft['module_title'] ?? '' }}"
+                  data-badge="{{ $ft['badge'] ?? '' }}"
+                  data-desc="{{ $ft['desc'] ?? '' }}"
+                  data-foot="{{ $ft['foot'] ?? '' }}"
+                  data-icon="{{ $ft['icon'] ?? 'fa-file-circle-check' }}"
+                  onclick="switchAppFeature(this)"
                 >
-                  <i class="fa-solid {{ $ft[1] }} text-warning"></i>
-                  <span class="small fw-bold flex-fill">{{ $ft[0] }}</span>
+                  <i class="fa-solid {{ $ft['icon'] ?? 'fa-file-circle-check' }} text-warning"></i>
+                  <span class="small fw-bold flex-fill">{{ $ft['tab_label'] ?? '' }}</span>
                   <i class="fa-solid fa-arrow-right small text-secondary"></i>
                 </button>
               @endforeach
@@ -414,18 +449,18 @@
             <div class="p-4 p-lg-5 rounded-4 ai-wf-card" style="background-color: #141518; color: #fff; border: 1px solid rgba(201,162,39,0.4);">
               <div class="d-flex align-items-center justify-content-between mb-4">
                 <span class="d-inline-flex align-items-center justify-content-center rounded-3" style="width:46px;height:46px;background:rgba(201,162,39,0.16);color:#e5c158;">
-                  <i id="aiFeatIcon" class="fa-solid fa-file-circle-check fs-5"></i>
+                  <i id="aiFeatIcon" class="fa-solid {{ $firstFeat['icon'] ?? 'fa-file-circle-check' }} fs-5"></i>
                 </span>
-                <span id="aiFeatBadge" class="badge rounded-pill px-3 py-2" style="background: rgba(201,162,39,0.18); color: #e5c158;">100% Verified</span>
+                <span id="aiFeatBadge" class="badge rounded-pill px-3 py-2" style="background: rgba(201,162,39,0.18); color: #e5c158;">{{ $firstFeat['badge'] ?? '' }}</span>
               </div>
               <div class="small text-uppercase fw-bold mb-1" style="color: #94a3b8; letter-spacing: 0.08em;">ACEE INCLUSIVE MODULE</div>
-              <h4 id="aiFeatTitle" class="h3 fw-bold text-white mb-3">Digital Document Vault</h4>
-              <p id="aiFeatDesc" class="mb-4" style="color: rgba(255,255,255,0.78); line-height: 1.7;">7/12 extracts, Town Planning sanction, Sale Deed, and mutation copies — organized and downloadable 24/7.</p>
+              <h4 id="aiFeatTitle" class="h3 fw-bold text-white mb-3">{{ $firstFeat['module_title'] ?? '' }}</h4>
+              <p id="aiFeatDesc" class="mb-4" style="color: rgba(255,255,255,0.78); line-height: 1.7;">{{ $firstFeat['desc'] ?? '' }}</p>
               <div class="p-3 rounded-3 d-flex align-items-center justify-content-between mb-4" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);">
-                <span id="aiFeatFoot" class="small fw-semibold text-white">Documents verified · Ready</span>
+                <span id="aiFeatFoot" class="small fw-semibold text-white">{{ $firstFeat['foot'] ?? '' }}</span>
                 <span class="small fw-bold" style="color: #4ade80;"><i class="fa-solid fa-circle me-1" style="font-size: 8px;"></i> Active</span>
               </div>
-              <a href="{{ route('contact') }}" class="slick-btn gold">Request ACEE ID Demo <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="{{ $ai->app_cta_url ?? route('contact') }}" class="slick-btn gold">{{ $ai->app_cta_text ?? 'Request ACEE ID Demo' }} <i class="fa-solid fa-arrow-right"></i></a>
             </div>
           </div>
         </div>
@@ -438,31 +473,26 @@
     <div class="container">
       <div class="row align-items-end mb-5 gy-3">
         <div class="col-lg-6">
-          <div class="eyebrow" style="color: #e5c158;">The Trust Framework</div>
-          <h2 class="sec-title text-white mb-0">Trust is built <span>into every job.</span></h2>
+          <div class="eyebrow" style="color: #e5c158;">{{ $ai->trust_eyebrow ?? 'The Trust Framework' }}</div>
+          <h2 class="sec-title text-white mb-0">{!! $ai->trust_title ?? 'Trust is built <span>into every job.</span>' !!}</h2>
         </div>
         <div class="col-lg-5 offset-lg-1">
-          <p class="mb-0" style="color: rgba(255,255,255,0.7);">Every service provider inside ACEE Inclusive passes a strict 4-tier verification protocol before serving a single family.</p>
+          <p class="mb-0" style="color: rgba(255,255,255,0.7);">{{ $ai->trust_subtitle ?? 'Every service provider inside ACEE Inclusive passes a strict 4-tier verification protocol before serving a single family.' }}</p>
         </div>
       </div>
 
       <div class="row g-4 mb-4">
-        @foreach ([
-          ['01', 'Registered', 'Every partner is registered with ACEE.', 'fa-id-card-clip'],
-          ['02', 'Checked', 'Verified by ACEE before approval.', 'fa-user-check'],
-          ['03', 'Approved only', 'Only approved experts, only for ACEE families.', 'fa-shield-halved'],
-          ['04', 'Rated by you', 'Every job is tracked and rated.', 'fa-star'],
-        ] as $tr)
+        @foreach ($trustItems as $trIdx => $tr)
           <div class="col-lg-3 col-sm-6">
             <div class="p-4 rounded-4 h-100 ai-wf-card" style="background-color: rgba(255,255,255,0.03); border: 1px solid rgba(201,162,39,0.28);">
               <div class="d-flex align-items-center justify-content-between mb-4">
                 <span class="d-inline-flex align-items-center justify-content-center rounded-3" style="width:40px;height:40px;background:rgba(201,162,39,0.16);color:#e5c158;">
-                  <i class="fa-solid {{ $tr[3] }}"></i>
+                  <i class="fa-solid {{ $tr['icon'] ?? 'fa-shield-halved' }}"></i>
                 </span>
-                <span class="fw-bold small" style="color: rgba(229,193,88,0.65);">{{ $tr[0] }}</span>
+                <span class="fw-bold small" style="color: rgba(229,193,88,0.65);">{{ str_pad($trIdx + 1, 2, '0', STR_PAD_LEFT) }}</span>
               </div>
-              <h3 class="h5 text-white fw-bold mb-2">{{ $tr[1] }}</h3>
-              <p class="small mb-0" style="color: rgba(255,255,255,0.72);">{{ $tr[2] }}</p>
+              <h3 class="h5 text-white fw-bold mb-2">{{ $tr['title'] ?? '' }}</h3>
+              <p class="small mb-0" style="color: rgba(255,255,255,0.72);">{{ $tr['desc'] ?? '' }}</p>
             </div>
           </div>
         @endforeach
@@ -470,7 +500,7 @@
 
       <div class="p-3 px-4 rounded-3 d-inline-flex align-items-center gap-2 small" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); color: rgba(255,255,255,0.65);">
         <i class="fa-solid fa-circle-info text-warning"></i>
-        <span>Services are provided by independent ACEE-approved partners. Final scope and price are agreed with the partner.</span>
+        <span>{{ $ai->trust_disclaimer ?? 'Services are provided by independent ACEE-approved partners. Final scope and price are agreed with the partner.' }}</span>
       </div>
     </div>
   </section>
@@ -480,23 +510,22 @@
     <div class="container">
       <div class="row gy-5 align-items-stretch">
         <div class="col-lg-7">
-          <div class="eyebrow mb-2">Who It Serves</div>
-          <h2 class="sec-title mb-4">Built for <span>everyone in the chain.</span></h2>
+          <div class="eyebrow mb-2">{{ $ai->roles_eyebrow ?? 'Who It Serves' }}</div>
+          <h2 class="sec-title mb-4">{!! $ai->roles_title ?? 'Built for <span>everyone in the chain.</span>' !!}</h2>
 
           <!-- Interactive Role Pills -->
           <div class="d-flex flex-wrap gap-2 mb-4" id="aiRoleTabs">
-            @foreach ([
-              ['01 · Plot Owner', 'Plot Owner', 'End-to-end support after the purchase.', 'Access your digital 7/12 & sanction vault, track live construction milestones, and book verified contractors without chasing.', 'fa-house-user'],
-              ['02 · Referrer', 'Referrer', 'Tracks the live status of the plot they referred.', 'Stay updated on booking, registration, and milestone progress for every family you introduce to ACEE Infra.', 'fa-user-group'],
-              ['03 · Approved Partner', 'Approved Partner', 'Steady, verified work from ACEE families.', 'Connect directly with verified ACEE plot owners for fencing, architecture, turnkey build, and maintenance contracts.', 'fa-handshake'],
-              ['04 · ACEE Team', 'ACEE Team', 'Business handled without hassle, from papers to service.', 'Coordinate documentation, sanction updates, and partner quality audits cleanly from one unified workspace.', 'fa-building-shield'],
-            ] as $idx => $rl)
+            @foreach ($roles as $idx => $rl)
               <button
                 type="button"
                 class="btn btn-sm rounded-pill px-3 py-2 fw-semibold {{ $idx === 0 ? 'btn-dark text-warning' : 'btn-outline-secondary' }}"
-                onclick="switchRoleTab(this, '{{ $rl[1] }}', '{{ $rl[2] }}', '{{ $rl[3] }}', '{{ $rl[4] }}')"
+                data-title="{{ $rl['title'] ?? '' }}"
+                data-sub="{{ $rl['subtitle'] ?? '' }}"
+                data-desc="{{ $rl['desc'] ?? '' }}"
+                data-icon="{{ $rl['icon'] ?? 'fa-house-user' }}"
+                onclick="switchRoleTab(this)"
               >
-                {{ $rl[0] }}
+                {{ $rl['tab_label'] ?? '' }}
               </button>
             @endforeach
           </div>
@@ -504,41 +533,35 @@
           <div class="p-4 p-lg-5 rounded-4 ai-wf-card" style="background-color: #faf7f0; border: 1px solid rgba(201,162,39,0.38);">
             <div class="d-flex align-items-center gap-3 mb-3">
               <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-dark text-warning" style="width:46px;height:46px;">
-                <i id="aiRoleIcon" class="fa-solid fa-house-user fs-5"></i>
+                <i id="aiRoleIcon" class="fa-solid {{ $firstRole['icon'] ?? 'fa-house-user' }} fs-5"></i>
               </span>
               <div>
-                <h3 id="aiRoleTitle" class="h4 fw-bold text-dark mb-0">Plot Owner</h3>
-                <div id="aiRoleSub" class="small fw-semibold" style="color: #9a7412;">End-to-end support after the purchase.</div>
+                <h3 id="aiRoleTitle" class="h4 fw-bold text-dark mb-0">{{ $firstRole['title'] ?? '' }}</h3>
+                <div id="aiRoleSub" class="small fw-semibold" style="color: #9a7412;">{{ $firstRole['subtitle'] ?? '' }}</div>
               </div>
             </div>
-            <p id="aiRoleDesc" class="text-muted mb-0" style="line-height: 1.7;">Access your digital 7/12 &amp; sanction vault, track live construction milestones, and book verified contractors without chasing.</p>
+            <p id="aiRoleDesc" class="text-muted mb-0" style="line-height: 1.7;">{{ $firstRole['desc'] ?? '' }}</p>
           </div>
         </div>
 
         <div class="col-lg-5">
           <div class="p-4 p-lg-5 rounded-4 h-100 d-flex flex-column justify-content-between ai-wf-card" style="background-color: #141518; color: #ffffff; border: 1px solid rgba(201,162,39,0.4);">
             <div>
-              <div class="eyebrow mb-2" style="color: #e5c158;">Our Promise</div>
-              <h2 class="h2 fw-bold text-white mb-4">Trust. <span style="color:#e5c158;">Reliability.</span></h2>
+              <div class="eyebrow mb-2" style="color: #e5c158;">{{ $ai->promise_eyebrow ?? 'Our Promise' }}</div>
+              <h2 class="h2 fw-bold text-white mb-4">{!! $ai->promise_title ?? 'Trust. <span style="color:#e5c158;">Reliability.</span>' !!}</h2>
               <div class="d-grid gap-3 mb-4">
-                <div class="d-flex align-items-center gap-3">
-                  <i class="fa-solid fa-circle-check text-warning"></i>
-                  <strong class="text-white">We tell you where things stand.</strong>
-                </div>
-                <div class="d-flex align-items-center gap-3">
-                  <i class="fa-solid fa-circle-check text-warning"></i>
-                  <strong class="text-white">We send only approved experts.</strong>
-                </div>
-                <div class="d-flex align-items-center gap-3">
-                  <i class="fa-solid fa-circle-check text-warning"></i>
-                  <strong class="text-white">We stay after the sale.</strong>
-                </div>
+                @foreach ($promisePoints as $pt)
+                  <div class="d-flex align-items-center gap-3">
+                    <i class="fa-solid fa-circle-check text-warning"></i>
+                    <strong class="text-white">{{ $pt }}</strong>
+                  </div>
+                @endforeach
               </div>
             </div>
 
             <div class="pt-3 border-top d-flex align-items-center justify-content-between flex-wrap gap-3" style="border-color: rgba(255,255,255,0.12) !important;">
-              <span class="fw-bold small" style="color: #e5c158; font-style: italic;">When everyone is included, everyone wins.</span>
-              <a href="{{ route('contact') }}" class="slick-btn gold">Talk to Us <i class="fa-solid fa-arrow-right"></i></a>
+              <span class="fw-bold small" style="color: #e5c158; font-style: italic;">{{ $ai->promise_quote ?? 'When everyone is included, everyone wins.' }}</span>
+              <a href="{{ $ai->promise_btn_url ?? route('contact') }}" class="slick-btn gold">{{ $ai->promise_btn_text ?? 'Talk to Us' }} <i class="fa-solid fa-arrow-right"></i></a>
             </div>
           </div>
         </div>
@@ -550,17 +573,17 @@
   @php
     $hm = \App\Models\HomeSetting::current();
     $waNotify = 'https://wa.me/918446915896?text=Hi%2C%20please%20share%20the%20ACEE%20Inclusive%20App%20download%20link.';
-    $playHref = !empty($hm?->app_play_url) ? $hm->app_play_url : $waNotify;
-    $storeHref = !empty($hm?->app_store_url) ? $hm->app_store_url : $waNotify;
+    $playHref = !empty($ai?->dl_play_url) ? $ai->dl_play_url : (!empty($hm?->app_play_url) ? $hm->app_play_url : $waNotify);
+    $storeHref = !empty($ai?->dl_store_url) ? $ai->dl_store_url : (!empty($hm?->app_store_url) ? $hm->app_store_url : $waNotify);
   @endphp
-  <section class="sec-pad ai-cream" style="border-top: 1px solid var(--c-border);">
+  <section id="download-app" class="sec-pad ai-cream" style="border-top: 1px solid var(--c-border);">
     <div class="container">
       <div class="p-4 p-lg-5 rounded-4 ai-wf-card" style="background-color: #141518; color: #ffffff; border: 1px solid rgba(201,162,39,0.45); box-shadow: 0 24px 54px rgba(15,23,42,0.14);">
         <div class="row gy-4 align-items-center">
           <div class="col-lg-7">
-            <div class="eyebrow mb-2" style="color: #e5c158;">Download ACEE Inclusive</div>
-            <h2 class="sec-title text-white mb-3">Ready to unlock your <span>ACEE ID?</span></h2>
-            <p class="mb-4" style="color: rgba(255,255,255,0.75); max-width: 540px;">Download the ACEE Inclusive App on Android or iOS — exclusively for ACEE plot owners to track documents, live construction, and approved partners.</p>
+            <div class="eyebrow mb-2" style="color: #e5c158;">{{ $ai->dl_eyebrow ?? 'Download ACEE Inclusive' }}</div>
+            <h2 class="sec-title text-white mb-3">{!! $ai->dl_title ?? 'Ready to unlock your <span>ACEE ID?</span>' !!}</h2>
+            <p class="mb-4" style="color: rgba(255,255,255,0.75); max-width: 540px;">{{ $ai->dl_desc ?? 'Download the ACEE Inclusive App on Android or iOS — exclusively for ACEE plot owners to track documents, live construction, and approved partners.' }}</p>
             <div class="app-store-row">
               <a href="{{ $playHref }}" target="_blank" rel="noopener noreferrer" class="app-store-btn">
                 <i class="fa-brands fa-google-play"></i>
@@ -575,10 +598,10 @@
           <div class="col-lg-5 text-lg-end">
             <div class="d-inline-flex flex-column align-items-lg-end gap-3">
               <span class="badge rounded-pill px-3 py-2" style="background: rgba(201,162,39,0.14); color: #e5c158; border: 1px solid rgba(201,162,39,0.35);">
-                <i class="fa-solid fa-shield-halved me-1"></i> Plot Owner Access Only
+                <i class="fa-solid fa-shield-halved me-1"></i> {{ $ai->dl_badge ?? 'Plot Owner Access Only' }}
               </span>
-              <a href="{{ route('contact') }}" class="slick-btn gold">
-                Request Your ACEE ID <i class="fa-solid fa-arrow-right"></i>
+              <a href="{{ $ai->dl_btn_url ?? route('contact') }}" class="slick-btn gold">
+                {{ $ai->dl_btn_text ?? 'Request Your ACEE ID' }} <i class="fa-solid fa-arrow-right"></i>
               </a>
             </div>
           </div>
@@ -588,27 +611,27 @@
   </section>
 
   <script>
-    function switchAppFeature(btn, title, badge, desc, foot, icon) {
+    function switchAppFeature(btn) {
       document.querySelectorAll('#aiFeatTabs .ai-tracker-row').forEach(function (el) { el.classList.remove('is-active'); });
       btn.classList.add('is-active');
-      document.getElementById('aiFeatTitle').textContent = title;
-      document.getElementById('aiFeatBadge').textContent = badge;
-      document.getElementById('aiFeatDesc').textContent = desc;
-      document.getElementById('aiFeatFoot').textContent = foot;
-      document.getElementById('aiFeatIcon').className = 'fa-solid ' + icon + ' fs-5';
+      document.getElementById('aiFeatTitle').textContent = btn.dataset.title || '';
+      document.getElementById('aiFeatBadge').textContent = btn.dataset.badge || '';
+      document.getElementById('aiFeatDesc').textContent = btn.dataset.desc || '';
+      document.getElementById('aiFeatFoot').textContent = btn.dataset.foot || '';
+      document.getElementById('aiFeatIcon').className = 'fa-solid ' + (btn.dataset.icon || 'fa-file-circle-check') + ' fs-5';
     }
 
-    function switchRoleTab(btn, title, sub, desc, icon) {
+    function switchRoleTab(btn) {
       document.querySelectorAll('#aiRoleTabs button').forEach(function (b) {
         b.classList.remove('btn-dark', 'text-warning');
         b.classList.add('btn-outline-secondary');
       });
       btn.classList.remove('btn-outline-secondary');
       btn.classList.add('btn-dark', 'text-warning');
-      document.getElementById('aiRoleTitle').textContent = title;
-      document.getElementById('aiRoleSub').textContent = sub;
-      document.getElementById('aiRoleDesc').textContent = desc;
-      document.getElementById('aiRoleIcon').className = 'fa-solid ' + icon + ' fs-5';
+      document.getElementById('aiRoleTitle').textContent = btn.dataset.title || '';
+      document.getElementById('aiRoleSub').textContent = btn.dataset.sub || '';
+      document.getElementById('aiRoleDesc').textContent = btn.dataset.desc || '';
+      document.getElementById('aiRoleIcon').className = 'fa-solid ' + (btn.dataset.icon || 'fa-house-user') + ' fs-5';
     }
   </script>
 @endsection
