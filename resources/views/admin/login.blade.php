@@ -212,9 +212,15 @@
   </style>
 </head>
 <body>
+@php
+  $site = \App\Models\SiteSetting::current();
+  $siteName = $site?->site_name ?: 'Ace Infra Private Limited';
+  $brandDarkLogo = asset(!empty($site?->footer_logo) ? $site->footer_logo : (!empty($site?->header_logo) ? $site->header_logo : 'assets/img/Ace-logo.webp'));
+  $brandLightLogo = asset(!empty($site?->header_logo) ? $site->header_logo : 'assets/img/Ace-logo.webp');
+@endphp
   <section class="adv-brand-pane">
     <div class="adv-brand-top">
-      <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra Private Limited" class="adv-logo" />
+      <img src="{{ $brandDarkLogo }}" alt="{{ $siteName }}" class="adv-logo" />
     </div>
 
     <div class="adv-brand-mid">
@@ -232,7 +238,7 @@
   <section class="adv-form-pane">
     <div class="adv-card">
       <div class="text-center d-lg-none mb-4">
-        <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra" style="height:38px;" />
+        <img src="{{ $brandLightLogo }}" alt="{{ $siteName }}" style="height:38px;" />
       </div>
 
       <div class="adv-card-head">

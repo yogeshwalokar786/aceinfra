@@ -1,8 +1,8 @@
 @php
   $site = \App\Models\SiteSetting::current();
-  $siteName = $site->site_name ?? 'Ace Infra Private Limited';
-  $headerLogo = asset($site->header_logo ?? 'assets/img/Ace-logo.webp');
-  $footerLogo = asset($site->footer_logo ?? 'assets/img/Ace-logo.webp');
+  $siteName = !empty($site?->site_name) ? $site->site_name : 'Ace Infra Private Limited';
+  $headerLogo = asset(!empty($site?->header_logo) ? $site->header_logo : 'assets/img/Ace-logo.webp');
+  $footerLogo = asset(!empty($site?->footer_logo) ? $site->footer_logo : 'assets/img/Ace-logo.webp');
   $sitePhone = $site->phone ?? '+91 84469 15896';
   $siteTel = preg_replace('/[^+\d]/', '', $sitePhone) ?: '+918446915896';
   $siteWa = preg_replace('/\D/', '', $site->whatsapp ?? '918446915896') ?: '918446915896';
@@ -68,7 +68,7 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="image" href="{{ asset('assets/img/Ace-logo.webp') }}" />
+  <link rel="preload" as="image" href="{{ $headerLogo }}" />
 
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />

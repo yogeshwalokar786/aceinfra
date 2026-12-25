@@ -1,9 +1,17 @@
+@php
+  $site = \App\Models\SiteSetting::current();
+  $siteName = $site?->site_name ?: 'Ace Infra';
+  $adminLogo = asset(!empty($site?->footer_logo) ? $site->footer_logo : (!empty($site?->header_logo) ? $site->header_logo : 'assets/img/Ace-logo.webp'));
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>@yield('title', 'Dashboard') — Ace Infra Admin</title>
+  <title>@yield('title', 'Dashboard') — {{ $siteName }} Admin</title>
+  @if (!empty($site?->favicon))
+    <link rel="icon" href="{{ asset($site->favicon) }}" />
+  @endif
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
@@ -705,8 +713,7 @@
   <aside class="adv-sidebar" id="advSidebar">
     <div class="adv-sidebar-head">
       <a href="{{ route('admin.dashboard') }}" class="adv-brand-link">
-        <img src="{{ asset('assets/img/Ace-logo.webp') }}" alt="Ace Infra" />
-        <span class="adv-brand-tag">Admin</span>
+        <img src="{{ $adminLogo }}" alt="{{ $siteName }}" />
       </a>
       <button type="button" class="btn btn-sm text-secondary d-lg-none p-0" onclick="document.getElementById('advSidebar').classList.remove('is-open')" aria-label="Close sidebar">
         <i class="fa-solid fa-xmark"></i>
