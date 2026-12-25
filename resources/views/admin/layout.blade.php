@@ -43,8 +43,8 @@
       flex-shrink: 0;
     }
     .adv-sidebar-head {
-      height: 68px;
-      padding: 0 22px;
+      height: 76px;
+      padding: 0 20px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       display: flex;
       align-items: center;
@@ -58,7 +58,8 @@
       text-decoration: none;
     }
     .adv-brand-link img {
-      height: 30px;
+      height: 46px;
+      max-width: 190px;
       width: auto;
       object-fit: contain;
     }
