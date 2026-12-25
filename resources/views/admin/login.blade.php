@@ -224,14 +224,8 @@
     </div>
 
     <div class="adv-brand-mid">
-      <span class="adv-pill"><i class="fa-solid fa-shield-halved"></i> Executive Admin Portal</span>
       <h1>Manage <span>Ace Infra</span> townships with clarity.</h1>
       <p>Centralized access for Ace Infra Private Limited administration, project operations, and digital asset governance.</p>
-    </div>
-
-    <div class="adv-brand-foot">
-      <span><i class="fa-solid fa-lock"></i> Bcrypt Protected</span>
-      <span><i class="fa-solid fa-server"></i> MySQL Session Auth</span>
     </div>
   </section>
 

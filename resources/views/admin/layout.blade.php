@@ -877,7 +877,6 @@
 
     <footer class="adv-footer">
       <span>&copy; {{ date('Y') }} <strong>Ace Infra Private Limited</strong>. Executive Admin.</span>
-      <span>Secure Session Active</span>
     </footer>
   </div>
 
