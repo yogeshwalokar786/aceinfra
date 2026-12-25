@@ -22,8 +22,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   @php
-    $resolvedTitle = !empty($pageSeo['meta_title']) ? $pageSeo['meta_title'] : View::yieldContent('title', $siteName . ' — Plotted Layouts & Land Development');
-    $resolvedDesc = !empty($pageSeo['meta_description']) ? $pageSeo['meta_description'] : View::yieldContent('meta_description', 'Ace Infra Private Limited — MahaRERA-approved plotted developments and land infrastructure in Nagpur.');
+    $rawTitle = !empty($pageSeo['meta_title']) ? $pageSeo['meta_title'] : View::yieldContent('title', $siteName . ' — Plotted Layouts & Land Development');
+    $rawDesc = !empty($pageSeo['meta_description']) ? $pageSeo['meta_description'] : View::yieldContent('meta_description', 'Ace Infra Private Limited — MahaRERA-approved plotted developments and land infrastructure in Nagpur.');
+    $resolvedTitle = html_entity_decode((string) $rawTitle, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $resolvedDesc = html_entity_decode((string) $rawDesc, ENT_QUOTES | ENT_HTML5, 'UTF-8');
   @endphp
   <meta name="description" content="{{ $resolvedDesc }}" />
   <title>{{ $resolvedTitle }}</title>
