@@ -43,23 +43,25 @@
       flex-shrink: 0;
     }
     .adv-sidebar-head {
-      height: 76px;
+      position: relative;
+      height: 86px;
       padding: 0 20px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       flex-shrink: 0;
     }
     .adv-brand-link {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
       text-decoration: none;
     }
     .adv-brand-link img {
-      height: 46px;
-      max-width: 190px;
+      height: 56px;
+      max-width: 210px;
       width: auto;
       object-fit: contain;
     }
@@ -716,7 +718,7 @@
       <a href="{{ route('admin.dashboard') }}" class="adv-brand-link">
         <img src="{{ $adminLogo }}" alt="{{ $siteName }}" />
       </a>
-      <button type="button" class="btn btn-sm text-secondary d-lg-none p-0" onclick="document.getElementById('advSidebar').classList.remove('is-open')" aria-label="Close sidebar">
+      <button type="button" class="btn btn-sm text-secondary d-lg-none p-0 position-absolute" style="right:16px;" onclick="document.getElementById('advSidebar').classList.remove('is-open')" aria-label="Close sidebar">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
