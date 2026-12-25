@@ -112,7 +112,7 @@
 @endpush
 
 @section('content')
-  <form method="POST" action="{{ route('admin.settings.update') }}">
+  <form method="POST" action="{{ route('admin.settings.update') }}" enctype="multipart/form-data">
     @csrf
     @method('PUT')
 
@@ -155,6 +155,11 @@
         <li class="nav-item" role="presentation">
           <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabSeo" type="button" role="tab">
             <i class="fa-solid fa-magnifying-glass-chart me-2"></i>All Pages SEO
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabCrawlers" type="button" role="tab">
+            <i class="fa-solid fa-sitemap me-2"></i>Sitemap, Robots &amp; LLMs
           </button>
         </li>
       </ul>
@@ -487,6 +492,74 @@
                 </div>
               @endforeach
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: SITEMAP, ROBOTS & LLMS -->
+      <div class="tab-pane fade" id="tabCrawlers" role="tabpanel">
+        <div class="st-card">
+          <div class="st-card-head">
+            <h2 class="st-card-title">
+              <span class="st-card-icon"><i class="fa-solid fa-sitemap"></i></span>
+              Crawler &amp; AI Indexing Files
+            </h2>
+          </div>
+
+          <div class="row g-4">
+            @php
+              $crawlerMeta = [
+                'sitemap' => ['label' => 'Sitemap XML', 'accept' => '.xml,text/xml,application/xml', 'icon' => 'fa-sitemap'],
+                'robots' => ['label' => 'Robots TXT', 'accept' => '.txt,text/plain', 'icon' => 'fa-robot'],
+                'llms' => ['label' => 'LLMs TXT', 'accept' => '.txt,.md,text/plain', 'icon' => 'fa-brain'],
+              ];
+            @endphp
+            @foreach ($crawlerMeta as $cKey => $cMeta)
+              @php $cInfo = $crawlerFiles[$cKey] ?? ['filename' => $cKey, 'exists' => false, 'size' => 0, 'updated_at' => null, 'url' => '#']; @endphp
+              <div class="col-lg-4">
+                <div class="border rounded-4 p-4 h-100 bg-light-subtle" style="background:#fafbfc;">
+                  <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="st-card-icon"><i class="fa-solid {{ $cMeta['icon'] }}"></i></span>
+                      <div>
+                        <div class="fw-bold text-dark">{{ $cMeta['label'] }}</div>
+                        <div class="small text-muted">/{{ $cInfo['filename'] }}</div>
+                      </div>
+                    </div>
+                    @if ($cInfo['exists'])
+                      <span class="badge text-bg-success">Uploaded</span>
+                    @else
+                      <span class="badge bg-light text-dark border">Not Set</span>
+                    @endif
+                  </div>
+
+                  @if ($cInfo['exists'])
+                    <div class="p-3 rounded-3 bg-white border mb-3 small">
+                      <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Size</span>
+                        <span class="fw-semibold">{{ number_format($cInfo['size'] / 1024, 2) }} KB</span>
+                      </div>
+                      <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Updated</span>
+                        <span class="fw-semibold">{{ $cInfo['updated_at'] }}</span>
+                      </div>
+                      <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                        <a href="{{ $cInfo['url'] }}" target="_blank" class="btn btn-sm btn-outline-dark">
+                          <i class="fa-solid fa-arrow-up-right-from-square"></i> View File
+                        </a>
+                        <label class="form-check form-check-inline mb-0 small text-danger fw-semibold" style="cursor:pointer;">
+                          <input type="checkbox" name="remove_{{ $cKey }}" value="1" class="form-check-input">
+                          Delete
+                        </label>
+                      </div>
+                    </div>
+                  @endif
+
+                  <label class="form-label">Upload New {{ $cInfo['filename'] }}</label>
+                  <input type="file" name="{{ $cKey }}_file" accept="{{ $cMeta['accept'] }}" class="form-control form-control-sm">
+                </div>
+              </div>
+            @endforeach
           </div>
         </div>
       </div>

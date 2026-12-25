@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\SiteSetting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 
 class AdminSettingsController extends Controller
 {
@@ -26,7 +27,20 @@ class AdminSettingsController extends Controller
         $settings = SiteSetting::first() ?? new SiteSetting(['preloader_active' => true]);
         $seoPages = self::SEO_PAGES;
 
-        return view('admin.settings', compact('settings', 'seoPages'));
+        $crawlerFiles = [];
+        foreach (['sitemap' => 'sitemap.xml', 'robots' => 'robots.txt', 'llms' => 'llms.txt'] as $k => $filename) {
+            $fullPath = public_path($filename);
+            $exists = File::exists($fullPath);
+            $crawlerFiles[$k] = [
+                'filename' => $filename,
+                'exists' => $exists,
+                'size' => $exists ? File::size($fullPath) : 0,
+                'updated_at' => $exists ? date('d M Y, h:i A', File::lastModified($fullPath)) : null,
+                'url' => url('/' . $filename),
+            ];
+        }
+
+        return view('admin.settings', compact('settings', 'seoPages', 'crawlerFiles'));
     }
 
     public function update(Request $request)
@@ -61,7 +75,22 @@ class AdminSettingsController extends Controller
             'linkedin_url' => ['nullable', 'string', 'max:255'],
             'youtube_url' => ['nullable', 'string', 'max:255'],
             'facebook_url' => ['nullable', 'string', 'max:255'],
+            'sitemap_file' => ['nullable', 'file', 'extensions:xml', 'max:10240'],
+            'robots_file' => ['nullable', 'file', 'extensions:txt', 'max:2048'],
+            'llms_file' => ['nullable', 'file', 'extensions:txt,md', 'max:5120'],
         ]);
+
+        foreach (['sitemap' => 'sitemap.xml', 'robots' => 'robots.txt', 'llms' => 'llms.txt'] as $k => $filename) {
+            $destPath = public_path($filename);
+            if ($request->hasFile($k . '_file') && $request->file($k . '_file')->isValid()) {
+                if (File::exists($destPath)) {
+                    File::delete($destPath);
+                }
+                $request->file($k . '_file')->move(public_path(), $filename);
+            } elseif ($request->boolean('remove_' . $k) && File::exists($destPath)) {
+                File::delete($destPath);
+            }
+        }
 
         $rawSeo = $request->input('pages_seo', []);
         $pagesSeo = [];
