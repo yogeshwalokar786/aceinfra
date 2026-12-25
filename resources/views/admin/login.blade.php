@@ -29,7 +29,7 @@
       border-right: 1px solid rgba(255, 255, 255, 0.07);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
       overflow: hidden;
     }
     .adv-brand-pane::before {
@@ -43,6 +43,9 @@
     .adv-brand-top, .adv-brand-mid, .adv-brand-foot {
       position: relative;
       z-index: 1;
+    }
+    .adv-brand-mid {
+      margin: auto 0;
     }
     .adv-logo {
       height: 44px;
