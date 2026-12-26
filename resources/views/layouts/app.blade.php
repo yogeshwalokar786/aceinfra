@@ -317,6 +317,10 @@
           <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="footer-top-link">Back to Top <i class="fa-solid fa-arrow-up"></i></a>
         </div>
       </div>
+
+      <div class="text-center mt-2" style="color: #111215; font-size: 11px; line-height: 1.2; user-select: none;">
+        Developed by Bluebase Technologies
+      </div>
     </div>
   </footer>
 
