@@ -296,7 +296,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>{{ $siteCopyright }}</span>
+        <span>{{ $siteCopyright }} <span style="opacity: 0.75;">&middot; Developed by <a href="https://bluebasetechnologies.com" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Bluebase Technologies</a></span></span>
         <div class="footer-legal">
           @php
             try {
@@ -316,10 +316,6 @@
           @endif
           <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="footer-top-link">Back to Top <i class="fa-solid fa-arrow-up"></i></a>
         </div>
-      </div>
-
-      <div class="text-center mt-2" style="font-size: 11px; color: rgba(255, 255, 255, 0.32);">
-        Developed by <a href="https://bluebasetechnologies.com" target="_blank" rel="noopener noreferrer" style="color: rgba(255, 255, 255, 0.38); text-decoration: none;">Bluebase Technologies</a>
       </div>
     </div>
   </footer>
