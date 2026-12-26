@@ -318,8 +318,20 @@
         </div>
       </div>
 
-      <div class="text-center mt-3" style="font-size: 11.5px; line-height: 1.4;">
-        <a href="https://bluebasetechnologies.com" target="_blank" rel="noopener noreferrer" style="color: rgba(255, 255, 255, 0.42); text-decoration: none;">Developed by Bluebase Technologies</a>
+      <div class="text-center mt-4 pt-3" style="border-top: 1px solid rgba(255, 255, 255, 0.06);">
+        <a
+          href="https://bluebasetechnologies.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(201, 162, 39, 0.22); color: rgba(255, 255, 255, 0.62); font-size: 11.5px; letter-spacing: 0.03em; text-decoration: none; transition: all 0.2s ease;"
+          onmouseover="this.style.borderColor='rgba(201,162,39,0.55)';this.style.background='rgba(201,162,39,0.08)';"
+          onmouseout="this.style.borderColor='rgba(201,162,39,0.22)';this.style.background='rgba(255,255,255,0.03)';"
+        >
+          <span style="width: 6px; height: 6px; border-radius: 50%; background: #c9a227; display: inline-block;"></span>
+          <span>Engineered by</span>
+          <strong style="color: #e5c158; font-weight: 600;">Bluebase Technologies</strong>
+          <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 9.5px; color: rgba(229, 193, 88, 0.75);"></i>
+        </a>
       </div>
     </div>
   </footer>
