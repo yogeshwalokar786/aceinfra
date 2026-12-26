@@ -318,8 +318,8 @@
         </div>
       </div>
 
-      <div class="text-center mt-2" style="color: #111215; font-size: 11px; line-height: 1.2; user-select: none;">
-        <a href="https://bluebasetechnologies.com" target="_blank" rel="noopener noreferrer" style="color: #111215; text-decoration: none;">Developed by Bluebase Technologies</a>
+      <div class="text-center mt-3" style="font-size: 11.5px; line-height: 1.4;">
+        <a href="https://bluebasetechnologies.com" target="_blank" rel="noopener noreferrer" style="color: rgba(255, 255, 255, 0.42); text-decoration: none;">Developed by Bluebase Technologies</a>
       </div>
     </div>
   </footer>
