@@ -318,8 +318,8 @@
         </div>
       </div>
 
-      <div class="text-center mt-3 pt-3" style="border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 12px; color: rgba(255, 255, 255, 0.5);">
-        Developed by <a href="https://bluebasetechnologies.com" target="_blank" rel="noopener noreferrer" style="color: #e5c158; font-weight: 600; text-decoration: none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Bluebase Technologies</a>
+      <div class="text-center mt-2" style="font-size: 11px; color: rgba(255, 255, 255, 0.32);">
+        Developed by <a href="https://bluebasetechnologies.com" target="_blank" rel="noopener noreferrer" style="color: rgba(255, 255, 255, 0.38); text-decoration: none;">Bluebase Technologies</a>
       </div>
     </div>
   </footer>
