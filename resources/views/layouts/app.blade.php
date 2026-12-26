@@ -319,7 +319,7 @@
       </div>
 
       <div class="text-center mt-2" style="color: #111215; font-size: 11px; line-height: 1.2; user-select: none;">
-        Developed by Bluebase Technologies
+        <a href="https://bluebasetechnologies.com" target="_blank" rel="noopener noreferrer" style="color: #111215; text-decoration: none;">Developed by Bluebase Technologies</a>
       </div>
     </div>
   </footer>
